@@ -1,3 +1,8 @@
+## 2026-12-03 · Inventory candidate baseline refresh (App version: v693 unchanged)
+
+- Reapplied the existing private inventory read-only candidate to verified main 64a045e6aed238caaa3aca4dc20e49d916fc095e. Preserve all later report, upload, customer and synchronization work. No push, deployment, production migration, permission change or business write is authorized.
+- This is an isolated preparation checkpoint. Historical November17 source evidence and synthetic checks are not December3 real-source acceptance. Source-schema adaptation and focused verification follow in this branch.
+
 ## 2026-11-30 · 发型审美训练：临时颜色重量与永久剪裁结构
 
 - 新增 `aesthetic-2026-11-30`：训练不对称旧挑染造成的视觉扩张，与左右真实密度、稳定锁骨鲍伯结构及十至十二周后统一染深计划之间的取舍。

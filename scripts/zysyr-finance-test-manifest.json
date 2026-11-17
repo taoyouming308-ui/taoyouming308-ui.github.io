@@ -2,177 +2,727 @@
   "schemaVersion": 1,
   "description": "Single source of truth for finance regression tests used by pre-push and GitHub Actions.",
   "steps": [
-    { "runtime": "node", "script": "test-report-xlsx-compat.mjs" },
-    { "runtime": "node", "script": "test-perm-identity-read-deadline.js" },
-    { "runtime": "node", "script": "test-hair-form-loading-recovery.js" },
-    { "runtime": "node", "script": "test-hair-task-lazy-load.js" },
-    { "runtime": "node", "script": "test-perm-mobile-loading-browser.js" },
-    { "runtime": "node", "script": "test-perm-foreground-reads.js" },
-    { "runtime": "node", "script": "test-voucher-recommendation.mjs" },
-    { "runtime": "node", "script": "test-voucher-recommendation-browser.js" },
-    { "runtime": "node", "script": "test-voucher-combinations.mjs" },
-    { "runtime": "node", "script": "test-voucher-combinations-db.js" },
-    { "runtime": "node", "script": "test-voucher-combinations-browser.js" },
-    { "runtime": "node", "script": "test-monthly-cell-voucher-library.mjs" },
-    { "runtime": "node", "script": "test-monthly-voucher-targets.mjs" },
-    { "runtime": "node", "script": "test-voucher-monthly-targets-workspace.mjs" },
-    { "runtime": "node", "script": "test-voucher-monthly-targets-browser.js" },
-    { "runtime": "node", "script": "test-monthly-detail-library-browser.js" },
-    {"runtime":"node", "script":"test-monthly-voucher-supplement-api.js"},
-    {"runtime":"node", "script":"test-monthly-voucher-supplement-browser.js"},
-    {"runtime":"node", "script":"test-petty-detail-hierarchy-browser.js"},
-    {"runtime":"node", "script":"test-monthly-voucher-library-browser.js"},
-    {"runtime": "node", "script": "test-voucher-printed-date.mjs"},
-    {"runtime": "node", "script": "test-voucher-ai-settings.mjs"},
-    {"runtime": "node", "script": "test-expense-voucher-workspace.mjs"},
-    {"runtime": "node", "script": "test-expense-voucher-matches-db.js"},
-    {"runtime": "node", "script": "test-expense-voucher-browser.js"},
-    { "runtime": "node", "script": "test-petty-detail-import.mjs" },
-    { "runtime": "node", "script": "test-petty-detail-import-db.js" },
-    { "runtime": "node", "script": "test-petty-detail-import-browser.js" },
-    { "runtime": "node", "script": "test-petty-voucher-openai.mjs" },
-    { "runtime": "node", "script": "test-report-source-review-route.js" },
-    { "runtime": "node", "script": "test-report-source-review.js" },
-    { "runtime": "node", "script": "test-report-source-review-browser.js" },
-    { "runtime": "node", "script": "test-daily-original-read-bridge-api.js" },
-    { "runtime": "node", "script": "test-daily-original-read-bridge-db.js" },
-    { "runtime": "node", "script": "test-daily-original-bridge-browser-v647.js" },
-    { "runtime": "node", "script": "test-monthly-source-archive-api.js" },
-    { "runtime": "node", "script": "test-monthly-source-archive-db.js" },
-    { "runtime": "node", "script": "test-monthly-source-archive-browser.js" },
-    { "runtime": "node", "script": "test-report-upload-guidance.js" },
-    { "runtime": "node", "script": "test-daily-original-archive-api.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-batch-upload.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-batch-browser.js" },
-    { "runtime": "node", "script": "test-voucher-upload-store-browser.js" },
-    { "runtime": "node", "script": "test-data-read-performance.js" },
-    { "runtime": "node", "script": "test-salon-sync-regressions.js" },
-    { "runtime": "node", "script": "test-daily-read-dependencies.js" },
-    { "runtime": "node", "script": "test-monthly-review-api.mjs" },
-    { "runtime": "node", "script": "test-monthly-review-browser.js" },
-    { "runtime": "node", "script": "test-app-shell-build.js" },
-    { "runtime": "node", "script": "test-app-shell-notice.js" },
-    { "runtime": "node", "script": "test-app-shell-browser.js" },
-    { "runtime": "node", "script": "test-cold-start-browser.js" },
-    { "runtime": "node", "script": "test-entry-startup-browser.js" },
-    { "runtime": "node", "script": "test-startup-style-browser.js" },
-    { "runtime": "node", "script": "test-startup-recovery-browser.js" },
-    { "runtime": "node", "script": "test-startup-request-scope.js" },
-    { "runtime": "node", "script": "test-startup-private-view-browser.js" },
-    { "runtime": "node", "script": "test-operations-surface-browser.js" },
-    { "runtime": "node", "script": "test-daily-row-label-save-contract.js" },
-    { "runtime": "node", "script": "test-daily-name-input-browser.js" },
-    { "runtime": "python", "args": ["-m", "unittest", "scripts/test_check_daily_reports.py"] },
-    { "runtime": "node", "script": "test-zysyr-frontdesk-autofill-db.js" },
-    { "runtime": "node", "script": "test-daily-bleaching-category.mjs" },
-    { "runtime": "node", "script": "test-zysyr-frontdesk-autofill-browser.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-autofill-view.mjs" },
-    { "runtime": "node", "script": "test-mgj-daily-report-sync.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-electronic-reader.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-electronic-browser.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-electronic-source-db.js" },
-    { "runtime": "python", "args": ["-m", "unittest", "scripts/test_sync_mgj_daily_electronic_sources.py", "scripts/test_audit_mgj_daily_report_source.py"] },
-    { "runtime": "node", "script": "test-staff-report-read-timeout.js" },
-    { "runtime": "node", "script": "test-zysyr-api-read-timeout.js" },
-    { "runtime": "node", "script": "test-operations-time.js" },
-    { "runtime": "node", "script": "test-operations.js" },
-    { "runtime": "node", "script": "test-operations-minimal.js" },
-    { "runtime": "node", "script": "test-zysyr-confirm-uncertain-result.js" },
-    { "runtime": "node", "script": "test-monthly-formula-recalculation.js" },
-    { "runtime": "node", "script": "test-monthly-shared-formula-import.js" },
-    { "runtime": "node", "script": "test-monthly-upload-verification.js" },
-    { "runtime": "node", "script": "test-monthly-upload-verification-api.js" },
-    { "runtime": "node", "script": "test-monthly-upload-verification-browser.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-cash-income-v527.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-overview-daily-dedupe-v546.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-overview-vouchers-scope-v547.js" },
-    { "runtime": "node", "script": "test-zysyr-rest-rows-all-cap.js" },
-    { "runtime": "node", "script": "test-zysyr-history-monthly-display-cache.js" },
-    { "runtime": "node", "script": "test-zysyr-report-auto-upload-v524.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-stylist-subtotal-db.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-validation-warning-v557.js" },
-    { "runtime": "node", "script": "test-monthly-load-recovery-v499.js" },
-    { "runtime": "node", "script": "test-monthly-load-browser-v499.js" },
-    { "runtime": "node", "script": "test-operations-voucher-browser.js" },
-    { "runtime": "node", "script": "test-zysyr-period-response-isolation.js" },
-    { "runtime": "node", "script": "test-monthly-summary-v516.js" },
-    { "runtime": "node", "script": "test-monthly-summary-browser-v516.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-photo-upload-browser-v521.js" },
-    { "runtime": "node", "script": "test-monthly-upload-clarity-browser.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-photo-upload-db-v521.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-daily-performance-v525.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-daily-performance-browser-v525.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-editable-names-v500.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-petty-navigation-v501.js" },
-    { "runtime": "node", "script": "test-zysyr-petty-cash-evidence-v519.js" },
-    { "runtime": "node", "script": "test-zysyr-petty-cash-evidence-db-v519.js" },
-    { "runtime": "node", "script": "test-zysyr-petty-cash-batch-matching-v520.mjs" },
-    { "runtime": "node", "script": "test-zysyr-petty-cash-batch-browser-v520.js" },
-    { "runtime": "node", "script": "test-zysyr-petty-cash-batch-db-v520.js" },
-    { "runtime": "node", "script": "test-history-import.mjs" },
-    { "runtime": "node", "script": "test-operations-auth.js" },
-    { "runtime": "node", "script": "test-operations-auth-migration.js" },
-    { "runtime": "node", "script": "test-zysyr-legacy-login-security.js" },
-    { "runtime": "node", "script": "test-operations-auth-bridge.js" },
-    { "runtime": "node", "script": "test-operations-finance-account-admin.js" },
-    { "runtime": "node", "script": "test-zysyr-sprint0.js" },
-    { "runtime": "node", "script": "test-zysyr-gate-b.js" },
-    { "runtime": "node", "script": "test-zysyr-sprint1.js" },
-    { "runtime": "node", "script": "test-zysyr-sprint2.js" },
-    { "runtime": "node", "script": "test-zysyr-sprint3.js" },
-    { "runtime": "node", "script": "test-zysyr-sprint3-workflows.js" },
-    { "runtime": "node", "script": "test-zysyr-sprint4.js" },
-    { "runtime": "node", "script": "test-zysyr-sprint5.js" },
-    { "runtime": "node", "script": "test-zysyr-sprint6.js" },
-    { "runtime": "node", "script": "test-zysyr-sprint7.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-calendar-v457.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-review-v506.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-atomic-save-v510.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-expected-revision-db.js" },
-    { "runtime": "node", "script": "test-zysyr-shared-public-acl-db.js" },
-    { "runtime": "node", "script": "test-zysyr-storage-anon-policy.js" },
-    { "runtime": "node", "script": "test-zysyr-report-permissions-v512.js" },
-    { "runtime": "node", "script": "test-monthly-review-identity-db.js" },
-    { "runtime": "node", "script": "test-monthly-review-versions-db.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-layout-v508.js" },
-    { "runtime": "node", "script": "test-operations-report-fit.js" },
-    { "runtime": "node", "script": "test-operations-report-fit-targeted.js" },
-    { "runtime": "node", "script": "test-daily-recognition.mjs" },
-    { "runtime": "node", "script": "test-zysyr-daily-full-recognition-v489.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-adaptive-rows-v517.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-source-actions-browser-v517.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-adaptive-rows-db-v517.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-attachment-void-browser-v518.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-attachment-void-db-v518.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-rotation-browser-v495.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-orientation-v496.js" },
-    { "runtime": "node", "script": "test-zysyr-daily-orientation-db-v496.js" },
-    { "runtime": "python", "args": ["-m", "unittest", "scripts/test_zysyr_daily_codex_bridge.py", "scripts/test_zysyr_voucher_codex_bridge.py"] },
-    { "runtime": "node", "script": "test-voucher-codex-candidates.mjs" },
-    { "runtime": "node", "script": "test-voucher-codex-worker.mjs" },
-    { "runtime": "node", "script": "test-zysyr-salary-sheet-v458.js" },
-    { "runtime": "node", "script": "test-zysyr-report-cell-request-scope.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-workbench-v472.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-new-period-v494.js" },
-    { "runtime": "node", "script": "test-zysyr-monthly-shared-source-db-v496.js" },
-    { "runtime": "node", "script": "test-frontdesk-business-db.js" },
-    { "runtime": "node", "script": "test-frontdesk-business-domain.mjs" },
-    { "runtime": "node", "script": "test-zysyr-daily-cash-policy.mjs" },
-    { "runtime": "node", "script": "test-zysyr-daily-cash-controls.mjs" },
-    { "runtime": "node", "script": "test-frontdesk-business-reader.js" },
-    { "runtime": "node", "script": "test-mgj-business-detail-sync.js" },
-    { "runtime": "node", "script": "test-frontdesk-business-browser.js" },
-    { "runtime": "python", "args": ["-m", "unittest", "scripts/test_mgj_business_detail.py", "scripts/test_sync_mgj_business_details.py", "scripts/test_run_mgj_business_detail_2026.py", "scripts/test_business_diagnostics.py", "scripts/test_install_business_diagnostics.py"] },
-    { "runtime": "node", "script": "test-daily-text-save-readback.js" },
-    { "runtime": "node", "script": "test-admin-daily-correction-api.js" },
-    { "runtime": "node", "script": "test-admin-daily-correction-browser.js" },
-    { "runtime": "node", "script": "test-admin-daily-correction-db.js" },
-    { "runtime": "node", "script": "test-daily-cash-human-review-api.js" },
-    { "runtime": "node", "script": "test-daily-post-timeout.js" },
-    { "runtime": "node", "script": "test-daily-cash-human-review-db.js" },
-    { "runtime": "node", "script": "test-daily-cash-human-review-browser.js" },
-    { "runtime": "node", "script": "test-daily-history-owner-api.js" },
-    { "runtime": "node", "script": "test-daily-history-owner-db.js" },
-    { "runtime": "node", "script": "test-daily-history-collapse-browser.js" }
+    {
+      "runtime": "node",
+      "script": "test-mgj-inventory-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-mgj-inventory-api.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-mgj-inventory-read.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-report-xlsx-compat.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-perm-identity-read-deadline.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-hair-form-loading-recovery.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-hair-task-lazy-load.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-perm-mobile-loading-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-perm-foreground-reads.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-recommendation.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-recommendation-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-combinations.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-combinations-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-combinations-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-cell-voucher-library.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-voucher-targets.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-monthly-targets-workspace.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-monthly-targets-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-detail-library-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-voucher-supplement-api.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-voucher-supplement-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-petty-detail-hierarchy-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-voucher-library-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-printed-date.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-ai-settings.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-expense-voucher-workspace.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-expense-voucher-matches-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-expense-voucher-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-petty-detail-import.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-petty-detail-import-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-petty-detail-import-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-petty-voucher-openai.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-report-source-review-route.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-report-source-review.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-report-source-review-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-original-read-bridge-api.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-original-read-bridge-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-original-bridge-browser-v647.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-source-archive-api.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-source-archive-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-source-archive-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-report-upload-guidance.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-original-archive-api.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-batch-upload.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-batch-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-upload-store-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-data-read-performance.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-salon-sync-regressions.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-read-dependencies.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-review-api.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-review-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-app-shell-build.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-app-shell-notice.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-app-shell-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-cold-start-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-entry-startup-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-startup-style-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-startup-recovery-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-startup-request-scope.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-startup-private-view-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations-surface-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-row-label-save-contract.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-name-input-browser.js"
+    },
+    {
+      "runtime": "python",
+      "args": [
+        "-m",
+        "unittest",
+        "scripts/test_check_daily_reports.py"
+      ]
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-frontdesk-autofill-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-bleaching-category.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-frontdesk-autofill-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-autofill-view.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-mgj-daily-report-sync.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-electronic-reader.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-electronic-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-electronic-source-db.js"
+    },
+    {
+      "runtime": "python",
+      "args": [
+        "-m",
+        "unittest",
+        "scripts/test_sync_mgj_daily_electronic_sources.py",
+        "scripts/test_audit_mgj_daily_report_source.py"
+      ]
+    },
+    {
+      "runtime": "node",
+      "script": "test-staff-report-read-timeout.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-api-read-timeout.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations-time.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations-minimal.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-confirm-uncertain-result.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-formula-recalculation.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-shared-formula-import.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-upload-verification.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-upload-verification-api.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-upload-verification-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-cash-income-v527.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-overview-daily-dedupe-v546.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-overview-vouchers-scope-v547.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-rest-rows-all-cap.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-history-monthly-display-cache.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-report-auto-upload-v524.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-stylist-subtotal-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-validation-warning-v557.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-load-recovery-v499.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-load-browser-v499.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations-voucher-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-period-response-isolation.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-summary-v516.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-summary-browser-v516.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-photo-upload-browser-v521.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-upload-clarity-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-photo-upload-db-v521.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-daily-performance-v525.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-daily-performance-browser-v525.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-editable-names-v500.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-petty-navigation-v501.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-petty-cash-evidence-v519.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-petty-cash-evidence-db-v519.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-petty-cash-batch-matching-v520.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-petty-cash-batch-browser-v520.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-petty-cash-batch-db-v520.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-history-import.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations-auth.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations-auth-migration.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-legacy-login-security.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations-auth-bridge.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations-finance-account-admin.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-sprint0.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-gate-b.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-sprint1.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-sprint2.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-sprint3.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-sprint3-workflows.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-sprint4.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-sprint5.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-sprint6.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-sprint7.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-calendar-v457.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-review-v506.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-atomic-save-v510.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-expected-revision-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-shared-public-acl-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-storage-anon-policy.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-report-permissions-v512.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-review-identity-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-monthly-review-versions-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-layout-v508.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations-report-fit.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-operations-report-fit-targeted.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-recognition.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-full-recognition-v489.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-adaptive-rows-v517.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-source-actions-browser-v517.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-adaptive-rows-db-v517.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-attachment-void-browser-v518.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-attachment-void-db-v518.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-rotation-browser-v495.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-orientation-v496.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-orientation-db-v496.js"
+    },
+    {
+      "runtime": "python",
+      "args": [
+        "-m",
+        "unittest",
+        "scripts/test_zysyr_daily_codex_bridge.py",
+        "scripts/test_zysyr_voucher_codex_bridge.py"
+      ]
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-codex-candidates.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-voucher-codex-worker.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-salary-sheet-v458.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-report-cell-request-scope.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-workbench-v472.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-new-period-v494.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-monthly-shared-source-db-v496.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-frontdesk-business-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-frontdesk-business-domain.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-cash-policy.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-zysyr-daily-cash-controls.mjs"
+    },
+    {
+      "runtime": "node",
+      "script": "test-frontdesk-business-reader.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-mgj-business-detail-sync.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-frontdesk-business-browser.js"
+    },
+    {
+      "runtime": "python",
+      "args": [
+        "-m",
+        "unittest",
+        "scripts/test_mgj_business_detail.py",
+        "scripts/test_sync_mgj_business_details.py",
+        "scripts/test_run_mgj_business_detail_2026.py",
+        "scripts/test_business_diagnostics.py",
+        "scripts/test_install_business_diagnostics.py"
+      ]
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-text-save-readback.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-admin-daily-correction-api.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-admin-daily-correction-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-admin-daily-correction-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-cash-human-review-api.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-post-timeout.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-cash-human-review-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-cash-human-review-browser.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-history-owner-api.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-history-owner-db.js"
+    },
+    {
+      "runtime": "node",
+      "script": "test-daily-history-collapse-browser.js"
+    }
   ]
 }

@@ -1,3 +1,8 @@
+## 2026-12-03 · Inventory candidate baseline refresh (App version: v693 unchanged)
+
+- Reapplied the existing private inventory read-only candidate to verified main 64a045e6aed238caaa3aca4dc20e49d916fc095e. Preserve all later report, upload, customer and synchronization work. No push, deployment, production migration, permission change or business write is authorized.
+- This is an isolated preparation checkpoint. Historical November17 source evidence and synthetic checks are not December3 real-source acceptance. Source-schema adaptation and focused verification follow in this branch.
+
 ## 2026-11-30 · Aesthetic training: temporary color weight versus permanent haircut structure (App version: v693 unchanged)
 
 - Current owner: Codex content publisher. Fresh isolated branch from protected `github/main` `d8df28d7`/v693; start version/integrity/handoff gates, focused customer-history baseline tests and the November 30 recovery archive completed before edits. Preserve all fifty-two published cases through November 28 and append only unique stable ID `aesthetic-2026-11-30`.
