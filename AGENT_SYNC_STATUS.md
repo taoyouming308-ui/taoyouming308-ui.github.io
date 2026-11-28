@@ -1,3 +1,11 @@
+## 2026-11-28 · Aesthetic training: natural hair versus occasional clip-in extensions (App version: v693 unchanged)
+
+- Current owner: Codex content publisher. Fresh isolated branch from protected `github/main` `f3387b64`/v693; start version/integrity/handoff gates and the November 28 recovery archive completed before edits. Preserve all fifty-one published cases through November 27 and append only unique stable ID `aesthetic-2026-11-28`.
+- Scope is content-only: one original AI-generated fictional current-natural-hair four-view image, five explicit condition groups, one A/B structure question, six conditional reference-answer sections and five unscored recap fields. The case separates visible long-hair and neck-shoulder proportions from fictional zonal density, clip-in specifications, wearing frequency and live multi-state checks.
+- Default reasoning prioritizes the high-frequency natural-hair outline, top coverage and low-ponytail stability, using placement, optional extension-piece trimming and event styling for the low-frequency extension state. A's event-blend benefit, B's styling cost, switch conditions and no-extension/ponytail/wearing/removal stop signals are explicit. No haircut, extension blend, comfort trial, home reproducibility or twelve-week result is claimed as performed or proven; no user score is invented.
+- Restricted files remain untouched: no legacy academy feed or entry, calculator, customer, finance, database, permissions, business synchronization, scheduler or automation changes. Daily-content publication keeps app shell/version v693 unchanged.
+- Exact-head protected CI, normal PR merge, GitHub Pages success and exact live feed/image/App readback are mandatory before reporting the case synchronized to the App.
+
 ## 2026-11-27 · Aesthetic training: low-bun routine, mixed texture and zonal weight (App version: v693 unchanged)
 
 - Current owner: Codex content publisher. Focused branch continues the exact November 26 content candidate while its protected rerun finishes, and includes protected `github/main` `ac71ca83`/v693; start version/integrity/handoff gates and the November 27 recovery archive completed before edits. Preserve all fifty prepared cases through November 26 and append only unique stable ID `aesthetic-2026-11-27`.
