@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "f3387b64ce9980465b44576c5839f2cc39f5a9e4",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured anatomy, actual zonal diameter or density, extension compatibility, scalp tolerance, clip-in comfort, home reproducibility, or that any proposed cut or extension blend has been performed and maintained for twelve weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional natural-hair versus occasional clip-in-extension conflict case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All fifty-one earlier feed objects remain preserved; one unique stable November 28 ID is appended",
+      "Visible current natural-hair outline and neck-shoulder relationships are separated from fictional density, texture, extension specifications, wearing frequency and live confirmation needs",
+      "A/B benefits, costs, priority, stop conditions and no-extension/low-ponytail/wearing/removal switch signals are explicit; no proposed haircut or extension blend is presented as completed",
+      "Generated four-view image shows one consistent fictional adult in her current natural-hair state, with complete head, hair baseline, neck and shoulders; it does not show extensions, the reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual skull, neck and shoulder dimensions, zonal density or diameter, hair condition, extension weight distribution, clip pressure and removal recovery are not established by the image; case-only settings require live verification",
+      "Short in-salon extension checks cannot prove repeated-event comfort, every styling method, first-wash behavior or twelve-week natural-hair stability",
+      "Preparer audit is not independent scientific, medical, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-11-28-clip-in-extensions-daily-natural-hair.webp",
+    "sha256": "20a5bfd261ce7023798ba49bfff82fd11c4a2d008aad3c5ace3fa7a13fdbc173",
+    "dimensions": "1774x887",
+    "bytes": 147752,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "e01772a1c6de06661ef4f08dfd28b9d90ea0eee46a2a76129806c7775eb22295",
+    "caseCanonicalSha256": "56ba534b37fc94e9fcd2ffadc2db559f9f593d8a87cea564a3de59b10c8de32d"
+  },
+  "localChecks": {
+    "content": "passed: test-aesthetic-daily (52 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge, check-version-sync (v693), check-release-integrity, smoke-test-app, check-agent-sync-status and git diff --check",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI browser gate remains mandatory",
+    "sql": "not runnable locally: Docker executable is absent; exact protected CI SQL gate remains mandatory",
+    "protectedCI": "pending exact-head pull-request run; no pass is claimed"
+  }
+}
