@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "d8df28d746707a2f0915005476c23f7d8c2db61a",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured anatomy, actual zonal diameter or density, scalp oil production, permanent thinning, home wash-cycle reproducibility, or that any proposed cut has been performed and maintained for ten weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional first-day versus second-day root-state conflict case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All fifty-two earlier feed objects remain preserved; one unique stable November 29 ID is appended",
+      "Visible current low crown, root strand grouping, outline and neck-shoulder relationships are separated from fictional zonal texture, wash-cycle records, routine and live confirmation needs",
+      "A/B benefits, costs, priorities, stop conditions and first-day/second-day/fourth-week/tenth-week switch signals are explicit; no proposed haircut or wash-cycle outcome is presented as completed",
+      "Generated four-view image shows one consistent fictional adult in her current second-day state, with complete head, hair baseline, neck and shoulders; it does not show the reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual skull, face, neck and shoulder dimensions, zonal density or diameter, root behavior, scalp condition and wash-cycle timing are not established by the image; case-only settings require live verification",
+      "Two same-angle records and a short in-salon observation cannot prove every sleep, sweat, product or seasonal state, home reproducibility or ten-week stability",
+      "Preparer audit is not independent scientific, medical, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-11-29-day-one-day-two-root-collapse.webp",
+    "sha256": "f028cad0c7551061c429e905426b18e023070e4e1990f5ff3c8b404a3e0c4214",
+    "dimensions": "1774x887",
+    "bytes": 111810,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "a33de201f5f1619f606620532764f5ecba90cb5cef357f39b41f1196ba999a45",
+    "caseCanonicalSha256": "4fb3bbc5a41c64865ded8828897cd4dd5339d5c0f7f20ff5755725d210e5cd9b"
+  },
+  "localChecks": {
+    "content": "passed: test-aesthetic-daily (53 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge, check-version-sync (v693), check-release-integrity, smoke-test-app, check-agent-sync-status and git diff --check",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent and the system Chromium wrapper has no executable; exact protected CI browser gate remains mandatory",
+    "sql": "not runnable locally: Docker executable is absent; exact protected CI SQL gate remains mandatory",
+    "protectedCI": "pending exact-head pull-request run; no pass is claimed"
+  }
+}

@@ -1,3 +1,11 @@
+## 2026-11-29 · Aesthetic training: full wash-cycle structure and second-day root collapse (App version: v693 unchanged)
+
+- Current owner: Codex content publisher. Fresh isolated branch from protected `github/main` `d8df28d7`/v693; start version/integrity/handoff gates and the November 29 recovery archive completed before edits. Preserve all fifty-two published cases through November 28 and append only unique stable ID `aesthetic-2026-11-29`.
+- Scope is content-only: one original AI-generated fictional second-day current-state four-view image, five explicit condition groups, one A/B structure question, six conditional reference-answer sections and five unscored recap fields. The case separates visible low crown/root grouping/outline from fictional zonal texture, day-one/day-two records, wash routine and live multi-time checks.
+- Default reasoning favors protecting top coverage and visible perimeter while moving only confirmed middle/lower weight, then validating first-day, second-day, fourth-week and tenth-week states. A's immediate reference similarity, B's restrained-height cost, switch conditions and section-grouping/part-line/perimeter stop signals are explicit. No haircut, wash-cycle test, home reproducibility or ten-week result is claimed as performed or proven; no user score is invented.
+- Restricted files remain untouched: no legacy academy feed or entry, calculator, customer, finance, database, permissions, business synchronization, scheduler or automation changes. Daily-content publication keeps app shell/version v693 unchanged.
+- Exact-head protected CI, normal PR merge, GitHub Pages success and exact live feed/image/App readback are mandatory before reporting the case synchronized to the App.
+
 ## 2026-11-28 · Aesthetic training: natural hair versus occasional clip-in extensions (App version: v693 unchanged)
 
 - Current owner: Codex content publisher. Fresh isolated branch from protected `github/main` `f3387b64`/v693; start version/integrity/handoff gates and the November 28 recovery archive completed before edits. Preserve all fifty-one published cases through November 27 and append only unique stable ID `aesthetic-2026-11-28`.
