@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "status": "approved",
+  "reviewedBy": "ChatGPT（本轮AI来源、内容、版权与隐私审校；非独立人工审稿或真人化学安全批准）",
+  "reviewedAt": "2026-11-29T00:25:01.353Z",
+  "approvalReference": "本轮实际检索近7日资料，核对PubMed 19586601、28799530及Wiley DOI 10.1111/j.1468-2494.2012.00755.x原始研究摘要与发表元数据；区分染发实验与烫发外推，案例为虚构，三图独立绘制，核对全部精确摘要。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "2009年5–6月 J Cosmet Sci 60(3):337–345，PubMed摘要；原始NanoSIMS毛束研究，特定氧化染与含离子清洗条件。；氧化染后形成的结合位点可影响钙铜吸附，钙在染发毛鳞片特定区域富集。；不提供真人烫发铜含量阈值，不能由触感或水硬度推算毛发铜含量。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "Wiley期刊原始研究，2013年35(1):41–49；模型溶液及离体染发实验，具有企业研发参与，配方特定。；铜可在研究的过氧化氢体系中催化分解和促进羟基自由基形成；不同螯合剂受共存钙离子影响。；不是热烫二剂的直接临床比较；不能自行添加EDTA、EDDS或改变配方。"
+    },
+    {
+      "id": "s3",
+      "verified": true,
+      "basis": "2017年11–12月 Indian J Dermatol Venereol Leprol 83(6):740；20名健康志愿者的离体配对毛样，三周硬软水对照和扫描电镜。；硬水组镁沉积增加，未发现显著表面结构损伤差异；沉积与结构破坏应分开。；样本未经历近期化学处理，不能证明长期硬水无害，也不能外推漂烫或金属盐染。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "principle",
+      "verified": true,
+      "basis": "本轮独立绘制，无第三方图像、外链、真人数据或活动内容"
+    },
+    {
+      "id": "technical",
+      "verified": true,
+      "basis": "本轮独立绘制，无第三方图像、外链、真人数据或活动内容"
+    },
+    {
+      "id": "aesthetic",
+      "verified": true,
+      "basis": "本轮独立绘制，无第三方图像、外链、真人数据或活动内容"
+    }
+  ],
+  "contentSha256": "b3c4bd2ad67c607e5d66b86f60573c4667e44e8685ad5ab9d528b2b86cc8bf24",
+  "assetSha256": {
+    "assets/2026-11-29/figure1.svg": "063ae1c8e268b28af1106858c56606ebc1598dbf30121a4ce8d44b2c6d8aa150",
+    "assets/2026-11-29/figure2.svg": "56855b0b44b9eaada47c9cc4c3d917764ada42cc1d529b7d859ed3c80d2b57f6",
+    "assets/2026-11-29/figure3.svg": "d0093cc6ce34d4202a2f83c3d3605ac0f1248f2a890a0989d8d0e0f4d301c7fe"
+  }
+}
