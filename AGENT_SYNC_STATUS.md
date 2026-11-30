@@ -1,3 +1,11 @@
+## 2026-11-30 · Aesthetic training: temporary color weight versus permanent haircut structure (App version: v693 unchanged)
+
+- Current owner: Codex content publisher. Fresh isolated branch from protected `github/main` `d8df28d7`/v693; start version/integrity/handoff gates, focused customer-history baseline tests and the November 30 recovery archive completed before edits. Preserve all fifty-two published cases through November 28 and append only unique stable ID `aesthetic-2026-11-30`.
+- Scope is content-only: one original AI-generated fictional current-color four-view image, five explicit condition groups, one A/B structure question, six conditional reference-answer sections and five unscored recap fields. The case separates visible asymmetric color contrast from fictional bilateral density, zonal diameter/porosity, short maintenance routine and future uniform-dark-color plan.
+- Default reasoning favors a stable center-based haircut structure with only evidence-backed physical asymmetry, while using parting, face-frame direction and future color for temporary visual weight. A's immediate color-balance benefit, B's interim visual cost, color-versus-grayscale switch conditions and material-safety stop signals are explicit. No haircut, recoloring, home reproducibility or ten-week result is claimed as performed or proven; no user score is invented.
+- Restricted files remain untouched: no legacy academy feed or entry, calculator, customer, finance, database, permissions, business synchronization, scheduler or automation changes. Daily-content publication keeps app shell/version v693 unchanged.
+- Exact-head protected CI, normal PR merge, GitHub Pages success and exact live feed/image/App readback are mandatory before reporting the case synchronized to the App.
+
 ## 2026-11-28 · Aesthetic training: natural hair versus occasional clip-in extensions (App version: v693 unchanged)
 
 - Current owner: Codex content publisher. Fresh isolated branch from protected `github/main` `f3387b64`/v693; start version/integrity/handoff gates and the November 28 recovery archive completed before edits. Preserve all fifty-one published cases through November 27 and append only unique stable ID `aesthetic-2026-11-28`.
