@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "status": "approved",
+  "reviewedBy": "ChatGPT（本轮AI来源、内容、版权与隐私审校；非独立人工审稿或真人化学安全批准）",
+  "reviewedAt": "2026-11-30T00:33:42.605Z",
+  "approvalReference": "本轮实际检索近7日及既有资料，核对Wiley DOI 10.1111/jmi.13365 的原始研究全文与J-STAGE DOI 10.2115/fiber.69.8 的原始摘要和发表元数据；区分天然发丝三维研究、离体烫发研究及理想几何模型；案例虚构，图示独立绘制。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "2024-11-20在线发表，Journal of Microscopy 2025, 297(2):227–251；原始micro-CT三维成像，与SEM及激光测径比较，样本来自三位参与者。；天然发丝可呈近似平面波或空间螺旋，曲线几何及同一纤维内部变化可用三维方法分析。；小样本天然毛发研究，不能推出真人横竖排杠的固定效果或化学安全参数。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "Sen'i Gakkaishi 69(1):8–12，原始离体毛束永久卷曲研究；特定巯基乙酸铵处理与卷绕应力比较，部分作者具产业背景。；化学还原条件、卷绕初始应力及氧化阶段均可影响一天后干态卷形。；不是对不同杠轴的独立对照；不能按照片卷度增加张力、浓度、温度或时间。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "principle",
+      "verified": true,
+      "basis": "本轮独立绘制的矢量几何与虚构人物示意，无第三方图像或真人资料"
+    },
+    {
+      "id": "technical",
+      "verified": true,
+      "basis": "本轮独立绘制的矢量几何与虚构人物示意，无第三方图像或真人资料"
+    },
+    {
+      "id": "aesthetic",
+      "verified": true,
+      "basis": "本轮独立绘制的矢量几何与虚构人物示意，无第三方图像或真人资料"
+    }
+  ],
+  "contentSha256": "a752419089f0dfa28ee828ee927826a56944413c45b7e3c16d822746b70d9c6f",
+  "assetSha256": {
+    "assets/2026-11-30/figure1.svg": "f5bf343ee4ea3e2e8afa9711d1ef35a152e011b53e8112c2709f10c8d6a76bb5",
+    "assets/2026-11-30/figure2.svg": "aaa7bf26a3fa34a03b05b67c999d05a6fa31db3eef891e2fd1842cf03df1ec5c",
+    "assets/2026-11-30/figure3.svg": "84069a2733e987245f624bc1fd085ce29da5b0f340c39fefcf9f540e674d702e"
+  }
+}

@@ -1,3 +1,12 @@
+<!-- academy-reviewed-inputs:ddc0929fbd31f8c185ab4fb0214d76351f91cdb3f6904731227137b3146134e2 -->
+## 2026-11-30 · Reviewed academy publication candidate (App version: v693 unchanged)
+
+- Current owner: ChatGPT content publisher. Last synchronized base checked: github/main d8df28d746707a2f0915005476c23f7d8c2db61a.
+- Dates: 2026-11-30. Original reviewed drafts and local figures are preserved; no new scientific approval is generated.
+- Dated HTML, complete descending catalog and known-course fallback are rendered with the trusted main publisher. Existing lessons and all business code stay unchanged.
+- Cloud baseline backup is a prerequisite. Full pre-push, exact-head protected Validate shared app, normal merge and main/Pages readback are still required. Preparation is not publication.
+- A GITHUB_TOKEN preparation commit alone does not trigger the protected PR checks; the connected publisher must make the final status commit, then verify its exact head.
+
 ## 2026-11-28 · 发型审美训练：自然发与偶尔夹片接发的主次取舍
 
 - 新增 `aesthetic-2026-11-28`：训练高层次蝴蝶长发参考图，与日常自然发、低马尾、细软顶部及每月两次夹片接发之间的结构优先级。
