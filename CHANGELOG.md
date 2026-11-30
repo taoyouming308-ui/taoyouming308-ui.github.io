@@ -2916,3 +2916,8 @@ Owner approved direct HTTPS only for vip12.meiguanjia.net after the system proxy
 - Focused synthetic diagnostics/installer tests pass. Existing runtime scheduling tests are reconciled with separate preservation coverage. Full publication gates and natural-batch readback remain required before completion.
 
 - Included proven gap-code correction: absent optional employee/config lists retain explicit missing evidence under `emp_list_missing` / `pay_configs_missing`, satisfying the unchanged lower-case server schema. No business amounts, source records or ledger semantics change. This reproducible defect is not yet established as the only live cause.
+## 2026-12-01 · 发型审美训练：安全帽复位与韩系高蓬松参考图（v693 不变）
+
+- 新增 `aesthetic-2026-12-01`：训练前额双向毛流、顶区支撑弱、侧后粗密且每天长时间戴安全帽时，如何在韩系三七分参考图的即时高度与摘帽后两分钟可复位之间取舍。
+- 新增同一虚构成年男性当前发型的正面、两个真实侧面与背面 AI WebP；不展示参考图、拟议设计、烫发、改造或安全帽恢复结果，不把配图当作发径、密度、毛流力量、职业或生活习惯的证据。
+- 六步答案覆盖人物证据、风格翻译、轮廓层次、分区质感、四状态验收和门店话术；五项复盘保持未作答自查，不虚构成绩。仅更新 feed、图片、透明审核及交接记录，不改 App 代码、版本、旧研习院 feed、业务数据、权限、同步或自动化。

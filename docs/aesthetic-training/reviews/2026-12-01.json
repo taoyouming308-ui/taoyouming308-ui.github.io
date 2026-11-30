@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "64a045e6aed238caaa3aca4dc20e49d916fc095e",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured anatomy, actual hair density or diameter, helmet recovery, home reproducibility, or that any proposed cut or perm has been performed and maintained for eight weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional helmet-compressed Korean side-part reference-translation case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All fifty-three earlier feed objects remain preserved; one unique stable December 1 ID is appended",
+      "Visible current outline is separated from fictional zonal diameter, density, growth direction, occupation, helmet use, reference styling and home routine",
+      "A/B benefits, costs, priorities, stop conditions and switch signals are explicit; no proposed haircut, perm or helmet-recovery result is presented as completed",
+      "Generated four-view image shows one consistent fictional adult in the current grown-out state, with complete head, hair baseline, neck and shoulders; it does not show the reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual skull, face, neck and shoulder dimensions, density, diameter, root support, growth direction, rebound and helmet recovery are not established by the image; case-only settings require live verification",
+      "A studio reference and a four-state helmet test can guide translation but cannot prove long-term home reproducibility or eight-week stability",
+      "Preparer audit is not independent scientific, medical, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-01-helmet-sidepart-structure.webp",
+    "sha256": "2315218df91f2a4a3dff4fac63235f88190cbdb0527afb0cf850986d01cf08f2",
+    "dimensions": "2172x724",
+    "bytes": 62444,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "f1ff5a5625ec20ff81982cea5d7c78b3f72986efff14099b3a3f064e14847b04",
+    "caseCanonicalSha256": "8dd6da4b19ee03dcd574ad1be2e2fe7d497640c4b13d0afec9cd5963f50eec1e"
+  },
+  "localChecks": {
+    "content": "passed: test-aesthetic-daily (54 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge, aesthetic coach endpoint, check-version-sync (v693), check-release-integrity, smoke-test-app and check-agent-sync-status",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI browser gate remains mandatory",
+    "sql": "not runnable locally: Docker is absent; exact protected CI PostgreSQL 17 gate remains mandatory",
+    "protectedCI": "pending exact-head pull-request run; no pass is claimed"
+  }
+}
