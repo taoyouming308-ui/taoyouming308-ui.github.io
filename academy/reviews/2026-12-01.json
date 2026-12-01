@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "status": "approved",
+  "reviewedBy": "ChatGPT（本轮AI来源、内容、版权与隐私审校；非独立人工审稿或真人化学安全批准）",
+  "reviewedAt": "2026-12-01T00:18:06Z",
+  "approvalReference": "本轮核对PubMed 41447806、39081627及Royal Society论文摘要/研究限制，搜索近七日资料；模拟案例、原创矢量图、无真人数据；内容与素材精确SHA256绑定。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "2025-12-23在线，2026年3月 J Mech Behav Biomed Mater 175:107320；原始移动环疲劳、裂纹观察及有限元研究；特定离体样本且有企业研发参与。 在测试条件下，裂纹可起于毛鳞片间、毛鳞片与皮质间或皮质细胞之间，后者可能沿发干纵向扩展。 不是修剪距离或真人烫发安全对照；不能凭肉眼排除内部裂纹或推导统一药力。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "2024-06-07 Interface Focus 14(3):20230063；原始离体直发移动环实验，两名供者，温湿度未控制，部分作者具企业研发背景。 易分叉样本在该疲劳测试中更早失效且呈较长内部纵裂，漂处理使对照样本行为接近易分叉样本。 样本小且实验不同于普通梳理；不证明统一修剪距离、再烫安全性或任何护理能永久修复裂纹。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "principle",
+      "verified": true,
+      "basis": "本轮原创SVG，独立绘制，无第三方图像或真实顾客资料"
+    },
+    {
+      "id": "technical",
+      "verified": true,
+      "basis": "本轮原创SVG，独立绘制，无第三方图像或真实顾客资料"
+    },
+    {
+      "id": "aesthetic",
+      "verified": true,
+      "basis": "本轮原创SVG，独立绘制，无第三方图像或真实顾客资料"
+    }
+  ],
+  "contentSha256": "2c72cfca95044f6a798dfd80348e7e6ad56bdb8901d78d80522cdf6a7e71e405",
+  "assetSha256": {
+    "assets/2026-12-01/figure1.svg": "3dd0d5110de2dd2c0cbf4542322b42ee8ca7a6473cfac884f4224ebbc6fbd66a",
+    "assets/2026-12-01/figure2.svg": "ecb806f3e706744403c2accb02f20a77412fe4a7ec7565358b7a18cf4521ddd3",
+    "assets/2026-12-01/figure3.svg": "8371f76c7f9619341984532b7cdd6eb8c73e52bb9636ea6dde2d6b540d03cd22"
+  }
+}
