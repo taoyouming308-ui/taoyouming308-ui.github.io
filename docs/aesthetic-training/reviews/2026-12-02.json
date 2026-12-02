@@ -1,0 +1,44 @@
+{
+  "batch": "aesthetic-2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "64a045e6aed238caaa3aca4dc20e49d916fc095e",
+  "parentCandidate": "b961133354cf7c12d8d3baad62fb8b6a083c0065",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured anatomy, actual hair density or diameter, natural rebound, reference reproducibility, or that any proposed cut or styling route has been performed and maintained for ten weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional shoulder-collision versus high-layer-reference case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All fifty-three published feed objects and the still-pending December 1 object remain preserved; one unique stable December 2 ID is appended",
+      "Visible current outline and shoulder contact are separated from fictional zonal diameter, density, rebound, occupation, clothing, reference styling and home routine",
+      "A/B benefits, costs, priorities, stop conditions and switch signals are explicit; no proposed haircut, styling result or ten-week outcome is presented as completed",
+      "Generated four-view image shows one consistent fictional adult in the current shoulder-contact state, with complete head, hair baseline, neck and shoulders; it does not show the reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual skull, face, neck and shoulder dimensions, density, diameter, support, porosity, damage and rebound are not established by the image; case-only settings require live verification",
+      "A studio reference plus clothing and movement checks can guide translation but cannot prove three-minute home reproducibility or ten-week stability",
+      "Preparer audit is not independent scientific, medical, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-02-shoulder-contact-layer-stability.webp",
+    "sha256": "888ffa3d5003e4bc2ff576f0290783826c7f8f32a647edc31712285f436b15f2",
+    "dimensions": "1312x1199",
+    "bytes": 80750,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "7baffe1268235e21d4bf382e38073e3ee0b5a866f5d676cb2496c4d3c3f97dbd",
+    "caseCanonicalSha256": "65bd4407057240016af89e069ec40be5d4a35b892d3ea03dd43bf139102737e7"
+  },
+  "localChecks": {
+    "content": "passed: test-aesthetic-daily (55 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge, aesthetic coach endpoint, check-version-sync (v693), check-release-integrity, smoke-test-app, check-agent-sync-status, 57 Meiguanjia history/backlog preservation tests and diff checks",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI browser gate remains mandatory",
+    "sql": "not runnable locally: Docker is absent; exact protected CI PostgreSQL 17 gate remains mandatory",
+    "protectedCI": "pending exact-head pull-request run; no pass is claimed"
+  }
+}
