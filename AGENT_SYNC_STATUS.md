@@ -1,3 +1,10 @@
+## 2026-12-03 · Inventory source schema and private verified reader candidate (App version: v693 unchanged)
+
+- Based on verified main64a045e6 in the isolated inventory branch; preserve later finance/customer/report changes. Source reads remain bounded and read-only, coordinate legacy and verified request-turn locks, and never install/reconfigure runtime tasks.
+- Adapt actual id/num/unit, row-level unknowns, strict positive safety thresholds, separate negative stock, observed read interval and unknown source update time. Full pagination plus before/after ID/name/quantity/unit reconciliation required; no atomic source snapshot claim. Costs excluded in producer and server projection.
+- Add domain-separated Ed25519 batch verification and server-only fixed private-storage GET after modern Auth/store checks. Production trust settings remain absent; no cloud object upload, migration, permission change, push or deployment. Laboratory keys/accounts/replay are not production acceptance.
+- Focused source, signature, HTTP, storage, browser and existing regression results plus private real-source evidence are documented in docs/operations/inventory-source-adapter-v2.md. Long-term signed snapshot delivery, production provisioning, complete release gates and real-account acceptance remain.
+
 ## 2026-12-03 · Inventory candidate baseline refresh (App version: v693 unchanged)
 
 - Reapplied the existing private inventory read-only candidate to verified main 64a045e6aed238caaa3aca4dc20e49d916fc095e. Preserve all later report, upload, customer and synchronization work. No push, deployment, production migration, permission change or business write is authorized.

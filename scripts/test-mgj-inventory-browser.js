@@ -26,10 +26,10 @@ async function run(){
     await page.evaluate(()=>{
       window.isLocalPreview=()=>false;window.__calls=[];
       const select=document.getElementById('store-select');select.add(new Option('第二门店','第二门店'));
-      window.__fixture=(store='第二门店',overrides={})=>Object.assign({source:'meiguanjia',store,status:'success',complete:true,total:3,updatedAt:new Date(Date.now()-1000).toISOString(),validUntil:new Date(Date.now()+60000).toISOString(),rows:[
-        {mgjProductId:'1',name:'<img src=x onerror="alert(1)"> 合成商品',quantity:'0',unit:'瓶',safetyStock:'0',lowStock:true,cost:'private'},
-        {mgjProductId:'2',name:'数量未确认',quantity:null,unit:'克',safetyStock:null,lowStock:null},
-        {mgjProductId:'3',name:'精确小数',quantity:'9007199254740993.0001',unit:'原单位',safetyStock:'0',lowStock:false}]},overrides);
+      window.__fixture=(store='第二门店',overrides={})=>Object.assign({schemaVersion:2,source:'meiguanjia',store,status:'success',complete:true,total:3,readStartedAt:new Date(Date.now()-1000).toISOString(),observedAt:new Date(Date.now()-500).toISOString(),sourceUpdatedAt:null,atomicSnapshot:false,consistency:'before_after_match',validUntil:new Date(Date.now()+60000).toISOString(),rows:[
+        {mgjProductId:'1',name:'<img src=x onerror="alert(1)"> 合成商品',quantity:'0',unit:'瓶',safetyStock:'2',lowStock:true,negativeStock:false,alarmStatus:'low',cost:'private'},
+        {mgjProductId:'2',name:'数量未确认',quantity:null,unit:null,safetyStock:null,lowStock:null,negativeStock:null,alarmStatus:'unknown'},
+        {mgjProductId:'3',name:'精确小数',quantity:'9007199254740993.0001',unit:'原单位',safetyStock:'0',lowStock:false,negativeStock:false,alarmStatus:'disabled'}]},overrides);
       window.api=async(op,payload)=>{__calls.push({op,payload});return __fixture(payload.store);};
     });
     await page.evaluate(()=>loadInventory());
@@ -37,12 +37,16 @@ async function run(){
     const text=await page.locator('#inventory-records').innerText();
     assert.match(text,/9007199254740993\.0001/);assert.match(text,/未知/);assert.match(text,/低库存/);assert.match(text,/待核验/);
     assert(!text.includes('private'));assert.equal(await page.locator('#inventory-records img').count(),0);
-    assert.match(await page.locator('#inventory-status').innerText(),/来源更新时间/);
+    assert.match(await page.locator('#inventory-status').innerText(),/读取区间.*源端更新时间：未知.*非原子读取/);
     if(evidence){
       fs.mkdirSync(evidence,{recursive:true});
-      await page.evaluate(async()=>{window.api=async(_op,payload)=>__fixture(payload.store,{message:'合成验收数据',rows:[{mgjProductId:'SYN-1',name:'合成洗发水（测试）',quantity:'0',unit:'瓶',safetyStock:'2',lowStock:true},{mgjProductId:'SYN-2',name:'合成护理剂（测试）',quantity:null,unit:'克',safetyStock:null,lowStock:null},{mgjProductId:'SYN-3',name:'合成造型品（测试）',quantity:'12.5000',unit:'盒',safetyStock:'1',lowStock:false}]});await loadInventory();document.querySelector('#view-inventory .candidate-warning').prepend('【本地合成验收，非真实库存】 ');});
+      await page.evaluate(async()=>{window.api=async(_op,payload)=>__fixture(payload.store,{message:'合成验收数据',rows:[{mgjProductId:'90001',name:'合成洗发水（测试）',quantity:'0',unit:'瓶',safetyStock:'2',lowStock:true,negativeStock:false,alarmStatus:'low'},{mgjProductId:'90002',name:'合成护理剂（测试）',quantity:null,unit:null,safetyStock:null,lowStock:null,negativeStock:null,alarmStatus:'unknown'},{mgjProductId:'90003',name:'合成造型品（测试）',quantity:'12.5000',unit:'盒',safetyStock:'1',lowStock:false,negativeStock:false,alarmStatus:'normal'}]});await loadInventory();document.querySelector('#view-inventory .candidate-warning').prepend('【本地合成验收，非真实库存】 ');});
       await page.screenshot({path:path.join(evidence,'inventory-synthetic-'+width+'.png'),fullPage:true});
     }
+    // Unknown units do not erase other rows; zero-threshold and negative stock stay distinct.
+    assert.match(text,/阈值关闭/);
+    await page.evaluate(async()=>{window.api=async(_op,payload)=>__fixture(payload.store,{rows:[{mgjProductId:'10',name:'合成负库存',quantity:'-1.0000',unit:null,safetyStock:'0',lowStock:false,negativeStock:true,alarmStatus:'negative'}],total:1});await loadInventory();});
+    assert.match(await page.locator('#inventory-records').innerText(),/负库存/);assert.match(await page.locator('#inventory-records').innerText(),/-1.0000/);assert.match(await page.locator('#inventory-records').innerText(),/未知/);
     // No old quantity may survive a pending/error/stale refresh.
     for(const outcome of ['pending','failed','stale','malformed']){
       await page.evaluate(async outcome=>{window.api=async(_op,payload)=>__fixture(payload.store,outcome==='malformed'?{total:99}:{status:outcome,rows:[],complete:false,message:'数量未知 · '+outcome});await loadInventory();},outcome);
@@ -58,7 +62,7 @@ async function run(){
       assert.equal(await page.locator('#inventory-records tbody tr').count(),0);
       await page.evaluate(async oldOutcome=>{
         __pending[1].resolve(__fixture('第二门店'));await __current;
-        if(oldOutcome==='success')__pending[0].resolve(__fixture('太合中心店',{rows:[{mgjProductId:'old',name:'旧门店泄漏',quantity:'999',unit:'克',safetyStock:null,lowStock:null}],total:1}));
+        if(oldOutcome==='success')__pending[0].resolve(__fixture('太合中心店',{rows:[{mgjProductId:'old',name:'旧门店泄漏',quantity:'999',unit:null,safetyStock:null,lowStock:null,negativeStock:null,alarmStatus:'unknown'}],total:1}));
         else __pending[0].reject(Error('旧门店失败'));
         await __old;
       },oldOutcome);

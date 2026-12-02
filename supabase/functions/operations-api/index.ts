@@ -1,4 +1,5 @@
-import { readMgjInventory } from '../_shared/mgj-inventory-read.mjs';
+import { readMgjInventory, assertInventoryReadAccess, unavailableInventory } from '../_shared/mgj-inventory-read.mjs';
+import { configuredMgjInventorySource } from '../_shared/mgj-inventory-storage.mjs';
 import {VOUCHER_AI_TEST_IMAGE} from '../_shared/voucher-ai-test-image.mjs';
 import {resolveVoucherAI,publicVoucherAI,sealVoucherKey,validateVoucherAIInput,voucherAPIURL,voucherAPIProtocol,checkVoucherModelAccess,DEFAULT_VOUCHER_API_URL} from '../_shared/voucher-ai-settings.mjs';
 import { recognizePettyVoucherOpenAI, PETTY_VOUCHER_OPENAI_MODEL } from '../_shared/petty-voucher-openai.mjs';
@@ -5491,9 +5492,14 @@ function inventoryQuantity(value: unknown): number {
 
 async function mgjInventoryRead(payload: JsonRecord, session: JsonRecord): Promise<JsonRecord> {
   const store = await selectedStoreInfo(session, payload);
-  // No trusted production source/mapping has passed acceptance. Fail closed.
-  // The browser cannot supply a reader, mapping, real-mode flag or source DTO.
-  const snapshot = await readMgjInventory({session,store});
+  assertInventoryReadAccess(session,store);
+  // Trust config and object paths are server-owned. No request field enables a source.
+  let snapshot;
+  try {
+    const source = configuredMgjInventorySource({store,supabaseUrl:SUPABASE_URL,serviceKey:SERVICE_KEY,
+      publicKey:Deno.env.get("MGJ_INVENTORY_SOURCE_PUBLIC_KEY")||"",keyId:Deno.env.get("MGJ_INVENTORY_SOURCE_KEY_ID")||""});
+    snapshot = await readMgjInventory({session,store,reader:source?.reader,mapping:source?.mapping});
+  } catch { snapshot=unavailableInventory(cleanText(store.id,40),"failed"); }
   return {...snapshot,store:cleanText(store.name,100)};
 }
 
