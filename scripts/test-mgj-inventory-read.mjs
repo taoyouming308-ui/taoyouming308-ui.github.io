@@ -45,7 +45,10 @@ test('observation interval stays distinct from unknown source update time and fi
  for(const extra of [{observedAt:'2026-12-03T01:00:01Z'},{observedAt:'2026-12-03T00:58:00Z'},{readStartedAt:'2026-12-03T00:56:00Z'},{readStartedAt:'2026-02-30T00:59:00Z'}])assert.equal((await read(async()=>batch([row()],extra))).status,'failed');
 });
 test('source lock deferral, failure and hard timeout clear all quantities',async()=>{
- const deferred=await read(async()=>({status:'deferred',rows:[row()]}));assert.equal(deferred.status,'deferred');assert.deepEqual(deferred.rows,[]);
+ const state=batch([],{status:'deferred',reason:'source_busy'});
+ const deferred=await read(async()=>state);assert.equal(deferred.status,'deferred');assert.deepEqual(deferred.rows,[]);
+ for(const extra of [{rows:[row()]},{companyId:'other'},{readStartedAt:null},{reason:'private details'}])assert.equal((await read(async()=>({...state,...extra}))).status,'failed');
+ const old=await read(async()=>state,{now:()=>Date.parse('2026-12-03T01:05:00Z')});assert.equal(old.status,'stale');assert.deepEqual(old.rows,[]);
  const failed=await read(async()=>{throw Error('private failure');});assert.equal(failed.status,'failed');assert(!JSON.stringify(failed).includes('private'));
  let signal;const timed=await read(async input=>{signal=input.signal;return new Promise(()=>{});},{timeoutMs:5});assert.equal(timed.status,'failed');assert(signal.aborted);
 });

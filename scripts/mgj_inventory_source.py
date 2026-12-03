@@ -27,6 +27,15 @@ class InventoryFailure(ValueError):
 class InventoryDeferred(InventoryFailure):
     pass
 
+def unavailable_batch(scope, status, reason, started, observed):
+    """A new failed/deferred acquisition, never a renewed old success."""
+    if status not in ('failed', 'deferred') or not re.fullmatch(r'[a-z_]{1,64}', reason):
+        raise InventoryFailure('invalid_failure_state')
+    return {'schemaVersion': 2, 'source': 'meiguanjia', 'status': status, 'reason': reason,
+        'storeId': scope['storeId'], 'companyId': scope['companyId'], 'mgjShopId': scope['mgjShopId'],
+        'readBatchId': str(uuid.uuid4()), 'readStartedAt': started, 'observedAt': observed,
+        'rows': [], 'sourceUpdatedAt': None, 'atomicSnapshot': False}
+
 def decimal_text(value, signed=True):
     if value is None:
         return None

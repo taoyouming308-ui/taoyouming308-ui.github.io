@@ -8,6 +8,7 @@ import argparse
 import base64
 import contextlib
 from decimal import Decimal
+from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
@@ -19,9 +20,9 @@ import time
 import urllib.parse
 
 try:
-    from scripts.mgj_inventory_source import ACTIONS, STORE_MAPPINGS, InventoryDeferred, InventoryFailure, collect_inventory
+    from scripts.mgj_inventory_source import ACTIONS, STORE_MAPPINGS, InventoryDeferred, InventoryFailure, collect_inventory, unavailable_batch
 except ModuleNotFoundError:
-    from mgj_inventory_source import ACTIONS, STORE_MAPPINGS, InventoryDeferred, InventoryFailure, collect_inventory
+    from mgj_inventory_source import ACTIONS, STORE_MAPPINGS, InventoryDeferred, InventoryFailure, collect_inventory, unavailable_batch
 
 HOME = Path.home() / '.hermes'
 HOST = 'vip12.meiguanjia.net'
@@ -259,6 +260,7 @@ def main():
     args.ledger.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     transport = SourceTransport(args.ledger, args.evidence_dir)
     scope = STORE_MAPPINGS[args.store]
+    started = datetime.now(timezone.utc).isoformat()
     try:
         with open('/tmp/mgj_inventory_read.lock', 'a') as own_lock:
             try:
@@ -269,7 +271,7 @@ def main():
     except (InventoryFailure, OSError, ValueError) as error:
         status = 'deferred' if isinstance(error, InventoryDeferred) else 'failed'
         reason = str(error) if re.fullmatch(r'[a-z_]{1,64}', str(error)) else 'source_unavailable'
-        batch = {'schemaVersion': 2, 'source': 'meiguanjia', 'status': status, 'reason': reason, 'storeId': scope['storeId'], 'companyId': scope['companyId'], 'mgjShopId': scope['mgjShopId'], 'rows': [], 'sourceUpdatedAt': None}
+        batch = unavailable_batch(scope, status, reason, started, datetime.now(timezone.utc).isoformat())
     output = sign_inventory_batch(batch, args.signing_key, args.key_id) if args.signing_key else batch
     private_write(args.output, (json.dumps(output, ensure_ascii=False)+'\n').encode())
     print(json.dumps({'status': batch['status'], 'store': args.store, 'rows': len(batch['rows']), 'requests': transport.request_count, 'signed': bool(args.signing_key), 'reason': batch.get('reason')}))

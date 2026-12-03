@@ -29,7 +29,8 @@ assert.equal(network,0);
 // Configure only server-owned trust settings and a synthetic private storage object.
 const keys=generateKeyPairSync('ed25519');settings.MGJ_INVENTORY_SOURCE_PUBLIC_KEY=keys.publicKey.export({format:'jwk'}).x;settings.MGJ_INVENTORY_SOURCE_KEY_ID='synthetic-only';
 const keyId='synthetic-only',raw=Buffer.from(JSON.stringify({schemaVersion:2,source:'meiguanjia',status:'success',storeId:store.id,companyId:store.company_id,mgjShopId:'1009951',readBatchId:'test',readStartedAt:new Date(Date.now()-1000).toISOString(),observedAt:new Date(Date.now()-500).toISOString(),sourceUpdatedAt:null,atomicSnapshot:false,consistency:'before_after_match',consistencyFields:['id','name','num','unit'],declaredTotal:1,beforeCount:1,afterCount:1,rows:[{storeId:store.id,mgjShopId:'1009951',mgjProductId:'1',name:'合成商品',quantity:'0',unit:null,safetyStock:'0',inprice:'private'}]}));
-const signed={version:2,keyId,payload:raw.toString('base64url'),signature:sign(null,Buffer.concat([Buffer.from('mgj-inventory-read-v2\n'+keyId+'\n'),raw]),keys.privateKey).toString('base64url')};
+const signState=data=>{const bytes=Buffer.from(JSON.stringify(data));return {version:2,keyId,payload:bytes.toString('base64url'),signature:sign(null,Buffer.concat([Buffer.from('mgj-inventory-read-v2\n'+keyId+'\n'),bytes]),keys.privateKey).toString('base64url')};};
+let signed=signState(JSON.parse(raw));
 let storageReads=0;
 scope.configuredMgjInventorySource=config=>configuredMgjInventorySource({...config,fetchImpl:async(url,options)=>{storageReads++;assert.equal(options.method,'GET');return new Response(JSON.stringify(signed));}});
 session=authorized;res=await post({mode:'real',object_path:'another/store',publicKey:'spoof',mgjShopId:'1837032'});assert.equal(res.status,200);
@@ -38,4 +39,11 @@ session={...authorized,auth_account_id:''};assert.equal((await post()).status,40
 assert.equal(network,0);
 session=authorized;settings.MGJ_INVENTORY_SOURCE_PUBLIC_KEY='malformed';
 res=await post();assert.equal(res.status,200);const badConfig=await res.json();assert.equal(badConfig.status,'failed');assert.deepEqual(badConfig.rows,[]);assert(!JSON.stringify(badConfig).includes('malformed'));assert.equal(storageReads,1);
-console.log('MGJ inventory real HTTP dispatcher: server session/store checks, default pending, spoofed real-mode/reader/snapshot ignored, signed private source accepted only after server authorization; no business writes (synthetic only)');
+settings.MGJ_INVENTORY_SOURCE_PUBLIC_KEY=keys.publicKey.export({format:'jwk'}).x;
+const failure={schemaVersion:2,source:'meiguanjia',status:'deferred',reason:'source_busy',storeId:store.id,companyId:store.company_id,mgjShopId:'1009951',readBatchId:'synthetic-deferred',
+ readStartedAt:new Date(Date.now()-1000).toISOString(),observedAt:new Date(Date.now()-500).toISOString(),sourceUpdatedAt:null,atomicSnapshot:false,rows:[]};
+for(const [data,want] of [[failure,'deferred'],[{...failure,status:'failed'},'failed'],[{...failure,readStartedAt:new Date(Date.now()-301000).toISOString(),observedAt:new Date(Date.now()-300500).toISOString()},'stale'],[{...failure,rows:[{quantity:'999'}]},'failed'],[{...failure,readStartedAt:null},'failed']]){
+ signed=signState(data);res=await post();assert.equal(res.status,200);const result=await res.json();assert.equal(result.status,want);assert.deepEqual(result.rows,[]);assert(!JSON.stringify(result).includes('source_busy'));
+}
+assert.equal(network,0);
+console.log('MGJ inventory actual HTTP dispatcher: session/store access, default pending, spoof rejection, signed private source, success/deferred/failed/expiry and empty unavailable rows passed; synthetic only, no production network/business writes');

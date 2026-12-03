@@ -1,3 +1,10 @@
+## 2026-12-03 · Inventory private local outbox and unavailable-state validation (App version: v693 unchanged)
+
+- Current owner: Codex, isolated inventory branch. Last synchronized base checked: github/main 6f5b9197afe064a8e1fcbac61ddbd4df08a435a4; latest academy main preserved. Existing daily recovery archive and start gates verified; user no-push/no-production instruction takes precedence over publication instructions.
+- Add a private LOCAL signature-verified, scope-bound, field-whitelisted atomic queue with nonblocking independent writer lock, readback, same-envelope idempotency, fixed expiry and rejection of older/overlapping states. No network, upload mode, existing sync lock/state access, scheduler or production credentials.
+- Failed/deferred states now get a new acquisition interval and batch ID with empty rows; scoped server projection checks their timestamps and refuses expired replay. No old success is renewed. Local queue concurrency is not cloud CAS; remote delivery remains unimplemented.
+- See docs/operations/inventory-private-outbox.md for invariants, failure recovery and test evidence. Production signing/trust, remote transport, real-account acceptance, complete release gates and deployment remain outstanding. No new real source requests, cloud object writes, business mutations, migrations, permission/schedule changes, push or deployment.
+
 ## 2026-12-03 · Inventory source schema and private verified reader candidate (App version: v693 unchanged)
 
 - Based on verified main64a045e6 in the isolated inventory branch; preserve later finance/customer/report changes. Source reads remain bounded and read-only, coordinate legacy and verified request-turn locks, and never install/reconfigure runtime tasks.

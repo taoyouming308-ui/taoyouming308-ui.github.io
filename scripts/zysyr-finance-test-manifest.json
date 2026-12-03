@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "description": "Single source of truth for finance regression tests used by pre-push and GitHub Actions.",
   "steps": [
+    {"runtime":"python", "args":["-m","unittest","scripts/test_mgj_inventory_outbox.py"]},
     {"runtime":"node", "script":"test-mgj-inventory-storage.mjs"},
     {"runtime":"node", "script":"test-mgj-inventory-signed-pipeline.mjs"},
     {"runtime":"python", "args":["-m","unittest","scripts/test_mgj_inventory_source.py"]},

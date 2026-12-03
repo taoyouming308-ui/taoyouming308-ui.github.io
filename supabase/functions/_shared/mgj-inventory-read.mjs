@@ -24,6 +24,13 @@ export function assertInventoryReadAccess(session,store) {
       !session.auth_store_records.some(s=>s.id===store.id && s.company_id===store.company_id && s.status==='active')) throw Error('门店库存读取范围未授权');
 }
 export function projectMgjReadBatch(batch,scope,now=Date.now()) {
+  if (['failed','deferred'].includes(batch?.status)) {
+    if (batch.schemaVersion!==2 || batch.source!=='meiguanjia' || batch.storeId!==scope.storeId || batch.companyId!==scope.companyId || batch.mgjShopId!==scope.mgjShopId ||
+        !nonempty(batch.readBatchId) || !Array.isArray(batch.rows) || batch.rows.length || batch.sourceUpdatedAt!==null || batch.atomicSnapshot!==false || typeof batch.reason!=='string' || !/^[a-z_]{1,64}$/.test(batch.reason)) throw Error('invalid_inventory_failure');
+    const start=inventoryTime(batch.readStartedAt),observed=inventoryTime(batch.observedAt);
+    if (!Number.isFinite(start) || !Number.isFinite(observed) || observed<start || observed>now || observed-start>MGJ_INVENTORY_MAX_READ_MS) throw Error('invalid_inventory_time');
+    return unavailableInventory(scope.storeId,start+MGJ_INVENTORY_MAX_AGE_MS<=now?'stale':batch.status);
+  }
   if (!batch || batch.schemaVersion!==2 || batch.source!=='meiguanjia' || batch.status!=='success' || batch.atomicSnapshot!==false || batch.consistency!=='before_after_match' || JSON.stringify(batch.consistencyFields)!==JSON.stringify(['id','name','num','unit']) ||
       batch.storeId!==scope.storeId || batch.companyId!==scope.companyId || batch.mgjShopId!==scope.mgjShopId || !nonempty(batch.readBatchId) ||
       !Number.isSafeInteger(batch.declaredTotal) || batch.declaredTotal<0 || batch.declaredTotal>MGJ_INVENTORY_MAX_ROWS ||
@@ -57,7 +64,6 @@ export async function readMgjInventory({session,store,reader=null,mapping=null,n
       new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('inventory_deadline'));},timeoutMs);}),
     ]);
     if (controller.signal.aborted) throw Error('inventory_aborted');
-    if (batch?.status==='deferred') return unavailableInventory(store.id,'deferred');
     return projectMgjReadBatch(batch,mapping,now());
   } catch { return unavailableInventory(store.id,'failed'); }
   finally { clearTimeout(timer); }
