@@ -23,6 +23,19 @@ async function run(){
     await page.getByText('本地预览：美管加库存尚未接通，数量未知').first().waitFor();
     assert.equal(await page.locator('#inventory-forms:visible').count(),0);
     assert.equal(await page.locator('#inventory-records tbody tr').count(),0);
+    const inventoryRequest = [];
+    await page.route('https://pdssrmpeiuwvxzsgschm.supabase.co/functions/v1/mgj-inventory-read', async route => {
+      inventoryRequest.push({body:route.request().postDataJSON(), auth:route.request().headers().authorization});
+      await route.fulfill({json:{status:'pending'}});
+    });
+    await page.evaluate(async()=>{
+      const token=window.authAccessToken;
+      window.authAccessToken=()=> 'synthetic-modern-session';
+      try {
+        await apiRequest('mgj_inventory_read',{store:'自由手艺人',month:'2026-12',session_token:'not-for-inventory'});
+      } finally { window.authAccessToken=token; }
+    });
+    assert.deepEqual(inventoryRequest,[{body:{operation:'mgj_inventory_read',store:'自由手艺人'},auth:'Bearer synthetic-modern-session'}]);
     await page.evaluate(()=>{
       window.isLocalPreview=()=>false;window.__calls=[];
       const select=document.getElementById('store-select');select.add(new Option('第二门店','第二门店'));

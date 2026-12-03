@@ -27,7 +27,7 @@ let actor = makeScope('finance','company');
 let authStatus = 200, authCalls = 0, relayCalls = [];
 const scope = vm.createContext({Error, console, Request, Response, TextEncoder, readMgjInventory, assertInventoryReadAccess,
   unavailableInventory, configuredMgjInventorySource,
-  Deno:{env:{get:key=>settings[key]||''},serve:fn=>scope.handler=fn},
+  Deno:{env:{get:key=>settings[key]||''},serve:fn=>scope.handler=fn},AbortSignal,
   fetch:async (url, options) => {
     assert.equal(url,settings.SUPABASE_URL+'/functions/v1/operations-auth');
     assert.equal(options.method,'POST');
@@ -35,7 +35,7 @@ const scope = vm.createContext({Error, console, Request, Response, TextEncoder, 
     authCalls++;
     return Response.json(actor,{status:authStatus});
   }});
-vm.runInContext(stripTypeScriptTypes(fs.readFileSync('supabase/functions/operations-api/index.ts','utf8').replace(/^import .*;\n/gm,'')),scope);
+vm.runInContext(stripTypeScriptTypes(fs.readFileSync('supabase/functions/mgj-inventory-read/index.ts','utf8').replace(/^import .*;\n/gm,'')),scope);
 let legacyCalls = 0;
 scope.requireSession = scope.staffReportSession = async () => {
   legacyCalls++;
@@ -62,6 +62,9 @@ assert.equal(authCalls,1);assert.equal(relayCalls.length,0);
 const keys=generateKeyPairSync('ed25519'),keyId='synthetic-only';
 settings.MGJ_INVENTORY_SOURCE_PUBLIC_KEY=keys.publicKey.export({format:'jwk'}).x;
 settings.MGJ_INVENTORY_SOURCE_KEY_ID=keyId;
+await expect(await post(),200,'pending',free);
+assert.equal(relayCalls.length,0,'disabled read must not reach the relay even with trust preconfigured');
+settings.MGJ_INVENTORY_READ_ENABLED='1';
 const readState=(store,status='success',expired=false)=>{
   const start=Date.now()-(expired?301000:1000);
   const common={schemaVersion:2,source:'meiguanjia',status,storeId:store.id,companyId:store.company_id,

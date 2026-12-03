@@ -153,6 +153,7 @@ class OutboxTests(unittest.TestCase):
         self.assertEqual(target.read_bytes(),original)
     def test_permissive_modes_existing_business_runtime_and_repo_roots_rejected(self):
         self.outbox.mkdir(mode=0o755)
+        self.outbox.chmod(0o755)  # Exercise an unsafe input even under a restrictive umask.
         with self.assertRaisesRegex(ValueError,'directory_unverified'):self.stage()
         for root in [Path.home()/'.hermes/inventory-test',Path(box.__file__).parent.parent/'inventory-test']:
             with self.assertRaisesRegex(ValueError,'runtime_path'):box.stage_inventory(self.signed(),self.trust,'ziyou',root,self.now)

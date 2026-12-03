@@ -1,3 +1,9 @@
+## 2026-12-03 · Inventory v694 release candidate (App version: v694)
+
+- Current owner: Codex in the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197, live Pages v693. v694 is the local candidate version, subject to confirmation against main before publication.
+- Use standalone inventory read and ingest functions. Production operations-api differs from GitHub main and stays outside this release. The candidate leaves its source byte-for-byte at main. Validate the revised browser routing and real isolated PostgREST results before activation.
+- Complete the deployed baseline, snapshot-only migration, separate receiver, secure default-off and actual two-role/two-store field checks in the order documented in docs/operations/inventory-release.md. Existing external synchronization is not part of the rollout.
+
 ## 2026-12-03 · Inventory signing and formal readback preparation (App version: v693 unchanged)
 
 - Current owner: Codex on the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197. Startup checks and existing recovery archive verified.
