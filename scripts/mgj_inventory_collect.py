@@ -222,17 +222,19 @@ class SourceTransport:
                     log.write(json.dumps(receipt)+'\n')
 
 def sign_inventory_batch(batch, key_path, key_id):
-    import re
     from cryptography.hazmat.primitives import serialization
-    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-    if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', key_id):
-        raise InventoryFailure('invalid_source_key_id')
     key_path = Path(key_path).resolve()
     if key_path.is_relative_to(HOME.resolve()):
         raise InventoryFailure('existing_business_key_reuse_rejected')
     if key_path.stat().st_mode & 0o077:
         raise InventoryFailure('private_key_mode_unverified')
     key = serialization.load_pem_private_key(key_path.read_bytes(), password=None)
+    return sign_inventory_with_key(batch, key, key_id)
+
+def sign_inventory_with_key(batch, key, key_id):
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', key_id):
+        raise InventoryFailure('invalid_source_key_id')
     if not isinstance(key, Ed25519PrivateKey):
         raise InventoryFailure('invalid_source_key')
     raw = json.dumps(batch, ensure_ascii=False, separators=(',', ':')).encode()
@@ -247,11 +249,24 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--ledger', type=Path, required=True)
     parser.add_argument('--evidence-dir', type=Path)
-    parser.add_argument('--signing-key', type=Path)
+    signing = parser.add_mutually_exclusive_group()
+    signing.add_argument('--signing-key', type=Path)
+    signing.add_argument('--keychain-signer', action='store_true', help='read the dedicated pre-provisioned macOS signer')
     parser.add_argument('--key-id')
     args = parser.parse_args()
     if bool(args.signing_key) != bool(args.key_id):
         parser.error('signing-key and key-id must be supplied together')
+    keychain_key, keychain_id = None, None
+    if args.keychain_signer:
+        try:
+            try:
+                from scripts.mgj_inventory_keychain import inspect_signer, public_identity
+            except ModuleNotFoundError:
+                from mgj_inventory_keychain import inspect_signer, public_identity
+            keychain_key, _ = inspect_signer()
+            keychain_id = public_identity(keychain_key)['keyId']
+        except Exception:
+            parser.error('dedicated Keychain signer unavailable; no source request was made')
     protected = HOME.resolve()
     destinations = [args.output, args.ledger] + ([args.evidence_dir] if args.evidence_dir else [])
     if any(p.resolve().is_relative_to(protected) for p in destinations) or args.output.resolve() == args.ledger.resolve() or (args.signing_key and any(p.resolve() == args.signing_key.resolve() for p in destinations)):
@@ -272,9 +287,13 @@ def main():
         status = 'deferred' if isinstance(error, InventoryDeferred) else 'failed'
         reason = str(error) if re.fullmatch(r'[a-z_]{1,64}', str(error)) else 'source_unavailable'
         batch = unavailable_batch(scope, status, reason, started, datetime.now(timezone.utc).isoformat())
-    output = sign_inventory_batch(batch, args.signing_key, args.key_id) if args.signing_key else batch
+    output = batch
+    if keychain_key is not None:
+        output = sign_inventory_with_key(batch, keychain_key, keychain_id)
+    elif args.signing_key:
+        output = sign_inventory_batch(batch, args.signing_key, args.key_id)
     private_write(args.output, (json.dumps(output, ensure_ascii=False)+'\n').encode())
-    print(json.dumps({'status': batch['status'], 'store': args.store, 'rows': len(batch['rows']), 'requests': transport.request_count, 'signed': bool(args.signing_key), 'reason': batch.get('reason')}))
+    print(json.dumps({'status': batch['status'], 'store': args.store, 'rows': len(batch['rows']), 'requests': transport.request_count, 'signed': bool(args.signing_key or keychain_key), 'reason': batch.get('reason')}))
 
 if __name__ == '__main__':
     main()

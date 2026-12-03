@@ -1,3 +1,10 @@
+## 2026-12-03 · Inventory signing and formal readback preparation (App version: v693 unchanged)
+
+- Current owner: Codex on the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197. Startup checks and existing recovery archive verified.
+- Dedicated local inventory Ed25519 identity in the Mac login keychain. Cross-process public proof verified with a separate message domain. The collector can read the existing item before any source request. No signing secret in the workspace or delivery package.
+- Live read-only configuration/grant rechecks show two active mapped stores and company shareholder/finance coverage. The shareholder has an inventory navigation entry. Offline formal evidence checker covers two stores by two roles, with a four-case historical rehearsal and distinct failure checks.
+- Public configuration, dormant ingestion and formal evidence capture are described in docs/operations/inventory-prelaunch-signing.md. No production trust setting, hosted deployment, new inventory source query or synchronization change. Actual account login/readback requires an authorized hosted candidate and fresh source batch.
+
 ## 2026-12-03 · Inventory prelaunch authorization acceptance (App version: v693 unchanged)
 
 - Current owner: Codex on the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197. The inventory operation now uses modern Auth before the generic legacy/staff-session handlers and resolves only an active same-company store in the resulting scope. A wrong store request returns denial before a relay read. Other operation and synchronization paths are unaffected.
