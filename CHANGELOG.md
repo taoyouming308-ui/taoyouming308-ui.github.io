@@ -2925,3 +2925,20 @@ Owner approved direct HTTPS only for vip12.meiguanjia.net after the system proxy
 - Focused synthetic diagnostics/installer tests pass. Existing runtime scheduling tests are reconciled with separate preservation coverage. Full publication gates and natural-batch readback remain required before completion.
 
 - Included proven gap-code correction: absent optional employee/config lists retain explicit missing evidence under `emp_list_missing` / `pay_configs_missing`, satisfying the unchanged lower-case server schema. No business amounts, source records or ledger semantics change. This reproducible defect is not yet established as the only live cause.
+## 2026-12-01 · 发型审美训练：安全帽复位与韩系高蓬松参考图（v693 不变）
+
+- 新增 `aesthetic-2026-12-01`：训练前额双向毛流、顶区支撑弱、侧后粗密且每天长时间戴安全帽时，如何在韩系三七分参考图的即时高度与摘帽后两分钟可复位之间取舍。
+- 新增同一虚构成年男性当前发型的正面、两个真实侧面与背面 AI WebP；不展示参考图、拟议设计、烫发、改造或安全帽恢复结果，不把配图当作发径、密度、毛流力量、职业或生活习惯的证据。
+- 六步答案覆盖人物证据、风格翻译、轮廓层次、分区质感、四状态验收和门店话术；五项复盘保持未作答自查，不虚构成绩。仅更新 feed、图片、透明审核及交接记录，不改 App 代码、版本、旧研习院 feed、业务数据、权限、同步或自动化。
+
+## 2026-12-02 · 发型审美训练：肩线碰撞与高层次参考图（v693 不变）
+
+- 新增 `aesthetic-2026-12-02`：训练颈部偏短、发尾正落肩线外翻且只愿三分钟自然吹干时，如何在摄影棚高层次参考图的即时轻盈与日常底线稳定之间取舍。
+- 新增同一虚构成年女性当前发型的正面、两个真实侧面与背面 AI WebP；不展示参考图、拟议设计、改造、圆梳效果或十周长成结果，不把配图当作发径、密度、孔隙、受损、职业或生活习惯的证据。
+- 六步答案覆盖人物证据、风格翻译、底线与层次、分区质感、衣领和转头验收及门店话术；五项复盘保持未作答自查，不虚构成绩。继续保留尚未发布的 12 月 1 日候选；仅更新 feed、图片、透明审核及交接记录，不改 App 代码、版本、旧研习院 feed、业务数据、权限、同步或自动化。
+
+## 2026-12-03 · 发型审美训练：正面包脸与侧背三维平衡（v693 不变）
+
+- 新增 `aesthetic-2026-12-03`：训练正面希望包脸显小、侧面却上后枕偏平且耳后低位堆重时，如何在前区遮盖量与正侧背一致之间取舍。
+- 新增同一虚构成年女性当前发型的正面、两个真实侧面与背面 AI WebP；不展示参考图、拟议设计、改造或八周长成结果，不把配图当作头骨、发径、密度、毛流、职业或生活习惯的证据。
+- 六步答案覆盖人物证据、风格定位、前区落点与后枕重心、分区质感、四状态验收和门店话术；五项复盘保持未作答自查，不虚构成绩。继续保留尚未发布的 12 月 1–2 日候选并整合最新 main 的每日图文课；不改 App 代码、版本、旧研习院 feed、业务数据、权限、同步或自动化。
