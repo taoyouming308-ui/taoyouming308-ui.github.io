@@ -5491,7 +5491,14 @@ function inventoryQuantity(value: unknown): number {
 }
 
 async function mgjInventoryRead(payload: JsonRecord, session: JsonRecord): Promise<JsonRecord> {
-  const store = await selectedStoreInfo(session, payload);
+  const companyId = cleanText(session.auth_company_id, 40);
+  const requested = cleanText(payload.store, 100);
+  const records = Array.isArray(session.auth_store_records) ? session.auth_store_records as JsonRecord[] : [];
+  const scoped = records.filter((store) => companyId && cleanText(store.company_id, 40) === companyId
+    && store.status === "active"
+    && (session.auth_scope_type === "company" || cleanText(store.id, 40) === cleanText(session.auth_store_id, 40)));
+  const store = requested ? scoped.find((row) => cleanText(row.name, 100) === requested) : scoped[0];
+  if (!store) throw new Error("当前账号无权读取所选门店库存");
   assertInventoryReadAccess(session,store);
   // Trust config and relay routing are server-owned. No request field enables a source.
   let snapshot;
@@ -7707,6 +7714,18 @@ async function handleOperationsApiRequest(
   const operation = cleanText(payload.operation, 40);
   onOperation(operation);
   try {
+    if (operation === "mgj_inventory_read") {
+      // Legacy requireSession can update session bookkeeping. Inventory reads
+      // use the modern Auth path only, before either legacy branch is reached.
+      if (Object.prototype.hasOwnProperty.call(payload, "employee_session_token")) {
+        throw new Error("员工报表会话无权读取美管加库存");
+      }
+      const session = await authSession(request);
+      if (!session) throw new Error("请重新登录经营账号");
+      const response = json(await mgjInventoryRead(payload, session));
+      response.headers.set("Cache-Control", "no-store");
+      return response;
+    }
     const employeeReader = Object.prototype.hasOwnProperty.call(payload, "employee_session_token")
       ? await staffReportSession(payload, restRows, sha256) : null;
     if (operation === "login") return json(await login(payload, request));
@@ -7833,7 +7852,6 @@ async function handleOperationsApiRequest(
     if (operation === "salary_generate") return json(await generateSalary(payload, session));
     if (operation === "salary_transition") return json(await transitionSalary(payload, session));
     if (operation === "payroll_record_reverse") return json(await reversePayrollRecord(payload, session));
-    if (operation === "mgj_inventory_read") return json(await mgjInventoryRead(payload, session));
     if (operation === "inventory_center") return json(await inventoryCenter(payload, session));
     if (operation === "purchase_order_save") return json(await savePurchaseOrder(payload, session));
     if (operation === "purchase_order_transition") return json(await transitionPurchaseOrder(payload, session));

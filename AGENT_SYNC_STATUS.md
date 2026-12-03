@@ -1,3 +1,10 @@
+## 2026-12-03 · Inventory prelaunch authorization acceptance (App version: v693 unchanged)
+
+- Current owner: Codex on the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197. The inventory operation now uses modern Auth before the generic legacy/staff-session handlers and resolves only an active same-company store in the resulting scope. A wrong store request returns denial before a relay read. Other operation and synchronization paths are unaffected.
+- Live read-only checks identified active mappings for both target stores and two company-scope eligible accounts (shareholder and finance). Production ingress, relay schema/RPCs and the three inventory environment entries are absent. Account configuration review is distinct from real account sign-in to the candidate.
+- Local HTTP tests use the actual modern Auth scope mapping with synthetic credentials and assert no fallback/legacy session activity. Private real-source captures are read back separately against the laboratory key at observation time and at the actual current clock. Do not publish inventory rows, credentials or private evidence in Git.
+- Deno checks, focused Auth/relay/browser and release-integrity checks pass. No hosted migration, production write, key provisioning, sync change, push or deployment. Actual authenticated hosted inventory acceptance is pending.
+
 ## 2026-12-03 · Inventory snapshot relay candidate (App version: v693 unchanged)
 
 - Current owner: Codex on the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197. Local recovery archive and start checks verified.
