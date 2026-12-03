@@ -1,0 +1,45 @@
+{
+  "batch": "aesthetic-2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "6f5b9197afe064a8e1fcbac61ddbd4df08a435a4",
+  "parentCandidate": "e89a9cd67e09a77bff9b18af8d4adc591bb55758",
+  "integratedCandidate": "f32fb09",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured anatomy, actual hair density or diameter, natural growth force, reference reproducibility, or that any proposed cut has been performed and maintained for eight weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional front-concealment versus three-dimensional bob-balance case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All fifty-three published feed objects and the still-pending December 1–2 objects remain preserved; one unique stable December 3 ID is appended",
+      "Visible current front closure, upper-occipital outline and lower rear weight are separated from fictional zonal diameter, density, growth, occupation, ear-tuck routine and reference conditions",
+      "A/B benefits, costs, priorities, stop conditions and switch signals are explicit; no proposed haircut, styling result or eight-week outcome is presented as completed",
+      "Generated four-view image shows one consistent fictional adult in the current grown-out state, with complete head, hair baseline, neck and shoulders; it does not show the reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual skull, face, neck and shoulder dimensions, density, diameter, support, growth direction and rebound are not established by the image; case-only settings require live verification",
+      "A front-only reference plus four-state observation can guide translation but cannot prove three-minute home reproducibility or eight-week stability",
+      "Preparer audit is not independent scientific, medical, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-03-front-cover-back-depth.webp",
+    "sha256": "8358f6074b353cf3ea6b739d266103b950983e2a6b66cbb7e0fa1b8c516d2340",
+    "dimensions": "1312x1199",
+    "bytes": 83830,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "3cea36b8e3cdd880eab516926843c9a73a8be29fbcc5594fa00bbfc246dc96bc",
+    "caseCanonicalSha256": "2025ef65ddb776a384eb18d02006f964490bbb21d125fb8542bfa59beea69b23"
+  },
+  "localChecks": {
+    "content": "passed: test-aesthetic-daily (56 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge, aesthetic coach endpoint, check-version-sync (v693), check-release-integrity, smoke-test-app, check-agent-sync-status, 57 Meiguanjia history/backlog preservation tests and diff checks",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI browser gate remains mandatory",
+    "sql": "not runnable locally: Docker is absent; exact protected CI PostgreSQL 17 gate remains mandatory",
+    "protectedCI": "pending exact-head pull-request run; no pass is claimed"
+  }
+}
