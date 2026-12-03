@@ -1,3 +1,10 @@
+## 2026-12-03 · Inventory snapshot relay candidate (App version: v693 unchanged)
+
+- Current owner: Codex on the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197. Local recovery archive and start checks verified.
+- Add manual signed delivery, separately gated ingest, and a private latest-state Postgres relay scoped to the two stores. The read API selects the authenticated store before the RPC and re-verifies the stored envelope. The prior Storage prototype is superseded.
+- DB serializes competing requests per store, expires from the original read interval, rejects old/overlapping batches, and acknowledges exact retries. Loopback delivery and isolated database tests exercise grants and readback. Candidate and test instructions are in docs/operations/inventory-snapshot-relay.md.
+- Production identity, migration, function activation, gateway and real-account acceptance remain outstanding. The user has kept this work isolated. Source cap and priority remain in force; manual reads do not promise continuous coverage.
+
 ## 2026-12-03 · Inventory private local outbox and unavailable-state validation (App version: v693 unchanged)
 
 - Current owner: Codex, isolated inventory branch. Last synchronized base checked: github/main 6f5b9197afe064a8e1fcbac61ddbd4df08a435a4; latest academy main preserved. Existing daily recovery archive and start gates verified; user no-push/no-production instruction takes precedence over publication instructions.

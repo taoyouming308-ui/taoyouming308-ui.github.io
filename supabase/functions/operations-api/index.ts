@@ -1,5 +1,5 @@
 import { readMgjInventory, assertInventoryReadAccess, unavailableInventory } from '../_shared/mgj-inventory-read.mjs';
-import { configuredMgjInventorySource } from '../_shared/mgj-inventory-storage.mjs';
+import { configuredMgjInventorySource } from '../_shared/mgj-inventory-relay.mjs';
 import {VOUCHER_AI_TEST_IMAGE} from '../_shared/voucher-ai-test-image.mjs';
 import {resolveVoucherAI,publicVoucherAI,sealVoucherKey,validateVoucherAIInput,voucherAPIURL,voucherAPIProtocol,checkVoucherModelAccess,DEFAULT_VOUCHER_API_URL} from '../_shared/voucher-ai-settings.mjs';
 import { recognizePettyVoucherOpenAI, PETTY_VOUCHER_OPENAI_MODEL } from '../_shared/petty-voucher-openai.mjs';
@@ -5493,7 +5493,7 @@ function inventoryQuantity(value: unknown): number {
 async function mgjInventoryRead(payload: JsonRecord, session: JsonRecord): Promise<JsonRecord> {
   const store = await selectedStoreInfo(session, payload);
   assertInventoryReadAccess(session,store);
-  // Trust config and object paths are server-owned. No request field enables a source.
+  // Trust config and relay routing are server-owned. No request field enables a source.
   let snapshot;
   try {
     const source = configuredMgjInventorySource({store,supabaseUrl:SUPABASE_URL,serviceKey:SERVICE_KEY,

@@ -7,7 +7,7 @@ function decode(x,max) {
   if (bytes.length>max) throw Error('source_too_large');
   return bytes;
 }
-export function createVerifiedMgjInventoryReader({readEnvelope,publicKey,keyId,webCrypto=globalThis.crypto}) {
+export function createVerifiedMgjInventoryReader({readEnvelope,publicKey,keyId,webCrypto=globalThis.crypto,requireCanonicalBody=false}) {
   if (typeof readEnvelope!=='function' || !/^[A-Za-z0-9_-]{1,64}$/.test(keyId)) throw Error('source_not_configured');
   const rawKey=decode(publicKey,32);if(rawKey.length!==32)throw Error('invalid_source_key');
   let imported;
@@ -15,14 +15,17 @@ export function createVerifiedMgjInventoryReader({readEnvelope,publicKey,keyId,w
     if(scope.signal?.aborted)throw Error('inventory_aborted');
     const envelope=await readEnvelope(scope);
     if(scope.signal?.aborted)throw Error('inventory_aborted');
-    if (!envelope || Object.keys(envelope).some(k=>!['version','keyId','payload','signature'].includes(k)) || envelope.version!==2 || envelope.keyId!==keyId) throw Error('untrusted_inventory_source');
+    if (envelope === null) return null; // Private relay has not received a state for this store.
+    if (!envelope || Array.isArray(envelope) || Object.keys(envelope).some(k=>!['version','keyId','payload','signature'].includes(k)) || envelope.version!==2 || envelope.keyId!==keyId) throw Error('untrusted_inventory_source');
     const body=decode(envelope.payload,MAX_BODY_BYTES),signature=decode(envelope.signature,64);
     if(signature.length!==64)throw Error('invalid_source_signature');
     imported ||= webCrypto.subtle.importKey('raw',rawKey,{name:'Ed25519'},false,['verify']);
     const prefix=new TextEncoder().encode(DOMAIN+keyId+'\n'),signed=new Uint8Array(prefix.length+body.length);signed.set(prefix);signed.set(body,prefix.length);
     if(!await webCrypto.subtle.verify('Ed25519',await imported,signature,signed))throw Error('untrusted_inventory_signature');
     if(scope.signal?.aborted)throw Error('inventory_aborted');
-    const batch=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(body));
+    const rawBody=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(body);
+    const batch=JSON.parse(rawBody);
+    if(requireCanonicalBody && JSON.stringify(batch)!==rawBody)throw Error('noncanonical_inventory_source');
     if(batch.storeId!==scope.storeId || batch.companyId!==scope.companyId || batch.mgjShopId!==scope.mgjShopId)throw Error('cross_store_inventory_source');
     return batch; // Projection, freshness and all row checks run after verification.
   };

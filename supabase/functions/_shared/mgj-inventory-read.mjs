@@ -54,6 +54,16 @@ export function projectMgjReadBatch(batch,scope,now=Date.now()) {
     readStartedAt:batch.readStartedAt,observedAt:batch.observedAt,sourceUpdatedAt:null,validUntil:new Date(validUntil).toISOString(),atomicSnapshot:false,consistency:'before_after_match',consistencyFields:['id','name','num','unit'],
     total:rows.length,rows,message:'全量ID、名称、数量与单位前后核对一致；预警阈值取自分页；非原子读取；以美管加为唯一库存主账'};
 }
+/**
+ * @param {{
+ *   session: Record<string, unknown>,
+ *   store: Record<string, unknown>,
+ *   reader?: ((scope: {storeId: string, companyId: string, mgjShopId: string, signal: AbortSignal}) => Promise<unknown>) | null,
+ *   mapping?: {storeId: string, companyId: string, mgjShopId: string, verified: boolean} | null,
+ *   now?: () => number,
+ *   timeoutMs?: number
+ * }} options
+ */
 export async function readMgjInventory({session,store,reader=null,mapping=null,now=Date.now,timeoutMs=15000}) {
   assertInventoryReadAccess(session,store);
   if (typeof reader!=='function' || mapping?.verified!==true || mapping.storeId!==store.id || mapping.companyId!==store.company_id || !nonempty(mapping.mgjShopId)) return unavailableInventory(store.id);
@@ -64,6 +74,7 @@ export async function readMgjInventory({session,store,reader=null,mapping=null,n
       new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('inventory_deadline'));},timeoutMs);}),
     ]);
     if (controller.signal.aborted) throw Error('inventory_aborted');
+    if (batch === null) return unavailableInventory(store.id);
     return projectMgjReadBatch(batch,mapping,now());
   } catch { return unavailableInventory(store.id,'failed'); }
   finally { clearTimeout(timer); }
