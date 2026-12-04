@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "status": "approved",
+  "reviewedBy": "ChatGPT（本轮AI来源、内容、版权与隐私审校，非独立人工审稿或真人化学安全批准）",
+  "reviewedAt": "2026-12-04T00:08:36.774Z",
+  "approvalReference": "本轮核对PubMed 39642655、32926408及Wiley DOI 10.1111/ics.13061原始摘要，核查近七日检索、证据限制、原创SVG和模拟案例；不使用真实顾客资料。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "2024-11-30在线，2025年3月 Biophysical Chemistry 318:107364；SAXS及固体核磁等原始结构实验，特定硫代乙醇酸铵体系，产业与大学合作。 还原处理早期角蛋白中间丝微观及宏观结构已有变化与膨润，随后氧化可使部分结构恢复。 不能将膨润程度直接当成二硫键还原比例、真人软化终点或安全药力。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "2025-03-12在线，2025年8月 International Journal of Cosmetic Science 47:639–651；离体毛发DVS、AFM和纳米压痕研究，企业研发，交联密度部分为模型估算。 水分可导致毛鳞片和皮质不同程度的膨润，局部响应与交联结构有关。 不能从肉眼毛束体积估算二硫键数量，也不能规定烫发时间。"
+    },
+    {
+      "id": "s3",
+      "verified": true,
+      "basis": "2020-09-14在线，Biopolymers 111:e23401；漂损离体毛发平衡pH、热分析及力学原始实验，特定24小时浸泡条件，产业合作。 特定pH 10组吸水及截面直径增加，交联密度相关指标下降，但pH 3–10组断裂强度没有检测到变化。 不是烫发药剂短时真人实验；不能作为店内pH或软化阈值。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "principle",
+      "verified": true,
+      "basis": "本轮原创SVG，无第三方图片及真人资料"
+    },
+    {
+      "id": "technical",
+      "verified": true,
+      "basis": "本轮原创SVG，无第三方图片及真人资料"
+    },
+    {
+      "id": "aesthetic",
+      "verified": true,
+      "basis": "本轮原创SVG，无第三方图片及真人资料"
+    }
+  ],
+  "contentSha256": "48a17ad35bfcc8269b23f72b95514bcbc51c27baf96e5e1a05d46c01b1154562",
+  "assetSha256": {
+    "assets/2026-12-04/figure1.svg": "05c6ee33e873b5a31ec4cda6bbb541aeee613946b786a5048c2c4c8db23d99e1",
+    "assets/2026-12-04/figure2.svg": "8dd2d7f752cb8c9db93394f0ec8c10a94bf185917318bda3931ac2bf3166f2e3",
+    "assets/2026-12-04/figure3.svg": "d004c5b0963a9266e369600753784bb4e25e6da8edcbdaab8e7d414cb4fb5643"
+  }
+}
