@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "e2123b40c3c38d3918e97cea075063348357f133",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured anatomy, actual hair density or diameter, natural curl behavior, reference reproducibility, or that any proposed fringe or bob has been performed and maintained for ten weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional full-fringe-width versus lower-face-balance case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All fifty-six published feed objects remain preserved; one unique stable December 4 ID is appended",
+      "Visible relative forehead/lower-face width, current outline and texture are separated from fictional zonal diameter, density, curl behavior, occupation, maintenance routine and reference conditions",
+      "A/B benefits, costs, priorities, stop conditions and switch signals are explicit; no proposed haircut, flat-iron result or ten-week outcome is presented as completed",
+      "Generated mobile 2-by-2 four-view image shows one consistent fictional adult in the current natural-dry state, with complete head, hair baseline, neck and shoulders; it does not show the reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual face, skull, neck and shoulder dimensions, density, diameter, curl, shrinkage, support and damage are not established by the image; case-only settings require live verification",
+      "Mirror simulation and multi-state observation can guide fringe translation but cannot prove three-minute home reproducibility or ten-week stability",
+      "Preparer audit is not independent scientific, medical, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-04-fringe-width-lower-face-balance.webp",
+    "sha256": "1dcade7eb595395a78b3f94b29389cc98277c804e2c2582db22d13c8653bf331",
+    "dimensions": "1254x1254",
+    "bytes": 142398,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "6abeb77fbef4eca75c0351098e1d9a2d93a4f2d406f8b646a8898ee0135d0914",
+    "caseCanonicalSha256": "094aeb799b2b95b61c6103b1385bfe3431efc228e6b82e51c36c9d4c6d8f01e4"
+  },
+  "localChecks": {
+    "content": "passed: test-aesthetic-daily (57 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge, 11 aesthetic coach endpoint tests, check-version-sync (v693), check-release-integrity, smoke-test-app, check-agent-sync-status, 126 Meiguanjia customer history/backlog preservation tests and diff checks",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI browser gates remain mandatory",
+    "sql": "not runnable locally: Docker is absent; exact protected CI PostgreSQL 17 gate remains mandatory",
+    "protectedCI": "pending exact-head pull-request run; no pass is claimed"
+  }
+}
