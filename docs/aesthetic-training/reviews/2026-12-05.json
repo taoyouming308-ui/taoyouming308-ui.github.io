@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "bc8380b63a9b2542e0460ee0f45016636652dd44",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured anatomy, actual zonal density or diameter, root support, natural fall, reference reproducibility, or that any proposed bob has been performed and maintained for ten weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional existing-occipital-projection versus front-side-support case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All fifty-seven published feed objects remain preserved; one unique stable December 5 ID is appended",
+      "Visible front/rear silhouette and current outline are separated from fictional zonal diameter, density, root support, occupation, maintenance routine and reference conditions",
+      "A/B benefits, costs, priorities, stop conditions and switch signals are explicit; no proposed haircut, round-brush result or ten-week outcome is presented as completed",
+      "Generated mobile 2-by-2 four-view image shows one consistent fictional adult in the current natural-dry state, with complete head, hair baseline, neck and shoulders; it does not show the reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual face, skull, neck and shoulder dimensions, zonal density, diameter, support, growth direction and damage are not established by the image; case-only settings require live verification",
+      "Mirror simulation and multi-state observation can guide volume redistribution but cannot prove two-minute home reproducibility or ten-week stability",
+      "Preparer audit is not independent scientific, medical, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-05-occipital-front-volume-balance.webp",
+    "sha256": "c52fd83f5a32ec9b88c8b8778632a8a4bbc69baede04c477cd005953c52befb9",
+    "dimensions": "1254x1254",
+    "bytes": 139630,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "123c259fa161a77c23a3cc0bcd1f6a808cb9bc7af4811d108072045f44311b51",
+    "caseCanonicalSha256": "24e3a0181566da1fd2daa9ddbd02379c81f3330fa590cb8576846c3739f537d2"
+  },
+  "localChecks": {
+    "content": "passed: test-aesthetic-daily (58 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge and 11 aesthetic coach endpoint tests",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI browser gates remain mandatory",
+    "sql": "not runnable locally: Docker is absent; exact protected CI PostgreSQL 17 gate remains mandatory",
+    "protectedCI": "pending exact-head pull-request run; no pass is claimed"
+  }
+}
