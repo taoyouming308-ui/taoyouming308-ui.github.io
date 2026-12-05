@@ -64,7 +64,7 @@ for (const id of ['purchase-order-form', 'goods-receipt-form', 'inventory-usage-
   expect(page.includes(`id="${id}"`), `${id} missing`);
 }
 expect(page.includes('移动平均成本') && page.includes('库存流水（成本追溯）'), 'inventory costing and trace display missing');
-expect(page.includes('本页是独立的 ZYSYR 库存账，不读取也不回写美管加'), 'source boundary copy missing');
+expect(page.includes('美管加为唯一库存主账') && page.includes('本页只读') && page.includes("api('mgj_inventory_read'"), 'MGJ read-only source boundary missing');
 
 expect(runtime.includes('MOVING_AVERAGE_MISMATCH') && runtime.includes('balance.quantity<>20'), 'moving-average transaction test missing');
 expect(runtime.includes('OVER_RECEIPT_WAS_NOT_BLOCKED') && runtime.includes('CROSS_STORE_WRITE_WAS_NOT_BLOCKED'), 'over-receipt/store isolation tests missing');
