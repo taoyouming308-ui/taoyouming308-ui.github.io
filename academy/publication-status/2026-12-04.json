@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "state": "preparation_verified_pending_protected_checks",
+  "published": false,
+  "dates": [
+    "2026-12-04"
+  ],
+  "baseSha": "e2123b40c3c38d3918e97cea075063348357f133",
+  "inputHeadSha": "fc6f978f47a16e391fa4e1c6c552147870e381f4",
+  "preparedHeadSha": "33f25efca43776086ad9c4264d7b3f2e2fa7004b",
+  "preparationRun": 47233715434,
+  "preparationArtifact": 15787688220,
+  "preparationArtifactSha256": "ed8026c116dffb97530ae7737efd7ec57479326ce69e5a676204b6dfcc14bfb6",
+  "backupArtifact": 15787656278,
+  "preparationBackupZipSha256": "4cb44c00cd263a42b19fc067b6ed6c4d0908ac5b09334e63f695b2a5d6b52328",
+  "preparationBackupArchiveSha256": "9eb6d13f03c794c0f9cfbe92ee12fcd4052ec56b24e43ef84942e002e7defbde",
+  "baselinePreflightRun": 47233238897,
+  "baselineBackupArtifact": 15787336703,
+  "baselineBackupZipSha256": "5a2fe0eed0e9d8ee4e57c1d2488190c4edc752df2ac6d56463cef81a15ac7775",
+  "baselineBackupArchiveSha256": "234d51c0ac34565350b72d6595900ef671b3ba841e00e0a7d9640258e38da77f",
+  "contentBindingSha256": "3ab8488169ed9dd226ced01dae58f7ed3abed94b183a58fb40d54b134026d3d0",
+  "reviewedAt": "2026-12-04T00:08:36.774Z",
+  "verifiedAt": "2026-12-04T04:25:21.984Z",
+  "verification": {
+    "cloudPrepJob": "success; run 47233715434 job 144707179928",
+    "fullPrePush": "success in prepare-content-branch",
+    "generatedHtmlMatchesPreparedArtifactSha256": true,
+    "localSvgMatchesReviewedContentHash": true,
+    "mainBaselineUnmoved": true,
+    "canonicalReviewDraftSha256Matches": true,
+    "catalogItems": 36,
+    "allPreviouslyPublished35CatalogEntriesPreserved": true,
+    "staticFallbackPreservesAllEntries": true,
+    "notPublication": true
+  },
+  "fileSha256": {
+    "academy/2026-12-04.html": "a7af63051acdfb605a476f798a9a6ea253c6411bd0cc75838c4442b47350fc0a",
+    "academy/catalog.json": "61ea7a3cf6624fdcd50f306d28f1002f748ca13fa11d2edc4f3e2bb00e2230f7",
+    "academy/index.html": "4d7f4278230c7353f0a3f979130fc7e13e646b707c238c92ac233ac6aac095a6",
+    "academy/drafts/2026-12-04.json": "0fee692af51ced61625af60e75f0da38a1867461dad2731fa82029b511735fa5",
+    "academy/reviews/2026-12-04.json": "fe49e7ddf065975aaba7ef2d5e0d7d882f4be3c1d6b1f796ca831e94d8ec49dd",
+    "academy/assets/2026-12-04/figure1.svg": "05c6ee33e873b5a31ec4cda6bbb541aeee613946b786a5048c2c4c8db23d99e1",
+    "academy/assets/2026-12-04/figure2.svg": "8dd2d7f752cb8c9db93394f0ec8c10a94bf185917318bda3931ac2bf3166f2e3",
+    "academy/assets/2026-12-04/figure3.svg": "d004c5b0963a9266e369600753784bb4e25e6da8edcbdaab8e7d414cb4fb5643"
+  },
+  "remaining": [
+    "Exact final-head backup-main and Validate shared app success",
+    "Recheck main and expected head; mark ready and normally merge",
+    "Verify actual Pages files against merged main SHA256"
+  ]
+}
