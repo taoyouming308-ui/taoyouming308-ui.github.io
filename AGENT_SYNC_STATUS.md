@@ -1,4 +1,9 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+## 2026-12-06 · Walk-in customer identity sync candidate (App v693 unchanged)
+
+- Owner: Codex. Scope: verified same-store new walk-ins only, never inferred bookings or service grants. Private backend and canonical worker change; no historical rewrite.
+- Run customer regression and isolated PostgreSQL tests. Release order: reviewed additive RPCs, signed Edge, pinned worker, then opt-in runtime flag. Check an actual lookup and readback before broad enablement. Rollback: disable the flag, preserve identity and archive records. No secrets or customer identities in delivery files.
+
 ## 2026-12-01 · Reviewed academy publication candidate (App version: v693 unchanged)
 
 - Current owner: ChatGPT content publisher. Last synchronized base checked: github/main 64a045e6aed238caaa3aca4dc20e49d916fc095e.
