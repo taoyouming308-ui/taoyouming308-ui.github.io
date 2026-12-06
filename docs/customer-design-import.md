@@ -142,3 +142,10 @@ python3 scripts/import-customer-design-archive.py import --config /workspace/pri
 ```sh
 python3 -m unittest scripts/test_import_customer_design_archive.py
 ```
+### 前台新客直接到店，没有预约
+
+先锁定同门店、营业日、发型师和到店记录 UUID；不要拿同名档案或同一时刻的其他预约代替。用接待记录的完整手机号调用美管加同店精确查客，必须唯一命中、姓名不冲突。不把照片发给查客工具。无结果、多结果、跨店或源不可用均停止，由前台核对。
+
+若主档缺失，部署后由受信任同步端调用 `mgj_reconcile_walkin`，只限这一笔。按“到店 UUID、门店、日期、本次查客手机号的 SHA-256、美管加客户 ID、已核对的接待姓名”传参。重复执行应读回 `already_present`；冲突停下核对。不会改已有主档，不猜消费或次数，不建预约，不授予员工权限。
+
+随后按已有无预约服务流程处理；同一天多次服务应采用稳定的 `manual:日期:到店UUID`，已经存在的服务先核对，勿另建重复档案。顾客身份就绪不代表照片/复盘已导入，更不代表已授权。分别回读设计版本和附件再报告完成。

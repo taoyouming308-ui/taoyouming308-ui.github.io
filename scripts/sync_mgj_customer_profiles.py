@@ -963,6 +963,53 @@ def multipart_post(path, json_data, shop_id, retries=2, config_path=None):
     raise RuntimeError(f"{path}请求失败: {last_error}")
 
 
+def exact_walkin_source(html, phone, label):
+    from html import unescape
+    # Never pair an ID in one row with the mobile/name of another row.
+    ids = set()
+    for row in re.findall(r"<tr\b[^>]*>.*?</tr\s*>", html, re.I | re.S):
+        cells = re.findall(r"<td\b[^>]*>(.*?)</td\s*>", row, re.I | re.S)
+        clean = lambda s: unescape(re.sub(r"<[^>]*>", "", s)).strip()
+        if len(cells) < 2:
+            continue
+        mobile = re.sub(r"[\s()+-]", "", clean(cells[1]))
+        if re.fullmatch(r"(?:0086|86)1[0-9]{10}", mobile):
+            mobile = mobile[-11:]
+        if mobile != phone:
+            continue
+        found = set(re.findall(r"checkAllow\('\d+',\s*'?\d+'?,\s*'?([1-9]\d*)'?,", unescape(row)))
+        if clean(cells[0]) != label.strip() or len(found) != 1:
+            return None
+        ids.update(found)
+    return ids.pop() if len(ids) == 1 else None
+
+
+def reconcile_one_walkin():
+    def api(payload):
+        remain = remaining_run_seconds()
+        if remain is not None and remain < 1:
+            raise SourceDeferred("walkin_budget")
+        return private_customer.request(payload, min(8, int(remain)) if remain is not None else 8)
+    rows = api({"operation":"walkin_candidate"})
+    if not rows:
+        return "no_candidate"
+    if len(rows) != 1:
+        return "review_required"
+    r = rows[0]
+    sid = next((key for key,name in SHOP_NAMES.items() if name == r["shop"]), None)
+    if not sid or not re.fullmatch(r"1[0-9]{10}", r["phone"]):
+        return "review_required"
+    page = form_post("consumerHelp!find.action", {"searchType":"1","keyType":"1","keyword":r["phone"],"isYY":"1","shopId":sid})
+    cid = exact_walkin_source(page,r["phone"],r["label"])
+    if not cid:
+        return "review_required"
+    reply = api({"operation":"walkin_reconcile","receipt":r["receipt"],"shop":r["shop"],"day":r["business_day"],
+                 "digest":hashlib.sha256(r["phone"].encode()).hexdigest(),"customer":cid,"label":r["label"]})
+    if len(reply)!=1 or reply[0].get("outcome") not in ("created","already_present","identity_conflict","retry_readback","reception_changed"):
+        raise ValueError("walkin_receipt_invalid")
+    return reply[0]["outcome"]
+
+
 def search_customer(phone):
     """
     在两家店中搜索客户，返回(cust_id, mem_id, shop_id)或None。
@@ -2361,6 +2408,19 @@ if __name__ == "__main__":
                 status_details.update({**retry_queue_counts(queue), **queue_age_alert(queue), **deferred_metrics()})
                 if booking_query_error:
                     status_details["booking_query_error"] = booking_query_error[:500]
+
+            # Off until the reviewed DB, private Edge and pinned worker are ready.
+            # Existing booking work gets priority; never feed a walk-in to the
+            # older phone-only history/financial refresh queue.
+            if os.environ.get("MGJ_VERIFIED_WALKIN_SYNC") == "1":
+                status_details["walkin_identity"] = "deferred_budget"
+                if run_budget_available(20):
+                    try:
+                        status_details["walkin_identity"] = reconcile_one_walkin()
+                    except SourceDeferred:
+                        status_details["walkin_identity"] = "source_deferred"
+                    except Exception:
+                        status_details["walkin_identity"] = "retry_required"
 
         consecutive_failures = (
             0 if final_status in ("healthy", "deferred") else previous_consecutive_failures + 1
