@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "status": "approved",
+  "reviewedBy": "ChatGPT 内容作者及AI自审（非独立专家）",
+  "reviewedAt": "2026-12-02T00:45:41.489Z",
+  "approvalReference": "用户已授权每日内容生成与AI内容审核后正常发布；本轮AI核对PubMed原始摘要、证据限制、原创SVG及模拟案例隐私，不代表用户逐篇审核或独立科学认证。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "本轮核对PubMed题名、作者、年份、原始摘要与外推限制：https://pubmed.ncbi.nlm.nih.gov/15645104/"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "本轮核对PubMed题名、作者、年份、原始摘要与外推限制：https://pubmed.ncbi.nlm.nih.gov/24797022/"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "fig1",
+      "verified": true,
+      "basis": "本轮原创SVG，无外部资源及真实人物。"
+    },
+    {
+      "id": "fig2",
+      "verified": true,
+      "basis": "本轮原创SVG，无外部资源及真实人物。"
+    },
+    {
+      "id": "fig3",
+      "verified": true,
+      "basis": "本轮原创SVG，无外部资源及真实人物。"
+    }
+  ],
+  "contentSha256": "ff97ad715ade1695da6ec2a6afba8b0f0debafc653fd23a4f70fcedb5cba810f",
+  "assetSha256": {
+    "assets/2026-12-02/figure1.svg": "19fd0a87eb60fa82fcbd4c7884cab74c06f1e9c7b725f409c3f0c26ec25a3192",
+    "assets/2026-12-02/figure2.svg": "0cb1fa4e82565f4a66adb8eb3a31fbde708426ce03c89139e97c4bbe2715f4ce",
+    "assets/2026-12-02/figure3.svg": "7324079c689eeb8de833ca5ee6df9dfa483487e202c3e4766b73ac444d65077e"
+  }
+}
