@@ -15,6 +15,23 @@ SPEC.loader.exec_module(SYNC)
 
 
 class WalkinIdentityTests(unittest.TestCase):
+    def test_lane_is_bounded_and_does_not_hide_failure(self):
+        with mock.patch.object(SYNC,"reconcile_one_walkin",return_value="created") as sync, \
+             mock.patch.object(SYNC,"run_budget_available",return_value=True), \
+             mock.patch.dict(SYNC.os.environ,{"MGJ_VERIFIED_WALKIN_SYNC":"0"}):
+            self.assertEqual(SYNC.run_walkin_identity_lane(),"disabled")
+            sync.assert_not_called()
+        with mock.patch.object(SYNC,"reconcile_one_walkin",return_value="created") as sync, \
+             mock.patch.object(SYNC,"run_budget_available",return_value=False), \
+             mock.patch.dict(SYNC.os.environ,{"MGJ_VERIFIED_WALKIN_SYNC":"1"}):
+            self.assertEqual(SYNC.run_walkin_identity_lane(),"deferred_budget")
+            sync.assert_not_called()
+        for error,expected in [(RuntimeError(),"retry_required"),(SYNC.SourceDeferred("busy"),"source_deferred")]:
+            with mock.patch.object(SYNC,"reconcile_one_walkin",side_effect=error), \
+                 mock.patch.object(SYNC,"run_budget_available",return_value=True), \
+                 mock.patch.dict(SYNC.os.environ,{"MGJ_VERIFIED_WALKIN_SYNC":"1"}):
+                self.assertEqual(SYNC.run_walkin_identity_lane(),expected)
+
     @staticmethod
     def row(cid="17", phone="13000000001", label="示例"):
         return f"""<tr onclick="checkAllow('1',2,{cid},0)"><td>{label}</td><td>{phone}</td></tr>"""

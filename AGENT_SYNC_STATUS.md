@@ -4,6 +4,12 @@
 - Owner: Codex. Scope: verified same-store new walk-ins only, never inferred bookings or service grants. Private backend and canonical worker change; no historical rewrite.
 - Run customer regression and isolated PostgreSQL tests. Release order: reviewed additive RPCs, signed Edge, pinned worker, then opt-in runtime flag. Check an actual lookup and readback before broad enablement. Rollback: disable the flag, preserve identity and archive records. No secrets or customer identities in delivery files.
 
+## 2026-12-10 · Walk-in release activation candidate (App v693 unchanged)
+
+- User authorized production release; not yet installed. #211 first-head protected validate passed. Exact SQL and guarded installer were tested locally, alongside all 172 finance regressions and the full shared gate. Final-head protected CI remains required.
+- The OAuth publisher lacks workflow-write scope; omit the optional workflow edit. Preserve existing protected CI, signed Edge scope tests and the tracked SQL/installer tests. No permission expansion or gate bypass.
+- Enable verified identity lane by default only through staged RPC -> signed Edge -> hash-pinned worker deployment. Existing customer cadence, booking bytes, source-turn helper, finance and user data remain unchanged. Read HERMES_HANDOFF release procedure for rollback and real verification boundaries.
+
 ## 2026-12-01 · Reviewed academy publication candidate (App version: v693 unchanged)
 
 - Current owner: ChatGPT content publisher. Last synchronized base checked: github/main 64a045e6aed238caaa3aca4dc20e49d916fc095e.

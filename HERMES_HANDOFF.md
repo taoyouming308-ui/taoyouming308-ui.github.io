@@ -1,3 +1,11 @@
+## 2026-12-10 · Verified walk-in identity release procedure
+
+User authorized release of the new-customer filing repair. Deploy the additive walk-in RPC migration, then the signed customer Edge before the customer runtime. App version stays v693; no browser shell changes. The worker enables one bounded, same-store, exact-phone plus exact-name lookup before potentially long history work when at least 20 seconds remain; appointment source-turn priority is unchanged. No new schedule or frequency; preserve the current :03/:33 customer cron and disabled Hermes duplicate.
+
+Use `install_mgj_source_turn_repin.py` with its frozen tuple only after exact-head CI and normal merge. Expected preimage: customer 368dffa7 / helper 7caac89a / booking 826ec45d; target customer e1e1d6d2, helper and booking unchanged. The installer makes a private backup, holds existing coordination locks and refuses busy or unknown generations. No broad core deployer. A receipt is not a business acceptance result.
+
+Rollback: at the same quiescent coordinated boundary restore the exact backed-up customer code (never booking, queues or business rows). Leave additive inactive RPCs installed; keep Edge backward-compatible. An environment override `MGJ_VERIFIED_WALKIN_SYNC=0` disables the identity lane for a process. Read back signed candidate/receipt, RPC permissions, cloud profile identity and subsequent scheduled status; never mark photos imported from profile existence.
+
 ## 2026-11-22 · Customer missing-values correction (local review candidate)
 
 The deployed 02:08 booking source already differs in due-date selection only, and the old pinned digest correctly defers customer acquisition. Keep that booking file byte-for-byte in the runtime. Review the exact customer field-authority fix, the matching guard pin, and the narrow known-preimage installer together. Restore neither by changing the pin alone nor by disabling the guard. Synthetic tests, protected CI, coordinated cutover, and later natural readbacks are separate milestones. See the first section of `docs/operations/mgj-source-turns.md`. No scheduler, appointment data, daily finance sync, or outbound changes are authorized here.

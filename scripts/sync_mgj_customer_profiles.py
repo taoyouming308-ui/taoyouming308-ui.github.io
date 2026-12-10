@@ -1010,6 +1010,19 @@ def reconcile_one_walkin():
     return reply[0]["outcome"]
 
 
+def run_walkin_identity_lane():
+    if os.environ.get("MGJ_VERIFIED_WALKIN_SYNC", "1") != "1":
+        return "disabled"
+    if not run_budget_available(20):
+        return "deferred_budget"
+    try:
+        return reconcile_one_walkin()
+    except SourceDeferred:
+        return "source_deferred"
+    except Exception:
+        return "retry_required"
+
+
 def search_customer(phone):
     """
     在两家店中搜索客户，返回(cust_id, mem_id, shop_id)或None。
@@ -2355,6 +2368,9 @@ if __name__ == "__main__":
                 if item.get("phone")
             }
             booking_query_error = ""
+            # One identity lookup before potentially long history work. Source
+            # turns still prioritize appointments; never join the financial queue.
+            status_details["walkin_identity"] = run_walkin_identity_lane()
             try:
                 booking_phones = get_booking_phones(days_back=1, days_forward=2)
             except SourceDeferred:
@@ -2385,12 +2401,12 @@ if __name__ == "__main__":
                     log(f"  ❌ {queue_save_error}")
                 queue_details = {**retry_queue_counts(queue), **queue_age_alert(queue), **deferred_metrics()}
                 log(f"\n📊 完成: ✅ {ok} 成功  ❌ {fail} 失败  ⏭ {skipped} 跳过")
-                status_details = {
+                status_details.update({
                     "success": ok,
                     "failed": fail,
                     "skipped": skipped,
                     **queue_details,
-                }
+                })
                 if booking_query_error:
                     status_details["booking_query_error"] = booking_query_error[:500]
                 if queue_save_error:
@@ -2408,19 +2424,6 @@ if __name__ == "__main__":
                 status_details.update({**retry_queue_counts(queue), **queue_age_alert(queue), **deferred_metrics()})
                 if booking_query_error:
                     status_details["booking_query_error"] = booking_query_error[:500]
-
-            # Off until the reviewed DB, private Edge and pinned worker are ready.
-            # Existing booking work gets priority; never feed a walk-in to the
-            # older phone-only history/financial refresh queue.
-            if os.environ.get("MGJ_VERIFIED_WALKIN_SYNC") == "1":
-                status_details["walkin_identity"] = "deferred_budget"
-                if run_budget_available(20):
-                    try:
-                        status_details["walkin_identity"] = reconcile_one_walkin()
-                    except SourceDeferred:
-                        status_details["walkin_identity"] = "source_deferred"
-                    except Exception:
-                        status_details["walkin_identity"] = "retry_required"
 
         consecutive_failures = (
             0 if final_status in ("healthy", "deferred") else previous_consecutive_failures + 1

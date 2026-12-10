@@ -24,6 +24,24 @@ async function send(payload,{unsigned=false,old=false,domain='mgj-customer-sync\
   assert.equal(calls.length,0,'invalid signatures never touch database');
   for(const payload of [{operation:'delete'}, {...booking,table:'staff'}, {...booking,start:'1900-01-01'}, {...booking,start:'2026-02-31'}, {...booking,limit:50000}, {operation:'profile_read',phone:'x&limit=1000'}])assert.equal((await send(payload)).status,400);
   assert.equal(calls.length,0,'invalid scopes never touch database');
+  const walkin={operation:'walkin_reconcile',receipt:'00000000-0000-4000-8000-000000000001',shop:'自由手艺人',day:today,digest:'a'.repeat(64),customer:'98765',label:'合成示例'};
+  for(const operation of ['walkin_candidate','walkin_reconcile']) {
+    const payload=operation==='walkin_candidate'?{operation}:walkin;
+    for(const options of [{unsigned:true},{old:true},{domain:'mgj-booking-sync\n'}])
+      assert.equal((await send(payload,options)).status,401);
+  }
+  for(const bad of [{...walkin,shop:'其他店'},{...walkin,day:'2000-01-01'},
+      {...walkin,receipt:'x'},{...walkin,digest:'phone'},{...walkin,customer:'x'},
+      {...walkin,label:''},{...walkin,amount:100},{operation:'walkin_candidate',phone:'13000000001'}])
+    assert.equal((await send(bad)).status,400);
+  assert.equal(calls.length,0,'invalid walk-in identity requests cannot touch the database');
+  const oldReceipt=dailyReceipt;dailyReceipt=[{outcome:'already_present'}];
+  assert.equal((await send(walkin)).status,200);
+  assert.match(calls.at(-1).url,/rpc\/mgj_reconcile_walkin$/);
+  assert.deepEqual(JSON.parse(calls.at(-1).init.body),{p_receipt:walkin.receipt,p_shop:walkin.shop,p_day:today,p_digest:walkin.digest,p_source_id:walkin.customer,p_label:walkin.label});
+  dailyReceipt=[];assert.equal((await send({operation:'walkin_candidate'})).status,200);
+  assert.match(calls.at(-1).url,/rpc\/mgj_next_new_walkin$/);
+  dailyReceipt=oldReceipt;
   assert.equal((await send(booking)).status,200);
   assert.match(calls.at(-1).url,/shop_id=in\.\(1009951,1837032\)/);
   assert.match(calls.at(-1).url,/select=customer_phone&/);
