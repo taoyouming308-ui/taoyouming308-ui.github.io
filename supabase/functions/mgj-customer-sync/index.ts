@@ -70,6 +70,20 @@ function validateProfile(value: unknown): Row {
 }
 async function handle(p: Row) {
   switch (p.operation) {
+    case "walkin_candidate": {
+      fields(p, ["operation"]);
+      return {rows: await (await rest("rpc/mgj_next_new_walkin", {method:"POST",body:"{}"})).json()};
+    }
+    case "walkin_reconcile": {
+      fields(p, ["operation","receipt","shop","day","digest","customer","label"]);
+      const day=date(p.day), age=Date.parse(new Date(Date.now()+8*3600000).toISOString().slice(0,10))-Date.parse(day);
+      if(age<0 || age>2*86400000 || !SHOPS.includes(String(p.shop)) ||
+         !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(String(p.receipt)) ||
+         !/^[0-9a-f]{64}$/.test(String(p.digest)) || !/^[1-9][0-9]{0,19}$/.test(String(p.customer)) ||
+         typeof p.label!=="string" || !p.label.trim() || p.label.length>100) throw new Error("invalid_walkin");
+      const body=JSON.stringify({p_receipt:p.receipt,p_shop:p.shop,p_day:day,p_digest:p.digest,p_source_id:p.customer,p_label:p.label});
+      return {rows: await (await rest("rpc/mgj_reconcile_walkin", {method:"POST",body})).json()};
+    }
     case "daily_consumption_write":
     case "daily_consumption_backfill_2026": {
       fields(p, ["operation", "shop", "date", "fetched_at", "source_count", "services"]);

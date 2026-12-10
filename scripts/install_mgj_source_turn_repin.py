@@ -33,12 +33,12 @@ CUSTOMER = 'sync_mgj_all.py'
 # Deliberately not CLI-overridable. Protected release must review any new tuple.
 PREIMAGES = {
     BOOKING: '826ec45da840f78a6c1e5aa5dcc003bfe1cf98ba95ec9f0e71db112740e09a28',
-    CUSTOMER: '53b575ab0b47698adc68db618b6e4c85ea5fb04090fd045cd292b3d1230bb335',
-    MODULE: '5d5628203985a7f9ab9b8a17861b2a598323a1d41bee50c6417a6ff705f2b787',
+    CUSTOMER: '368dffa7cece1103b9e7b3fc09a78ed92fbba4458806aeded7dc460a2d3dff27',
+    MODULE: '7caac89a7f011fad46f6384feda9ddb42dece49a357c4df6ad683ef8c8f7dd28',
 }
 REVIEWED = {
     BOOKING: PREIMAGES[BOOKING],
-    CUSTOMER: '368dffa7cece1103b9e7b3fc09a78ed92fbba4458806aeded7dc460a2d3dff27',
+    CUSTOMER: 'e1e1d6d265a67897bf16317b0d2e97324c6187fc6364363aefd236cf3df5127d',
     MODULE: '7caac89a7f011fad46f6384feda9ddb42dece49a357c4df6ad683ef8c8f7dd28',
 }
 WRITE_ORDER = (CUSTOMER, MODULE)
@@ -360,7 +360,7 @@ def install(booking_sha256, customer_sha256, module_sha256, apply=False, process
                     'targets': {name: sha256(content) for name, content in desired.items()}}
         backup = Path(tempfile.mkdtemp(prefix='mgj-source-turn-repin-backup-', dir=str(BACKUP_PARENT)))
         os.chmod(backup, 0o700)
-        receipt = {'version': 1, 'release': '2026-11-22-customer-source-turn-repin', 'created_at': datetime.now(timezone.utc).isoformat(), 'status': 'prepared',
+        receipt = {'version': 1, 'release': '2026-12-10-verified-walkin-identity', 'created_at': datetime.now(timezone.utc).isoformat(), 'status': 'prepared',
                    'before': {name: metadata(value) for name, value in before.items()},
                    'target': dict(REVIEWED), 'write_order': list(WRITE_ORDER)}
         for name, value in before.items():

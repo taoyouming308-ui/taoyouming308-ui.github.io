@@ -1,4 +1,13 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+## 2026-12-06 · 前台直接到店新客的主档身份补齐（待发布）
+
+- 在预约同步之外增加同店新客身份核对；不建预约，不覆盖现有档案、交易、套餐或员工授权。正式定时任务的开关默认关闭。
+
+## 2026-12-10 · 新客主档修复的发布安装准备
+
+- 在数据库和签名接口就绪后，通过已知版本校验及协作锁安装新客核对任务。保持原定时频率及预约同步代码不变，保留私有备份。
+- 隔离数据库、安装器回归和完整发布钩子已本地通过；保留原受保护 CI，不扩大工作流写权限。实际部署和自然任务验收分别记录，不将审核通过视作上线成功。
+
 ## 2026-12-01 · Reviewed academy publication candidate (App version: v693 unchanged)
 
 - Current owner: ChatGPT content publisher. Last synchronized base checked: github/main 64a045e6aed238caaa3aca4dc20e49d916fc095e.

@@ -14,6 +14,50 @@ SYNC = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(SYNC)
 
 
+class WalkinIdentityTests(unittest.TestCase):
+    def test_lane_is_bounded_and_does_not_hide_failure(self):
+        with mock.patch.object(SYNC,"reconcile_one_walkin",return_value="created") as sync, \
+             mock.patch.object(SYNC,"run_budget_available",return_value=True), \
+             mock.patch.dict(SYNC.os.environ,{"MGJ_VERIFIED_WALKIN_SYNC":"0"}):
+            self.assertEqual(SYNC.run_walkin_identity_lane(),"disabled")
+            sync.assert_not_called()
+        with mock.patch.object(SYNC,"reconcile_one_walkin",return_value="created") as sync, \
+             mock.patch.object(SYNC,"run_budget_available",return_value=False), \
+             mock.patch.dict(SYNC.os.environ,{"MGJ_VERIFIED_WALKIN_SYNC":"1"}):
+            self.assertEqual(SYNC.run_walkin_identity_lane(),"deferred_budget")
+            sync.assert_not_called()
+        for error,expected in [(RuntimeError(),"retry_required"),(SYNC.SourceDeferred("busy"),"source_deferred")]:
+            with mock.patch.object(SYNC,"reconcile_one_walkin",side_effect=error), \
+                 mock.patch.object(SYNC,"run_budget_available",return_value=True), \
+                 mock.patch.dict(SYNC.os.environ,{"MGJ_VERIFIED_WALKIN_SYNC":"1"}):
+                self.assertEqual(SYNC.run_walkin_identity_lane(),expected)
+
+    @staticmethod
+    def row(cid="17", phone="13000000001", label="示例"):
+        return f"""<tr onclick="checkAllow('1',2,{cid},0)"><td>{label}</td><td>{phone}</td></tr>"""
+
+    def test_exact_or_stop(self):
+        verify=lambda data: SYNC.exact_walkin_source(data,"13000000001","示例")
+        self.assertEqual(verify(self.row()+self.row("22","13000000002")), "17")
+        for data in [self.row()+self.row("18"), self.row(phone="130****0001"),
+                     self.row(label="另一个人"), self.row(phone="13000000002"), "login required"]:
+            self.assertIsNone(verify(data))
+
+    def test_walkin_never_calls_financial_sync_or_other_store(self):
+        candidate=dict(receipt="fixture",business_day="2026-12-06",shop="自由手艺人",label="示例",phone="13000000001")
+        with mock.patch.object(SYNC.private_customer,"request",side_effect=[[candidate],[{"outcome":"already_present"}]]) as api, \
+             mock.patch.object(SYNC,"form_post",return_value=self.row()) as search, \
+             mock.patch.object(SYNC,"upsert_customer",side_effect=AssertionError):
+            self.assertEqual(SYNC.reconcile_one_walkin(),"already_present")
+            self.assertEqual(search.call_args.args[1]["shopId"],"1009951")
+            sent=api.call_args.args[0]
+            self.assertEqual(sent["customer"],"17")
+            self.assertNotIn(candidate["phone"],str(sent))
+        with mock.patch.object(SYNC.private_customer,"request",return_value=[candidate]) as api, \
+             mock.patch.object(SYNC,"form_post",return_value=self.row()+self.row("18")):
+            self.assertEqual(SYNC.reconcile_one_walkin(),"review_required")
+            self.assertEqual(api.call_count,1)
+
 # These isolated unit tests must never touch runtime coordination state or network.
 def setUpModule():
     import contextlib
