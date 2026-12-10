@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-10",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "cb1857d8f22ba481b7f320a6b5fb90031ab4ee55",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured face, skull, neck or shoulder proportions, zonal density or diameter, damage, chemical tolerance, home reproducibility, or that any proposed cut and perm has been performed and maintained for twelve weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional long-face and mixed-texture French-curl balance case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All fifty-eight published feed objects remain preserved; one unique stable December 10 ID is appended",
+      "Visible vertical proportions and current outline are separated from fictional zonal diameter, density, old-color condition, lifestyle and reference conditions",
+      "A/B benefits, costs, priorities, stop conditions and switch signals are explicit; no proposed haircut, perm, home result or twelve-week outcome is presented as completed",
+      "Generated mobile 2-by-2 four-view image shows one consistent fictional adult in the current natural-dry state, with complete head, hair baseline, neck and shoulders; it does not show the reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual face, skull, neck and shoulder dimensions, zonal density, diameter, root support, porosity, elasticity and damage are not established by the image; case-only settings require live verification",
+      "Mirror simulation, strand testing and multi-state observation can guide design but cannot prove four-minute home reproducibility or twelve-week stability",
+      "Preparer audit is not independent scientific, medical, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-10-long-face-french-curl-balance.webp",
+    "sha256": "d7395aecdb3ae9017cdecedccc929c85db1e373f092cff702558b54e838fee0f",
+    "dimensions": "1230x1278",
+    "bytes": 101978,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "669369fd919e391a30b4fd973a82a5023cac39724aa884dd1e855cc4256a3ac5",
+    "caseCanonicalSha256": "c138f0cd364f93ce4533c7c6892bdbbe4fb45ea29012d5f0aa318feadff8f780"
+  },
+  "localChecks": {
+    "content": "passed: test-aesthetic-daily (59 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge and 11 aesthetic coach endpoint tests; shared pre-push passed version, release-integrity, smoke and academy checks before reaching its first browser gate",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI browser gates remain mandatory",
+    "sql": "not required for content-only scope; exact protected CI keeps repository database gates",
+    "protectedCI": "pending exact-head pull-request run; no pass is claimed"
+  }
+}
