@@ -1,4 +1,11 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+## 2026-12-11 · Report mouse focus candidate (App version: v694; not yet published)
+
+- Owner: Codex. Scope: native click-to-input focus in editable daily/monthly report cells only. WebKit reproduces missed focus at fractional scaled cell edges. The user's physical iPad failure is not declared fully reproduced or fixed without device acceptance.
+- No report values, accounting, source files, API, permissions, synchronization, database, or business runtime changes. New module neither intercepts keyboard events nor dispatches input/save events; disabled, readonly, inert, modifier/drag-selection and other control boundaries remain protected.
+- Chromium and WebKit isolated browser regressions passed; new Chromium regression joins the existing finance CI manifest. Pinned CI remains Chromium; local WebKit and synthetic composition are not iPad/PWA or OS candidate tests. See docs/report-input-focus-acceptance.txt.
+- Full pre-push, exact-head protected Validate shared app, normal merge and Pages readback are required. Roll back forward by removing only the focus module loader under a higher version, rebuilding the static shell; never revert or rewrite financial data.
+
 ## 2026-12-06 · Walk-in customer identity sync candidate (App v693 unchanged)
 
 - Owner: Codex. Scope: verified same-store new walk-ins only, never inferred bookings or service grants. Private backend and canonical worker change; no historical rewrite.
