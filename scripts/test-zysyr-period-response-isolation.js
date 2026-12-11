@@ -34,7 +34,7 @@ async function run() {
     { view: 'finance-workbench', loader: 'loadPettyCashReport', operations: ['petty_cash_report'], state: 'pettyCash', expectedReads: 1 },
     { view: 'payroll', loader: 'loadPayroll', operations: ['payroll_center'], state: 'payroll' },
     { view: 'salary-report', loader: 'loadSalaryReport', operations: ['payroll_center', 'salary_sheet_read'], state: 'salary' },
-    { view: 'inventory', loader: 'loadInventory', operations: ['inventory_center'], state: 'inventory' }
+    { view: 'inventory', loader: 'loadInventory', operations: ['mgj_inventory_read'], state: 'inventory' }
   ];
 
   for (const test of cases) {
@@ -80,7 +80,7 @@ async function run() {
         const old = window.__readResolvers[operation + ':2026-01'];
         const current = window.__readResolvers[operation + ':2026-02'];
         // Current page wins first; both stale successes and failures arriving later must be ignored.
-        if (current) current.resolve({ marker: 'current', month: '2026-02', operation });
+        if (current) current.resolve(Object.assign({ marker: 'current', month: '2026-02', operation }, operation === 'mgj_inventory_read' ? {source:'meiguanjia',store:'第二门店',status:'pending',rows:[],complete:false,message:'库存来源未接通，数量未知'} : {}));
         if (old && staleOutcome === 'late-success') old.resolve({ marker: 'old', month: '2026-01', operation });
         else if (old) old.reject(new Error('stale request failed after the current response'));
       }
@@ -103,7 +103,7 @@ async function run() {
       assert.equal(snapshot.salaryPayroll && snapshot.salaryPayroll.marker, 'current', 'salary report must preserve current payroll-center data');
       assert.equal(snapshot.salaryPayroll && snapshot.salaryPayroll.month, '2026-02', 'salary report payroll data must stay in the selected period');
     }
-    assert.match(snapshot.status, /已更新/, test.loader + ' should leave a successful current-period status');
+    assert.match(snapshot.status, test.state === 'inventory' ? /数量未知/ : /已更新/, test.loader + ' should retain the current scoped read status');
     }
   }
 

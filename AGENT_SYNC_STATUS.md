@@ -1,3 +1,49 @@
+## 2026-12-03 · Inventory v694 release candidate (App version: v694)
+
+- Current owner: Codex in the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197, live Pages v693. v694 is the local candidate version, subject to confirmation against main before publication.
+- Use standalone inventory read and ingest functions. Production operations-api differs from GitHub main and stays outside this release. The candidate leaves its source byte-for-byte at main. Validate the revised browser routing and real isolated PostgREST results before activation.
+- Complete the deployed baseline, snapshot-only migration, separate receiver, secure default-off and actual two-role/two-store field checks in the order documented in docs/operations/inventory-release.md. Existing external synchronization is not part of the rollout.
+
+## 2026-12-03 · Inventory signing and formal readback preparation (App version: v693 unchanged)
+
+- Current owner: Codex on the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197. Startup checks and existing recovery archive verified.
+- Dedicated local inventory Ed25519 identity in the Mac login keychain. Cross-process public proof verified with a separate message domain. The collector can read the existing item before any source request. No signing secret in the workspace or delivery package.
+- Live read-only configuration/grant rechecks show two active mapped stores and company shareholder/finance coverage. The shareholder has an inventory navigation entry. Offline formal evidence checker covers two stores by two roles, with a four-case historical rehearsal and distinct failure checks.
+- Public configuration, dormant ingestion and formal evidence capture are described in docs/operations/inventory-prelaunch-signing.md. No production trust setting, hosted deployment, new inventory source query or synchronization change. Actual account login/readback requires an authorized hosted candidate and fresh source batch.
+
+## 2026-12-03 · Inventory prelaunch authorization acceptance (App version: v693 unchanged)
+
+- Current owner: Codex on the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197. The inventory operation now uses modern Auth before the generic legacy/staff-session handlers and resolves only an active same-company store in the resulting scope. A wrong store request returns denial before a relay read. Other operation and synchronization paths are unaffected.
+- Live read-only checks identified active mappings for both target stores and two company-scope eligible accounts (shareholder and finance). Production ingress, relay schema/RPCs and the three inventory environment entries are absent. Account configuration review is distinct from real account sign-in to the candidate.
+- Local HTTP tests use the actual modern Auth scope mapping with synthetic credentials and assert no fallback/legacy session activity. Private real-source captures are read back separately against the laboratory key at observation time and at the actual current clock. Do not publish inventory rows, credentials or private evidence in Git.
+- Deno checks, focused Auth/relay/browser and release-integrity checks pass. No hosted migration, production write, key provisioning, sync change, push or deployment. Actual authenticated hosted inventory acceptance is pending.
+
+## 2026-12-03 · Inventory snapshot relay candidate (App version: v693 unchanged)
+
+- Current owner: Codex on the isolated inventory branch. Last synchronized base checked: github/main 6f5b9197. Local recovery archive and start checks verified.
+- Add manual signed delivery, separately gated ingest, and a private latest-state Postgres relay scoped to the two stores. The read API selects the authenticated store before the RPC and re-verifies the stored envelope. The prior Storage prototype is superseded.
+- DB serializes competing requests per store, expires from the original read interval, rejects old/overlapping batches, and acknowledges exact retries. Loopback delivery and isolated database tests exercise grants and readback. Candidate and test instructions are in docs/operations/inventory-snapshot-relay.md.
+- Production identity, migration, function activation, gateway and real-account acceptance remain outstanding. The user has kept this work isolated. Source cap and priority remain in force; manual reads do not promise continuous coverage.
+
+## 2026-12-03 · Inventory private local outbox and unavailable-state validation (App version: v693 unchanged)
+
+- Current owner: Codex, isolated inventory branch. Last synchronized base checked: github/main 6f5b9197afe064a8e1fcbac61ddbd4df08a435a4; latest academy main preserved. Existing daily recovery archive and start gates verified; user no-push/no-production instruction takes precedence over publication instructions.
+- Add a private LOCAL signature-verified, scope-bound, field-whitelisted atomic queue with nonblocking independent writer lock, readback, same-envelope idempotency, fixed expiry and rejection of older/overlapping states. No network, upload mode, existing sync lock/state access, scheduler or production credentials.
+- Failed/deferred states now get a new acquisition interval and batch ID with empty rows; scoped server projection checks their timestamps and refuses expired replay. No old success is renewed. Local queue concurrency is not cloud CAS; remote delivery remains unimplemented.
+- See docs/operations/inventory-private-outbox.md for invariants, failure recovery and test evidence. Production signing/trust, remote transport, real-account acceptance, complete release gates and deployment remain outstanding. No new real source requests, cloud object writes, business mutations, migrations, permission/schedule changes, push or deployment.
+
+## 2026-12-03 · Inventory source schema and private verified reader candidate (App version: v693 unchanged)
+
+- Based on verified main64a045e6 in the isolated inventory branch; preserve later finance/customer/report changes. Source reads remain bounded and read-only, coordinate legacy and verified request-turn locks, and never install/reconfigure runtime tasks.
+- Adapt actual id/num/unit, row-level unknowns, strict positive safety thresholds, separate negative stock, observed read interval and unknown source update time. Full pagination plus before/after ID/name/quantity/unit reconciliation required; no atomic source snapshot claim. Costs excluded in producer and server projection.
+- Add domain-separated Ed25519 batch verification and server-only fixed private-storage GET after modern Auth/store checks. Production trust settings remain absent; no cloud object upload, migration, permission change, push or deployment. Laboratory keys/accounts/replay are not production acceptance.
+- Focused source, signature, HTTP, storage, browser and existing regression results plus private real-source evidence are documented in docs/operations/inventory-source-adapter-v2.md. Long-term signed snapshot delivery, production provisioning, complete release gates and real-account acceptance remain.
+
+## 2026-12-03 · Inventory candidate baseline refresh (App version: v693 unchanged)
+
+- Reapplied the existing private inventory read-only candidate to verified main 64a045e6aed238caaa3aca4dc20e49d916fc095e. Preserve all later report, upload, customer and synchronization work. No push, deployment, production migration, permission change or business write is authorized.
+- This is an isolated preparation checkpoint. Historical November17 source evidence and synthetic checks are not December3 real-source acceptance. Source-schema adaptation and focused verification follow in this branch.
+
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 ## 2026-12-06 · Walk-in customer identity sync candidate (App v693 unchanged)
 
