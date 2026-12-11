@@ -1,4 +1,9 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+
+## [695] - 2026-12-11
+
+- Add an opt-in Dot hair-analysis entry. It opens the existing form only for the verified Free Craftsman stylist 无名 and never changes users or permissions.
+
 ## 2026-12-11 · v694 报表单元格鼠标聚焦修复（待发布）
 
 - 补齐日报和月报可编辑单元格到原生输入框的点击聚焦；覆盖缩放后的边缘/空白命中及月报阻止冒泡的输入路径。不拦截键盘，不改输入值、金额、保存、入账、权限或同步逻辑。

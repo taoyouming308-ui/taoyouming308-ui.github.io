@@ -1,4 +1,9 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+## 2026-12-11 · Dot hair-analysis direct entry candidate (App version: v695)
+
+- Base: v694. The opt-in `perm-app.html?entry=hair-analysis` route opens the existing form after verified 无名 / 自由手艺人 employee login only. Logged-out visitors can use the existing login with the stylist name prefilled; other accounts are prompted to switch manually. No credentials, customer identifiers, appointment writes, finance changes, synchronization changes, or backend changes.
+- Preserve normal app startup and approved user-controlled update flow. Requires exact-head shared validation and live readback before linking from reminders. Roll back forward by removing only this route under a higher version.
+
 ## 2026-12-11 · Report mouse focus candidate (App version: v694; not yet published)
 
 - Owner: Codex. Scope: native click-to-input focus in editable daily/monthly report cells only. WebKit reproduces missed focus at fractional scaled cell edges. The user's physical iPad failure is not declared fully reproduced or fixed without device acceptance.
