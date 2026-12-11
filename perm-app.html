@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-version="694" data-read-sync-rollout="default-on">
+<html lang="zh-CN" data-version="695" data-read-sync-rollout="default-on">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1066,8 +1066,8 @@ body {
   body.hair-modal-open{background:var(--soft-app-page)!important}
   body.hair-modal-open #hair-analysis-modal{background:var(--soft-app-page)}
 </style>
-<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=694" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
-<link rel="stylesheet" href="customer-design-archive.css?v=694" media="print" onload="this.media='all'">
+<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=695" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
+<link rel="stylesheet" href="customer-design-archive.css?v=695" media="print" onload="this.media='all'">
 </head>
 <body>
 <!-- Visible before any startup dependency; no account or business data is stored here. -->
@@ -3155,14 +3155,14 @@ body {
 
 <script data-startup>window.ZysyrStartup.lock(['home-page','app-content']);</script>
 <script src="staff-access-client.js?v=539"></script>
-<script src="employee-reports.js?v=694"></script>
-<script src="customer-design-archive.js?v=694"></script>
-<script defer src="aesthetic-study.js?v=694"></script>
-<script defer src="aesthetic-daily.js?v=694"></script>
-<script defer src="hair-calculator-dialog.js?v=694"></script>
-<script src="aesthetic-knowledge.v1.js?v=694"></script>
-<script src="hair-vision-training.v1.js?v=694"></script>
-<script src="aesthetic-growth.v2.js?v=694"></script>
+<script src="employee-reports.js?v=695"></script>
+<script src="customer-design-archive.js?v=695"></script>
+<script defer src="aesthetic-study.js?v=695"></script>
+<script defer src="aesthetic-daily.js?v=695"></script>
+<script defer src="hair-calculator-dialog.js?v=695"></script>
+<script src="aesthetic-knowledge.v1.js?v=695"></script>
+<script src="hair-vision-training.v1.js?v=695"></script>
+<script src="aesthetic-growth.v2.js?v=695"></script>
 <script>
 /* ─────────────────────────────────────────
    DATA STORE
@@ -5792,8 +5792,32 @@ function initApp() {
 
   // Restore private views only after the initial server-verified identity.
   var startupSavedPage = sessionStorage.getItem('_curPage');
+  // This URL is a navigation intent only, never an identity or permission.
+  var dotHairFormEntry = typeof location !== 'undefined' && typeof URLSearchParams === 'function' &&
+    new URLSearchParams(location.search).get('entry') === 'hair-analysis';
+  var dotHairFormHandled = false;
+  function isDotHairStylist(identity) {
+    return !!(identity && identity.store === '自由手艺人' &&
+      identity.username === '无名' && /发型师/.test(identity.position || ''));
+  }
   function restoreSavedPage() {
-    if (!verifiedEmployeeSession() || !startupSavedPage) return;
+    if (!verifiedEmployeeSession()) return;
+    if (dotHairFormEntry) {
+      if (dotHairFormHandled) return;
+      dotHairFormHandled = true;
+      startupSavedPage = null;
+      setTimeout(function() {
+        var identity = verifiedEmployeeSession();
+        if (!identity) { dotHairFormHandled = false; return; }
+        if (isDotHairStylist(identity)) {
+          showHairAnalysisPage();
+          return;
+        }
+        alert('这个发质分析入口仅供「自由手艺人 · 无名」使用。请退出当前账号，用发型师「无名」登录。');
+      }, 0);
+      return;
+    }
+    if (!startupSavedPage) return;
     var saved = startupSavedPage; startupSavedPage = null;
     setTimeout(function(){
       if (!verifiedEmployeeSession()) return;
@@ -6760,6 +6784,7 @@ function initApp() {
     document.getElementById('show-login-btn').onclick = showLoginForm;
     document.getElementById('show-login-btn').focus();
     document.getElementById('show-register-btn').onclick = function(){ showRegisterForm(); };
+    if (dotHairFormEntry) showLoginForm();
   }
 
   function showLoginForm() {
@@ -6773,6 +6798,7 @@ function initApp() {
         '<button class="opt identity-secondary" onclick="showIdentityModal()">返回</button>' +
         '<div id="login-error" style="color:var(--danger);font-size:13px;margin-top:8px;display:none;"></div>' +
       '</div>';
+    if (dotHairFormEntry) document.getElementById('login-name').value = '无名';
     document.getElementById('login-submit-btn').onclick = doAppLogin;
     document.getElementById('login-pass').onkeydown = function(e){ if(e.key==='Enter') doAppLogin(); };
   }
@@ -13554,9 +13580,9 @@ window.renderHairServicePhoto = function(photoType) {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script defer src="data-read-client.js?v=694"></script>
-<script defer src="scoped-read-codec.js?v=694"></script>
-<script defer src="scoped-read-sync.js?v=694"></script>
-<script defer src="app-shell-client.js?v=694"></script>
+<script defer src="data-read-client.js?v=695"></script>
+<script defer src="scoped-read-codec.js?v=695"></script>
+<script defer src="scoped-read-sync.js?v=695"></script>
+<script defer src="app-shell-client.js?v=695"></script>
 </body>
 </html>
