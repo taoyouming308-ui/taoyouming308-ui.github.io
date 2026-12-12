@@ -1,4 +1,11 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+## 2026-12-12 · Aesthetic training: visual head size, broad uniform shoulders and close-fitting bob (App version: v695 unchanged)
+
+- Current owner: Codex content publisher. Fresh focused worktree from protected `github/main` `0b8a4d6a`/v695; start version/integrity/handoff gates and the December 12 recovery archive completed before edits. Preserve all fifty-eight published cases through December 5 and append only unique stable ID `aesthetic-2026-12-12`.
+- Scope is content-only: one original AI-generated fictional current-state four-view WebP, five explicit condition groups, one A/B proportion question, six conditional reference-answer sections and five unscored recap fields. The case separates visible relative head-neck-shoulder silhouette from fictional zonal texture, structured uniform, ear-tuck routine and maintenance conditions.
+- Default reasoning favors a compact bob with controlled temple-to-occipital support over copying a fully flattened chin-length reference. It documents A's immediate reference similarity, B's proportion/maintenance tradeoff, uniform-on switch conditions and natural-fall/ear-tuck/three-minute-dry stop signals. No haircut, uniform trial, home reproducibility or twelve-week result is claimed as performed or proven; no user score is invented.
+- Restricted files remain untouched: no App/runtime/version, retired academy feed or entry, calculator, customer, finance, database/backend, login/permissions, business synchronization, scheduler or automation changes. Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback are mandatory before reporting synchronization.
+
 ## 2026-12-11 · Dot hair-analysis direct entry candidate (App version: v695)
 
 - Base: v694. The opt-in `perm-app.html?entry=hair-analysis` route opens the existing form after verified 无名 / 自由手艺人 employee login only. Logged-out visitors can use the existing login with the stylist name prefilled; other accounts are prompted to switch manually. No credentials, customer identifiers, appointment writes, finance changes, synchronization changes, or backend changes.

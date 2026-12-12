@@ -1,5 +1,11 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 2026-12-12 · 发型审美训练：头部视觉大小、宽肩制服与极贴鲍伯
+
+- 新增 `aesthetic-2026-12-12`：训练贴头露耳玻璃鲍伯参考图，与头部视觉偏小、颈部较长、宽直肩线及高频宽肩制服之间的整体比例取舍。
+- 同步原创 AI 虚构当前状态四视图、五项明确条件、一个核心 A/B 题、六段完整参考答案和五项无作答自查；区分图片可见比例、案例设定、技术推测与制服/别耳/三分钟手吹多状态验收，不把建议写成真实改造或长期验证。
+- 仅更新审美训练 feed、对应图片及公开审查/交接记录；App 版本保持 v695，不修改旧研习院、自由换算、顾客、财务、数据库、权限、业务同步或自动化。
+
 ## [695] - 2026-12-11
 
 - Add an opt-in Dot hair-analysis entry. It opens the existing form only for the verified Free Craftsman stylist 无名 and never changes users or permissions.
