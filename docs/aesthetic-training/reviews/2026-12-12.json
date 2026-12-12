@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-12",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "0b8a4d6a0b2cc4e24ebb472b778b9dd6a8bdedbb",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured face, skull, head-to-shoulder proportion, zonal density or diameter, home reproducibility, reference similarity, or that any proposed bob has been performed and maintained for twelve weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional small-head versus broad-shoulder structured-uniform case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All fifty-eight published feed objects remain preserved; one unique stable December 12 ID is appended",
+      "Visible current silhouette and relative head-neck-shoulder relationship are separated from fictional zonal texture, occupation, uniform, maintenance routine and reference conditions",
+      "A/B benefits, costs, priorities, stop conditions and switch signals are explicit; no proposed haircut, styling result or twelve-week outcome is presented as completed",
+      "Generated mobile WebP shows one consistent fictional adult in four current-state views with complete head, baseline, neck and shoulders; it does not show the undisplayed reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual face, skull, neck and shoulder dimensions, head-size ratio, zonal density, diameter, support, growth direction and damage are not established by the image; case-only settings require live verification",
+      "Uniform-on mirror simulation and multi-state observation can guide proportion decisions but cannot prove three-minute home reproducibility or ten-to-twelve-week stability",
+      "Preparer audit is not independent scientific, medical, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-12-small-head-broad-shoulder-bob.webp",
+    "sha256": "db6ae4a25c37239f699196f47e061c20e822058df922d25d21ea67bc3bbead43",
+    "dimensions": "1246x1262",
+    "bytes": 103564,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "9f0b1abc8f5eda54a4a8be295de277a388baf4aed69b98420ec92e8fe8965056",
+    "caseCanonicalSha256": "f6f1711410b6b95acbb343bab35dcb05410e39788a0e44b906cd92f78dd0de22"
+  },
+  "localChecks": {
+    "content": "passed: test-aesthetic-daily (59 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge and 11 aesthetic coach endpoint tests; version, release-integrity, handoff and smoke checks also passed",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI browser gates remain mandatory",
+    "sql": "not runnable locally: Docker is absent; exact protected CI PostgreSQL 17 gate remains mandatory",
+    "protectedCI": "pending exact-head pull-request run; no pass is claimed"
+  }
+}

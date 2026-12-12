@@ -1,0 +1,44 @@
+{
+  "batch": "aesthetic-2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "3ead0a52f126aa795f88baf029430442fea69aa1",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured face or skull, a hair-loss diagnosis, zonal density or diameter, home reproducibility, reference similarity, or that any proposed short haircut has been performed and maintained for ten weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional slick-back-reference versus mature-hairline/no-product case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All fifty-nine prepared feed objects remain preserved; one unique stable December 13 ID is appended",
+      "Visible current face, hairline and outline relationships are separated from fictional three-year stability, zonal texture, work routine, styling limit and maintenance interval",
+      "A/B benefits, costs, priorities, stop conditions, medical-referral boundary and switch signals are explicit; no proposed haircut, diagnosis or ten-week outcome is presented as completed",
+      "Generated mobile WebP shows one consistent fictional adult in four current-state views with complete head, baseline, neck and shoulders; it does not show the undisplayed reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual face and skull dimensions, hairline history, zonal density, diameter, support, growth direction and damage are not established by the image; case-only settings require live verification",
+      "Wet/dry simulation, two-minute hand-dry and hat-recovery checks can guide direction choice but cannot prove home reproducibility or eight-to-ten-week stability",
+      "Visible temple opening is not a hair-loss diagnosis; reported recent change requires appropriate professional medical assessment",
+      "Preparer audit is not independent scientific, medical, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-13-slickback-hairline-proportion.webp",
+    "sha256": "1d1e6a80467a0f06b67176912033b5d4773398850fd6f26b31af6856d9170c04",
+    "dimensions": "1312x1199",
+    "bytes": 90998,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "da95c8f34d7ff367bbf0018db941e92c700ab7446f4908e7674741957440cf0e",
+    "caseCanonicalSha256": "36a671600c530dbf5fa45140f767f1a95960d00316e556172d9cb01e165f7622"
+  },
+  "localChecks": {
+    "content": "passed: test-aesthetic-daily (60 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge and 11 aesthetic coach endpoint tests; version, release-integrity, agent-handoff and app smoke checks also passed",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI browser gates remain mandatory",
+    "sql": "not runnable locally: Docker is absent; exact protected CI PostgreSQL 17 gate remains mandatory",
+    "protectedCI": "pending exact-head pull-request run; no pass is claimed"
+  }
+}
