@@ -1,4 +1,11 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+## 2026-12-14 · Aesthetic training: mixed texture, light wolf cut and workday low tie (App version: v698 unchanged)
+
+- Current owner: Codex content publisher. Latest protected `github/main` is unchanged at `c581e0e7`/v698; preserve all sixty prepared cases through December 13 and append only unique stable ID `aesthetic-2026-12-14`.
+- The new case trains a high-layer light wolf-cut reference against a broad-head/narrow-shoulder visual relationship, fine straight low-support surface, coarse irregular S-bend underlayer, five-day work low tie, three-minute/no-iron styling and a ten-to-twelve-week interval. It includes one original AI-generated fictional current-state triptych WebP, five explicit conditions, one core A/B question, six conditional reference answers and five unscored recaps.
+- Scope remains the aesthetic feed, compact current-lesson index, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
+- Existing focused PR #215 remains unmerged because the final repeated shared publication gate reports four customer-history `ResumeInvalid` errors after all dedicated aesthetic, browser, PostgreSQL, finance, shared UI and Meiguanjia gates pass. Do not bypass or merge until an exact-head protected run is fully successful. Pages and exact live feed/image/App readback remain mandatory before claiming synchronization.
+
 ## 2026-12-13 · Employee performance round three (App version: v698)
 
 - Current owner: Codex. Last synchronized base checked: github/main 744fd933 (v697). Candidate only. Keep production on the reviewed release until the user approves publication.
