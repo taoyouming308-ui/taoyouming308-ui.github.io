@@ -55,5 +55,8 @@
     } catch (_) { failed = true; } finally { clearTimeout(timeout); render(); }
   }
   window.addEventListener('aesthetic-learning-state', () => { if (items.length) render(); });
-  load();
+  // Standalone lesson pages still load immediately. The employee shell also
+  // uses switchPlan for session restoration and keyboard/drawer navigation.
+  if (!document.getElementById('home-page') || document.querySelector('#tab-plans.active')) load();
+  else window.addEventListener('studio-training-open', load, {once:true});
 })();

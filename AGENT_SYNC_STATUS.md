@@ -1,4 +1,12 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+## 2026-12-13 · Employee performance preview (App version: v697)
+
+- Current owner: Codex. Last synchronized base checked: github/main 83b44b77 (v696). Preview only. Do not merge, deploy the employee endpoint or update production without review.
+- Prioritize the cover and tail dependencies. Defer lessons, secondary photos and gallery details. Preserve published content and study tracking. Keep shell verification and manual updates. Use scoped staff reads after mount, task projections and pagination, temporary photo URLs and in-tab timings.
+- Optional authenticated today_bookings envelope includes the verified employee outside the digest. Old clients receive ordinary responses. An old server triggers the separate identity check before any list becomes interactive. No schema, save, archive, ledger or sync changes.
+- Use synthetic same-day bookings, assistant/stylist lists, late replies, photo replacements and lazy training for local checks. Check both clients before release. No production writes or customer examples. Verify the backward-compatible Edge endpoint before the Pages release. Roll back forward with the previous client under a higher version.
+- Local checks passed for the combined/legacy/incorrect-store reads, 201 task cards, photo preview, cached staff, early taps, retained drafts, role state and recovery. Chromium and WebKit covered both the speed and navigation suites. Also checked the Edge entry with Deno. Store devices, live API performance and physical uploads remain unverified.
+
 ## 2026-12-13 · Employee navigation and simplified home (App version: v696)
 
 - Current owner: Codex. Last synchronized base checked: github/main 0b8a4d6a. The user reviewed the simplified home and approved publication through the protected GitHub workflow. The live employee page matched v695 before release.
