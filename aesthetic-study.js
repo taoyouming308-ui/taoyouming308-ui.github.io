@@ -114,6 +114,9 @@
  const tab=root.closest('.tab-content');if(tab)new MutationObserver(()=>{last=performance.now();if(!root.getClientRects().length)resetVisit();else{lastAction=last;ensureVisit();}}).observe(tab,{attributes:true,attributeFilter:['class','style']});
  window.AestheticStudy={
   connected:()=>!!user,
+  // Expose only the published catalog, never progress, sessions or staff data.
+  catalog:()=>user && storedSession()?.session_token===token && Array.isArray(manifest)
+    ? manifest.map(({id,date,title,version})=>({id,date,title,version})) : [],
   ready:()=>!!user&&!!caseInfo,
   isComplete:id=>caseInfo&&caseInfo.id===id?!!own[id+':'+caseInfo.version]:false,
   mark:(id,done)=>{if(!user||!caseInfo||caseInfo.id!==id)return false;ensureVisit();if(!visit)return false;own[id+':'+caseInfo.version]=done;add(done?'complete':'uncomplete');note('自主学完标记等待同步。');return true;}

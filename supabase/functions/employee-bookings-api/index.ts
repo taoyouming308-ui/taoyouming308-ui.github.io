@@ -327,7 +327,9 @@ Deno.serve(async (request: Request) => {
     if (operation === "session") return json({ user: session, expires_at: session.expires_at });
     if (operation === "today_bookings") {
       const result = await todayBookings(payload, session);
-      return json(payload.read_sync ? await encodeReadSync(payload.read_sync, result) : result);
+      // Keep session expiry out of the read-sync digest and never trust client identity.
+      const bookings = payload.read_sync ? await encodeReadSync(payload.read_sync, result) : result;
+      return json(payload.include_identity === true ? { verified_employee: session, bookings } : bookings);
     }
     if (operation === "customer_profiles") return json(await customerProfiles(payload, session));
     if (operation === "customer_history") return json(await customerHistory(payload, session));

@@ -1,7 +1,7 @@
 {
   "batch": "aesthetic-2026-12-13",
   "timezone": "Asia/Shanghai",
-  "baseCommit": "3ead0a52f126aa795f88baf029430442fea69aa1",
+  "baseCommit": "c581e0e7dbd007e92ec024b826f7f90798c15646",
   "reviewStatus": "preparer_checked_pending_normal_pr",
   "publicationStatus": "candidate_not_yet_deployed",
   "scientificValidation": false,
@@ -36,8 +36,8 @@
     "caseCanonicalSha256": "36a671600c530dbf5fa45140f767f1a95960d00316e556172d9cb01e165f7622"
   },
   "localChecks": {
-    "content": "passed: test-aesthetic-daily (60 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge and 11 aesthetic coach endpoint tests; version, release-integrity, agent-handoff and app smoke checks also passed",
-    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI browser gates remain mandatory",
+    "content": "rechecked on v698 latest main: compact current-lesson build, test-aesthetic-daily (60 cases), test-aesthetic-system, test-aesthetic-study, test-aesthetic-study-edge and 11 aesthetic coach endpoint tests passed; version, release-integrity, agent-handoff and app smoke checks also passed",
+    "browser": "not runnable locally: pinned Playwright Chromium executable is absent; exact protected CI aesthetic and v698 employee-performance browser gates remain mandatory",
     "sql": "not runnable locally: Docker is absent; exact protected CI PostgreSQL 17 gate remains mandatory",
     "protectedCI": "pending exact-head pull-request run; no pass is claimed"
   }
