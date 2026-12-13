@@ -1,5 +1,12 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## [696] - 2026-12-13
+
+- 员工端精简首页，店名居中、作品轮播占据主画面。菜单、今日预约、发质分析和审美训练集中到底栏，原品牌介绍可在「菜单」中展开。保留原菜单和点击作品查看图库的操作。
+- 优化预约时间、学习入口、作品分类和表单的显示，降低非首图加载优先级。
+- 符合原条件的预约直接显示「发质分析」按钮，沿用原预约核对和二次确认新建。仅向对应表单带入预约信息，切换顾客后忽略过期返回结果。
+- 在原表单增加八个定位入口和「回到原处」，减少长距离滚动，选中色度时同排选项不移位。保留原字段、权限、接口及保存流程。前台与运营入口只同步缓存版本。
+
 ## [695] - 2026-12-11
 
 - Add an opt-in Dot hair-analysis entry. It opens the existing form only for the verified Free Craftsman stylist 无名 and never changes users or permissions.

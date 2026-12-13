@@ -1,4 +1,11 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+## 2026-12-13 · Employee navigation and simplified home (App version: v696)
+
+- Current owner: Codex. Last synchronized base checked: github/main 0b8a4d6a. The user reviewed the simplified home and approved publication through the protected GitHub workflow. The live employee page matched v695 before release.
+- Center the wordmark, keep the existing carousel unobstructed, group shortcuts in one navigation area and retain the complete brand text in the drawer. The offline demo and review captures stay local.
+- Reuse the home menu actions for direct access and expose the existing booking analysis action as a button. Keep eligibility, explicit creation, permissions, analysis fields and persistence intact. Scope prefill to the opened form and ignore stale booking results when navigating away. A local custom element indexes eight parts of the mounted form and restores the previous scroll position. Other entry points only carry the shared version update.
+- Local Chromium and WebKit tests use synthetic data for same-day repeat bookings, navigation and delayed results. No live customer or backend changes. Verify the protected merge and read back both the employee page and the versioned navigation script from Pages. Keep the user-controlled update prompt.
+
 ## 2026-12-11 · Dot hair-analysis direct entry candidate (App version: v695)
 
 - Base: v694. The opt-in `perm-app.html?entry=hair-analysis` route opens the existing form after verified 无名 / 自由手艺人 employee login only. Logged-out visitors can use the existing login with the stylist name prefilled; other accounts are prompted to switch manually. No credentials, customer identifiers, appointment writes, finance changes, synchronization changes, or backend changes.
