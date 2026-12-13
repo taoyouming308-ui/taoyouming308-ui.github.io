@@ -1,7 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-version="696" data-read-sync-rollout="default-on">
+<html lang="zh-CN" data-version="697" data-read-sync-rollout="default-on">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="image" fetchpriority="high" href="https://taoyouming308-ui.github.io/img/showcase_45_%E7%9F%AD%E5%8F%91_2026-06-14T09-25-44.jpg">
+<link rel="preload" as="script" href="data-read-client.js?v=697">
+<link rel="preload" as="script" href="scoped-read-codec.js?v=697">
+<link rel="preload" as="script" href="scoped-read-sync.js?v=697">
+<link rel="preload" as="script" href="studio-navigation.js?v=697">
+<link rel="preload" as="script" href="app-shell-client.js?v=697">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f3f2ed">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1066,8 +1072,8 @@ body {
   body.hair-modal-open{background:var(--soft-app-page)!important}
   body.hair-modal-open #hair-analysis-modal{background:var(--soft-app-page)}
 </style>
-<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=696" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
-<link rel="stylesheet" href="customer-design-archive.css?v=696" media="print" onload="this.media='all'">
+<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=697" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
+<link rel="stylesheet" href="customer-design-archive.css?v=697" media="print" onload="this.media='all'">
 </head>
 <body>
 <!-- Visible before any startup dependency; no account or business data is stored here. -->
@@ -1155,8 +1161,8 @@ body {
     </header>
     <button type="button" class="carousel-box" onclick="openFeature('showcase')" aria-label="查看作品灵感">
       <img class="active" loading="eager" fetchpriority="high" decoding="async" src="https://taoyouming308-ui.github.io/img/showcase_45_%E7%9F%AD%E5%8F%91_2026-06-14T09-25-44.jpg" alt="">
-      <img loading="lazy" decoding="async" fetchpriority="low" src="https://taoyouming308-ui.github.io/img/showcase_47_%E7%9F%AD%E5%8F%91_2026-06-14T09-26-59.jpg" alt="">
-      <img loading="lazy" decoding="async" fetchpriority="low" src="https://taoyouming308-ui.github.io/img/showcase_46_%E7%9F%AD%E5%8F%91_2026-06-14T09-26-49.jpg" alt="">
+      <img loading="lazy" decoding="async" fetchpriority="low" data-src="https://taoyouming308-ui.github.io/img/showcase_47_%E7%9F%AD%E5%8F%91_2026-06-14T09-26-59.jpg" alt="">
+      <img loading="lazy" decoding="async" fetchpriority="low" data-src="https://taoyouming308-ui.github.io/img/showcase_46_%E7%9F%AD%E5%8F%91_2026-06-14T09-26-49.jpg" alt="">
       <span class="studio-gallery">查看作品 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </button>
     <nav class="studio-dock" aria-label="工作快捷入口">
@@ -1592,8 +1598,9 @@ body {
           thumb.className = 'thumb-item';
           thumb.addEventListener('click', function(){ window.openLightbox(item.index); });
           var img = document.createElement('img');
-          img.src = item.img || '';
           img.loading = 'lazy';
+          img.decoding = 'async';
+          img.src = item.img || '';
           var label = document.createElement('div');
           label.className = 'thumb-label';
           label.textContent = String(item.title || '').replace(/^[^\u4e00-\u9fa5]+/,'');
@@ -1611,7 +1618,9 @@ body {
         var lb = document.getElementById('lightbox');
         var content = document.getElementById('lb-content');
         if (!items[idx]) return;
-        content.innerHTML = items[idx].html;
+        var item = items[idx];
+        if (!item.html && item.detail) item.html = item.detail();
+        content.innerHTML = item.html;
         lb.classList.add('show');
         document.body.style.overflow = 'hidden';
       };
@@ -1655,13 +1664,15 @@ body {
       '漂发发色':'潮流个性 · 色彩鲜明 | 适合追求前卫风格的客人'
     };
     window._lastShowcaseSig = window._lastShowcaseSig || '';
+    var galleryRead = null;
     function loadShowcase() {
-      fetch(SUPABASE_URL + '/rest/v1/showcase_images?select=id,image_url,category,uploaded_by,ai_analysis,status&status=eq.approved&order=created_at.asc&limit=100', {
+      if (galleryRead) return galleryRead;
+      galleryRead = fetch(SUPABASE_URL + '/rest/v1/showcase_images?select=id,image_url,category,uploaded_by,ai_analysis,status&status=eq.approved&order=created_at.asc&limit=100', {
         headers: { 'apikey': SUPABASE_KEY }
       }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(rows){
         if (!rows || !rows.length) return;
         // 无变化不刷新
-        var sig = rows.map(function(r){return r.id+':'+(r.status||'')+':a'+(r.ai_analysis?1:0)}).join('|');
+        var sig = JSON.stringify(rows);
         if (sig === window._lastShowcaseSig) return;
         window._lastShowcaseSig = sig;
 
@@ -1682,34 +1693,41 @@ body {
           }
           var ai = img.ai_analysis || {};
           var styleName = ai.style_name || tags;
-          var aiDetail = '';
-          if (ai.style_name) {
-            var c = ai.cut || {}, p = ai.perm || {}, col = ai.color || {}, s = ai.suit || {};
-            var permLine = (img.category === '漂发发色')
-              ? '<div class="ai-header">🚫 烫发：漂发不宜烫发，建议日常造型打理</div>'
-              : '<div class="ai-header">🔥 烫发：' + esc(p.need||'') + ' · ' + esc(p.curl||'') + '</div>';
-            aiDetail = '<div class="ai-badge" onclick="event.stopPropagation()"><div class="ai-header">✂️ 裁剪：' + esc(c.zones||'') + ' · ' + esc(c.layers||'') + '</div>' +
-              permLine +
-              '<div class="ai-header">🎨 染发：' + esc(col.tone||'') + ' · ' + esc(col.method||'') + '</div>' +
-              '<div class="ai-header">👤 适合：' + esc(s.face||'') + ' · ' + esc(s.style||'') + ' · 打理' + esc(s.care||'') + '</div></div>';
+          function detail() {
+            var aiDetail = '';
+            if (ai.style_name) {
+              var c = ai.cut || {}, p = ai.perm || {}, col = ai.color || {}, s = ai.suit || {};
+              var permLine = (img.category === '漂发发色')
+                ? '<div class="ai-header">🚫 烫发：漂发不宜烫发，建议日常造型打理</div>'
+                : '<div class="ai-header">🔥 烫发：' + esc(p.need||'') + ' · ' + esc(p.curl||'') + '</div>';
+              aiDetail = '<div class="ai-badge" onclick="event.stopPropagation()"><div class="ai-header">✂️ 裁剪：' + esc(c.zones||'') + ' · ' + esc(c.layers||'') + '</div>' +
+                permLine +
+                '<div class="ai-header">🎨 染发：' + esc(col.tone||'') + ' · ' + esc(col.method||'') + '</div>' +
+                '<div class="ai-header">👤 适合：' + esc(s.face||'') + ' · ' + esc(s.style||'') + ' · 打理' + esc(s.care||'') + '</div></div>';
+            }
+            var desc = _catDesc[img.category] || (img.uploaded_by==='内置'?'内置展示图':'发型作品');
+            var titleIcon = (tags==='高层次长发'||tags==='中长发')?'💇':'✂️';
+            var html = '<div class="showcase-card" data-tags="'+escAttr(tags)+'">' +
+              '<img class="showcase-img" src="'+escAttr(imgUrl)+'" alt="'+escAttr(tags)+'" loading="lazy">' +
+              '<h3>'+titleIcon+' '+esc(styleName)+'</h3>' +
+              (aiDetail ? aiDetail : '<div class="sub">'+esc(desc)+'</div>') + '</div>';
+            return html;
           }
-          var desc = _catDesc[img.category] || (img.uploaded_by==='内置'?'内置展示图':'发型作品');
-          var titleIcon = (tags==='高层次长发'||tags==='中长发')?'💇':'✂️';
-          var html = '<div class="showcase-card" data-tags="'+escAttr(tags)+'">' +
-            '<img class="showcase-img" src="'+escAttr(imgUrl)+'" alt="'+escAttr(tags)+'" loading="lazy">' +
-            '<h3>'+titleIcon+' '+esc(styleName)+'</h3>' +
-            (aiDetail ? aiDetail : '<div class="sub">'+esc(desc)+'</div>') + '</div>';
-          items.push({img: imgUrl, title: styleName, tags: String(tags), html: html, index: nextIdx++});
+          items.push({img: imgUrl, title: styleName, tags: String(tags), detail: detail, index: nextIdx++});
         });
         window._showcaseNextIndex = nextIdx;
         var active = document.querySelector('#tab-showcase .filter-btn.on');
         var filter = active ? active.getAttribute('data-filter') : 'all';
         // 用 requestAnimationFrame 合并DOM更新，避免布局抖动
         var raf = window.requestAnimationFrame || function(cb){ return setTimeout(cb, 16); };
-        raf(function(){ window._renderGrid(filter); });
+        raf(function(){
+          var current = document.querySelector('#tab-showcase .filter-btn.on');
+          window._renderGrid(current ? current.getAttribute('data-filter') : filter);
+        });
       }).catch(function(e){
         console.warn('展示作品加载失败:', e);
-      });
+      }).finally(function(){ galleryRead = null; });
+      return galleryRead;
     }
     // The tab can retain its active class under the home page or the hair form.
     function isForegroundFeature(name) {
@@ -3359,14 +3377,14 @@ body {
 
 <script data-startup>window.ZysyrStartup.lock(['home-page','app-content']);</script>
 <script src="staff-access-client.js?v=539"></script>
-<script src="employee-reports.js?v=696"></script>
-<script src="customer-design-archive.js?v=696"></script>
-<script defer src="aesthetic-study.js?v=696"></script>
-<script defer src="aesthetic-daily.js?v=696"></script>
-<script defer src="hair-calculator-dialog.js?v=696"></script>
-<script src="aesthetic-knowledge.v1.js?v=696"></script>
-<script src="hair-vision-training.v1.js?v=696"></script>
-<script src="aesthetic-growth.v2.js?v=696"></script>
+<script src="employee-reports.js?v=697"></script>
+<script src="customer-design-archive.js?v=697"></script>
+<script defer src="aesthetic-study.js?v=697"></script>
+<script defer src="aesthetic-daily.js?v=697"></script>
+<script defer src="hair-calculator-dialog.js?v=697"></script>
+<script src="aesthetic-knowledge.v1.js?v=697"></script>
+<script src="hair-vision-training.v1.js?v=697"></script>
+<script src="aesthetic-growth.v2.js?v=697"></script>
 <script>
 /* ─────────────────────────────────────────
    DATA STORE
@@ -5747,8 +5765,20 @@ function initApp() {
       content.classList.add('active');
       // 方案、预约和美感训练使用白底
       document.body.classList.toggle('plan-white-mode', tabName === 'plans' || tabName === 'bookings' || tabName === 'aesthetic');
-      if (tabName === 'plans') { loadPermData(); switchPlan('academy'); }
-      if (tabName === 'bookings') { renderDateStrip(); bookingReadGeneration++; showBookingHistory(); checkIdentity().then(function(valid){ if(valid && isForegroundFeature('bookings')) loadBookings(true); }); }
+      if (tabName === 'plans') { switchPlan('academy'); }
+      if (tabName === 'bookings') {
+        renderDateStrip();
+        bookingReadGeneration++;
+        // Only an already signed-in, unchanged session can use the combined read.
+        if (isForegroundFeature('bookings') && typeof verifiedEmployeeSession === 'function' && !identityPending &&
+            !identityChangedElsewhere && bookingViewKey(verifiedEmployeeSession()) &&
+            storedEmployeeIdentityKey() === employeeIdentityKey(AUTHENTICATED_STAFF)) {
+          loadBookings('verify');
+        } else {
+          showBookingHistory();
+          checkIdentity().then(function(valid){ if(valid && isForegroundFeature('bookings')) loadBookings(true); });
+        }
+      }
       if (tabName === 'showcase') { startShowcasePoll(); }
       if (tabName === 'aesthetic') { initAestheticTraining(); }
     }
@@ -5822,19 +5852,23 @@ function initApp() {
 
     // 直接渲染分析UI（phone传空，不绑客户）
     var area = document.getElementById('hair-quick-area');
-    if (area) area.innerHTML = renderHairAnalysis('', '');
+    if (!area) return;
+    if (window.studioTiming) window.studioTiming.start('hair-form');
+    area.innerHTML = renderHairAnalysis('', '');
+    // These controls are already mounted. A fast first tap must work immediately.
+    if (window.initHairChips) window.initHairChips();
+    if (window.initApplyOrderChips) window.initApplyOrderChips();
+    // 初始化护理记录已添加列表
+    if (window.initCareSection) window.initCareSection();
+    if (window.initHairServicePhotos) window.initHairServicePhotos();
+    // 相册按钮（已移除拍照AI验证按钮）
+    // 渲染本地记录
+    if (window.renderPendingRecords) window.renderPendingRecords();
+    // 渲染我的任务
+    if (window.renderMyTasks) window.renderMyTasks();
+    var openedForm = document.getElementById('hair-analysis-section');
     setTimeout(function(){
-      // 初始化chip选择器
-      if (window.initHairChips) window.initHairChips();
-      if (window.initApplyOrderChips) window.initApplyOrderChips();
-      // 初始化护理记录已添加列表
-      if (window.initCareSection) window.initCareSection();
-      if (window.initHairServicePhotos) window.initHairServicePhotos();
-      // 相册按钮（已移除拍照AI验证按钮）
-      // 渲染本地记录
-      if (window.renderPendingRecords) window.renderPendingRecords();
-      // 渲染我的任务
-      if (window.renderMyTasks) window.renderMyTasks();
+      if (!openedForm || document.getElementById('hair-analysis-section') !== openedForm) return;
       // ★ 黑屏后回来：检查是否有待处理的分析
       var pendingId = localStorage.getItem('_pendingHairQueueId');
       if (pendingId) {
@@ -5914,6 +5948,8 @@ function initApp() {
     openFeature(tabName);
   };
   window.switchPlan = function(name) {
+    if (name === 'academy') window.dispatchEvent(new Event('studio-training-open'));
+    else if (typeof loadPermData === 'function') loadPermData();
     var btns = document.querySelectorAll('#plan-nav button');
     btns.forEach(function(b){ b.classList.remove('on'); });
     document.querySelectorAll('.plan-page').forEach(function(p){ p.classList.remove('active'); });
@@ -5937,54 +5973,81 @@ function initApp() {
   // === 首页轮播 + 下拉刷新 ===
   (function(){
     var slots = Array.prototype.slice.call(document.querySelectorAll('.carousel-box img'));
-    var imgs = slots.slice();
-    var idx = 0;
-    var carouselTimer = null;
-    function startCarousel() {
-      if (carouselTimer || imgs.length < 2) return;
-      carouselTimer = setInterval(function(){
-        if (document.hidden) return;
-        imgs[idx].classList.remove('active');
-        idx = (idx + 1) % imgs.length;
-        imgs[idx].classList.add('active');
-      }, 8000);
+    var urls = slots.map(function(slot){ return slot.getAttribute('data-src') || slot.src; });
+    var idx = 0, warmTimer, rotateTimer, revision = 0;
+    function homeVisible() {
+      return !document.hidden && document.getElementById('home-page').style.display !== 'none' &&
+        !document.getElementById('hair-analysis-modal');
+    }
+    function readyImage(url) {
+      return new Promise(function(resolve, reject){
+        var image = new Image();
+        image.onload = function(){ resolve(url); };
+        image.onerror = reject;
+        image.src = url;
+      });
     }
     function stopCarousel() {
-      if (carouselTimer) { clearInterval(carouselTimer); carouselTimer = null; }
+      clearTimeout(warmTimer);
+      clearTimeout(rotateTimer);
+      revision++;
+    }
+    function startCarousel() {
+      stopCarousel();
+      if (urls.length < 2 || !homeVisible()) return;
+      var run = revision, next = (idx + 1) % urls.length;
+      // Keep the current image on screen until the next one is ready.
+      warmTimer = setTimeout(function(){
+        if (run !== revision || !homeVisible()) return;
+        var slot = slots[next];
+        if (slot.src !== urls[next]) slot.src = urls[next];
+        if (slot.decode) slot.decode().catch(function(){});
+      }, 4000);
+      function rotate() {
+        if (run !== revision || !homeVisible()) return;
+        var slot = slots[next];
+        if (!slot.complete) { rotateTimer = setTimeout(rotate, 500); return; }
+        if (slot.naturalWidth && slot.src === urls[next]) {
+          slots[idx].classList.remove('active');
+          idx = next;
+          slot.classList.add('active');
+        } else {
+          // A failed secondary image must not prevent reaching the remaining ones.
+          urls.splice(next, 1);
+          if (next < idx) {
+            slots[idx].classList.remove('active');
+            idx--;
+            slots[idx].src = urls[idx];
+            slots[idx].classList.add('active');
+          }
+        }
+        startCarousel();
+      }
+      rotateTimer = setTimeout(rotate, 8000);
     }
     function loadHomeCarousel() {
       var url = SUPABASE_URL + '/rest/v1/showcase_images?select=image_url,sort_order&status=eq.approved&is_carousel=eq.true&order=sort_order.asc.nullslast,created_at.asc&limit=3';
       fetch(url, { headers: { 'apikey': SUPABASE_KEY } })
         .then(function(r){ if (!r.ok) throw new Error('carousel ' + r.status); return r.json(); })
         .then(function(rows){
-          var urls = (rows || []).map(function(row){ return row.image_url; }).filter(function(url){ return /^https?:\/\//i.test(url || ''); });
-          if (!urls.length) return;
-          return Promise.all(urls.map(function(url) {
-            return new Promise(function(resolve, reject) {
-              var preload = new Image();
-              preload.onload = function(){ resolve(url); };
-              preload.onerror = reject;
-              preload.src = url;
-            });
-          })).then(function(loadedUrls) {
-            stopCarousel();
-            slots.forEach(function(slot, index) {
-              slot.classList.remove('active');
-              slot.style.display = index < loadedUrls.length ? '' : 'none';
-              if (loadedUrls[index]) slot.src = loadedUrls[index];
-            });
-            imgs = slots.slice(0, loadedUrls.length);
+          var incoming = (rows || []).map(function(row){ return row.image_url; }).filter(function(url){ return /^https?:\/\//i.test(url || ''); });
+          if (!incoming.length) return;
+          incoming = incoming.slice(0, slots.length).map(function(url){ return new URL(url).href; });
+          if (incoming.every(function(url, i){ return url === urls[i]; }) && incoming.length === urls.length) return;
+          return readyImage(incoming[0]).then(function(first){
+            slots[idx].classList.remove('active');
+            urls = incoming;
             idx = 0;
-            if (imgs[0]) imgs[0].classList.add('active');
+            slots[0].src = first;
+            slots[0].classList.add('active');
             startCarousel();
           });
-        })
-        .catch(function(){ /* 网络失败时保留首屏静态图，避免空白或闪烁。 */ });
+        }).catch(function(){ /* 网络失败时保留首屏静态图，避免空白或闪烁。 */ });
     }
-    document.addEventListener('visibilitychange', function(){
-      if (document.hidden) stopCarousel();
-      else startCarousel();
-    });
+    document.addEventListener('visibilitychange', startCarousel);
+    var homeObserver = new MutationObserver(startCarousel);
+    homeObserver.observe(document.getElementById('home-page'), {attributes:true, attributeFilter:['style']});
+    homeObserver.observe(document.body, {attributes:true, attributeFilter:['class']});
     startCarousel();
     loadHomeCarousel();
 
@@ -6735,7 +6798,9 @@ function initApp() {
       // Design history is deliberately excluded: its post-save/conflict re-read must be fresh.
       var read = ['today_bookings','customer_profiles','customer_history','customer_hair_records','customer_design_photo_urls'].indexOf(operation) !== -1;
       var staff = (typeof AUTHENTICATED_STAFF !== 'undefined' && AUTHENTICATED_STAFF) || {};
-      return window.ZysyrReadFlights ? window.ZysyrReadFlights.request('employee',read,JSON.stringify([staff.username,staff.store,staff.position,operation,body]),request) : request();
+      var response = window.ZysyrReadFlights ? window.ZysyrReadFlights.request('employee',read,JSON.stringify([staff.username,staff.store,staff.position,operation,body]),request) : request();
+      // Validate outside the flight and before the codec can cache any results.
+      return body && body.include_identity && display && display.verify ? response.then(display.verify) : response;
     }
     if (operation !== 'today_bookings' || !display || !window.ZysyrReadSync) return send(payload);
     var auth = verifiedEmployeeSession();
@@ -7172,7 +7237,45 @@ function initApp() {
     var authTag=AUTHENTICATED_STAFF.position;
     var previewCount = null;
     function currentRead() { var identity = verifiedEmployeeSession(); return identity && identity.session_token === sessionToken && identity.position===authTag && readGeneration === bookingReadGeneration && BOOKING_SHOP === shopName && BOOKING_DATE === requestedDate && BOOKING_BARBER === requestedBarber; }
-    employeeBookingsApi('today_bookings', { session_token: sessionToken, date: requestedDate }, {current: currentRead, preview:function(summary){
+    var request = { session_token: sessionToken, date: requestedDate };
+    if (showLoading === 'verify') request.include_identity = true;
+    if (showLoading !== false && window.studioTiming) window.studioTiming.start('bookings');
+    async function verifyEntry(reply) {
+      function stale() { throw Object.assign(new Error('预约核对范围已变化'), {code:'SYNC_SCOPE_CHANGED'}); }
+      function active() {
+        return currentRead() && isForegroundFeature('bookings') && !identityChangedElsewhere &&
+          storedEmployeeIdentityKey() === employeeIdentityKey(AUTHENTICATED_STAFF);
+      }
+      if (!active()) return stale();
+      // Old servers return an ordinary result. Revalidate before releasing even
+      // an unchanged response, and discard it if the role changed mid-flight.
+      var user = reply && reply.verified_employee;
+      if (!user) {
+        if (!await checkIdentity()) throw new Error('登录状态尚未核实');
+        if (!active()) {
+          if (readGeneration === bookingReadGeneration && isForegroundFeature('bookings')) {
+            forgetBookingReads();
+            loadBookings(true);
+          }
+          return stale();
+        }
+        return reply;
+      }
+      if (user.username !== requestedBarber || user.store !== shopName ||
+          typeof user.position !== 'string' || !(Date.parse(user.expires_at) > Date.now()) || !reply.bookings) {
+        clearBookingSession();
+        showIdentityModal();
+        return stale();
+      }
+      var roleChanged = user.position !== authTag;
+      if (roleChanged) forgetBookingReads();
+      if (!applyAuthenticatedIdentity({username:user.username, store:user.store, position:user.position,
+          expires_at:user.expires_at, session_token:sessionToken, loggedAt:Date.now()}, true)) return stale();
+      if (roleChanged) { loadBookings(true); return stale(); }
+      if (!active()) return stale();
+      return reply.bookings;
+    }
+    employeeBookingsApi('today_bookings', request, {current: currentRead, verify:verifyEntry, preview:function(summary){
       if (!currentRead() || !summary || !Number.isSafeInteger(summary.count) || summary.count < 0) return;
       previewCount = summary.count;
     }})
@@ -7196,6 +7299,7 @@ function initApp() {
       list._verifiedBookingScope = scope;
       BOOKINGS_CACHE = rows;
       list._bookingViewEntry=entry||null;list.inert=false;
+      if (showLoading !== false && window.studioTiming) window.studioTiming.finish('bookings');
       if(notice)notice.textContent='';
       if(visiblySame||sameVerified){if(cached&&cached.entry&&window.loadHairTagStatuses)window.loadHairTagStatuses();return;}
       renderBookings(rows, list, false);
@@ -9655,6 +9759,7 @@ function initApp() {
       // Preserve edits made while the directory request was in flight.
       var liveNames = hairStaffNames(recordTechValueFromFields({}));
       renderHairAssistantChips(container, techs, liveNames);
+      if (window.studioTiming) window.studioTiming.finish('hair-form');
       window._pendingTechRestore = null;
       var historical = liveNames.some(function(name) { return !techs.some(function(row) { return row.username === name; }); });
       hairStaffStatus(container, 'assistant', historical ? '原档案助理已保留，未在本店在职目录确认' : techs.length ? '' : '本店暂无在职助理／技师');
@@ -10436,18 +10541,59 @@ function initApp() {
     }, 250);
   };
 
+  // PostgREST JSON paths keep photos, formulas and form bodies out of list reads.
+  // The original columns and row-level access policy remain in force. Editing
+  // still loads the complete record by id.
+  function readHairTaskIndex(columns, fields, filter, owner) {
+    var base = SUPABASE_URL + '/rest/v1/hair_records?select=' + columns;
+    var selection = fields.map(function(key) { return 'detail_' + key + ':record_data->' + key; });
+    var headers = { headers:{'apikey':SUPABASE_KEY} };
+    var where = '';
+    // Only add a narrowing predicate for simple names. The exact (including
+    // multi-assistant) client check below remains authoritative for display.
+    if (owner && /^[a-zA-Z0-9\u3400-\u9fff]+$/.test(owner)) {
+      var name = encodeURIComponent(owner);
+      where = '&or=(barber.eq.'+name+',record_data->>barber.eq.'+name+
+        ',technician.like.*'+name+'*,record_data->>technician.like.*'+name+'*)';
+    }
+    return employeeReadJson(base+','+selection.join(',')+filter+where, headers).catch(function(error) {
+      // Older gateways may reject nested JSON paths. Never retry auth failures.
+      if (error.status !== 400) throw error;
+      return employeeReadJson(base+',record_data'+filter, headers);
+    }).then(function(rows) {
+      if (!Array.isArray(rows)) throw new Error('任务列表暂不可用');
+      return rows.map(function(row){
+        if (row.record_data) return row;
+        var record = {};
+        fields.forEach(function(key){ record[key] = row['detail_'+key]; });
+        row.record_data = record;
+        return row;
+      });
+    });
+  }
+
   window.renderMgjMakeupTasks = function() {
     var box = document.getElementById('mgj-makeup-tasks');
     if (!box) return;
     var user = localStorage.getItem('booking-barber') || BOOKING_BARBER || '';
     if (!user) { box.innerHTML = ''; return; }
     var month = mgjMakeupMonthStart();
+    var taskOwner = employeeIdentityKey(verifiedEmployeeSession());
+    if (!taskOwner) return;
+    var run = box.taskRead = (box.taskRead || 0) + 1;
+    function currentMakeup() {
+      return taskOwner === employeeIdentityKey(verifiedEmployeeSession()) && box.taskRead === run && document.getElementById('mgj-makeup-tasks') === box &&
+        user === (localStorage.getItem('booking-barber') || BOOKING_BARBER || '');
+    }
     var taskUrl = SUPABASE_URL + '/rest/v1/mgj_service_records?select=source_id,customer_phone,customer_name,shop_name,service_date,staff,items,service_types,amount,task_status,assigned_barber,hair_record_id&service_date=gte.' + month + '&task_status=eq.pending&order=service_date.desc&limit=300';
     Promise.all([
       fetch(taskUrl, {headers:{'apikey':SUPABASE_KEY}}).then(function(r){ return r.ok ? r.json() : []; }),
       fetch(SUPABASE_URL + '/rest/v1/staff?select=username,position,store&active=eq.true', {headers:{'apikey':SUPABASE_KEY}}).then(function(r){ return r.ok ? r.json() : []; }),
-      fetch(SUPABASE_URL + '/rest/v1/hair_records?select=id,customer_phone,created_at,record_data&status=neq.deleted&created_at=gte.' + month + 'T00:00:00&limit=1000', {headers:{'apikey':SUPABASE_KEY}}).then(function(r){ return r.ok ? r.json() : []; })
+      readHairTaskIndex('id,customer_phone,created_at',
+        ['customerPhone','visitDate','bookingDate','serviceDate','recordDate','date','createdAt'],
+        '&status=neq.deleted&created_at=gte.' + month + 'T00:00:00&limit=1000')
     ]).then(function(results){
+      if (!currentMakeup()) return;
       var staff = results[1] || [];
       var hair = results[2] || [];
       var positions = {};
@@ -10472,7 +10618,7 @@ function initApp() {
       window._mgjMakeupTaskRows = rows;
       if (!rows.length) { box.innerHTML = ''; return; }
       box.innerHTML = '<div style="margin-bottom:12px;padding:10px;border:1px solid #e8a817;border-radius:8px;"><div style="font-size:13px;font-weight:700;color:#e8a817;margin-bottom:8px;">待补开（' + rows.length + '）</div>' + rows.map(function(row){ return '<div style="padding:8px 0;border-top:1px solid var(--border);font-size:12px;"><b>' + esc(row.customer_name || '未填写') + '</b>　' + esc(row.service_date || '') + '<div style="color:var(--text-secondary);margin:3px 0;">' + esc(mgjMakeupItems(row) || '烫染护') + '　' + (Number(row.amount) ? '¥'+Number(row.amount).toFixed(0) : '疗程/零金额') + '</div><button onclick="openMgjMakeupTask(\'' + escAttr(row.source_id) + '\')" class="hair-task-card-btn primary">补开发质表</button></div>'; }).join('') + '</div>';
-    }).catch(function(){ box.innerHTML = ''; });
+    }).catch(function(){ if (currentMakeup()) box.innerHTML = ''; });
   };
 
   // ===== 我的任务（技师端：看云端指派给自己的记录） =====
@@ -10487,12 +10633,44 @@ function initApp() {
       container.innerHTML = '<div style="text-align:center;padding:12px;font-size:12px;color:var(--text-secondary);">请先登录</div>';
       return;
     }
+    var taskOwner = employeeIdentityKey(verifiedEmployeeSession());
+    if (!taskOwner) { container.textContent = '请先登录'; return; }
     if (window.renderMgjMakeupTasks) window.renderMgjMakeupTasks();
     container.innerHTML = '<div style="text-align:center;padding:8px;font-size:11px;color:var(--text-secondary);">☁️ 加载我的任务...</div>';
-    // 从 hair_records 表查询（技师或发型师相关的记录）
-    fetch(SUPABASE_URL + '/rest/v1/hair_records?select=id,customer_name,customer_phone,technician,barber,status,record_data,created_at&status=neq.deleted&order=created_at.desc&limit=200', {
-      headers: { 'apikey': SUPABASE_KEY }
-    }).then(function(r) { return r.json(); }).then(function(rows) {
+    var run = container.taskRead = (container.taskRead || 0) + 1;
+    function currentTasks() {
+      return taskOwner === employeeIdentityKey(verifiedEmployeeSession()) && container.taskRead === run && document.getElementById('hair-tasks-list') === container &&
+        barber === (localStorage.getItem('booking-barber') || BOOKING_BARBER || '');
+    }
+    var collected = new Map(), offset = 0, pageSize = 200;
+    if (window.studioTiming) window.studioTiming.start('tasks');
+    function loadPage(button) {
+      if (!currentTasks()) return;
+      if (button) { button.disabled = true; button.textContent = '加载中…'; }
+      var filter = '&status=neq.deleted&order=created_at.desc,id.desc&limit=' + pageSize + '&offset=' + offset;
+      return readHairTaskIndex('id,customer_name,customer_phone,technician,barber,status,created_at',
+        ['id','_cloudRecordId','recordId','seq','customerName','customerPhone','technician','barber','status',
+         'date','createdAt','created_at','feedbackRating','followUpScreenshot'], filter, barber).then(function(page) {
+        if (!currentTasks()) return;
+        page.forEach(function(row){ collected.set(String(row.id), row); });
+        offset += page.length;
+        renderTasks(Array.from(collected.values()));
+        if (!button && window.studioTiming) window.studioTiming.finish('tasks');
+        if (page.length === pageSize) {
+          var more = document.createElement('button');
+          more.type = 'button';
+          more.className = 'hair-task-card-btn';
+          more.textContent = '加载更早的任务';
+          more.onclick = function(){ loadPage(more); };
+          container.appendChild(more);
+        }
+      }).catch(function() {
+        if (!currentTasks()) return;
+        if (button) { button.disabled = false; button.textContent = '读取失败，重试'; return; }
+        container.innerHTML = '<div style="text-align:center;padding:12px;font-size:12px;color:var(--danger);">❌ 加载失败</div>';
+      });
+    }
+    function renderTasks(rows) {
       if (!rows || rows.length === 0) {
         container.innerHTML = '<div style="text-align:center;padding:12px;font-size:12px;color:var(--text-secondary);">暂无记录</div>';
         return;
@@ -10712,9 +10890,8 @@ function initApp() {
       }
       html += '</div>'; // end section
       container.innerHTML = html;
-    }).catch(function() {
-      container.innerHTML = '<div style="text-align:center;padding:12px;font-size:12px;color:var(--danger);">❌ 加载失败</div>';
-    });
+    }
+    loadPage();
   };
 
   window.applyHairArchiveReadOnlyMode = function() {
@@ -11040,6 +11217,8 @@ function initApp() {
     // Persisting this form may allocate an ID without changing its content.
     // Only an explicit record/form load invalidates pending selector callbacks.
     hairStaffFormGeneration++;
+    var photoForm = document.getElementById('hair-analysis-section');
+    if (photoForm) photoForm.photoGeneration = hairStaffFormGeneration;
     var openingBookingContext = window._activeHairBookingContext || {};
     window._activeHairBookingContext = hairBookingContext(
       data.bookingId || data.booking_id || openingBookingContext.bookingId,
@@ -11971,13 +12150,17 @@ function initApp() {
     html += '<label style="flex-shrink:0;font-size:12px;color:var(--text-secondary);margin-right:4px;">助理</label>';
     html += '<div id="hair-form-tech-container" style="display:flex;flex-wrap:wrap;gap:4px;"></div>';
     html += '</div>';
-    setTimeout(function(){
-      // 已加载已有档案时（loadHairRecordData 已按 data.barber 设置），跳过覆盖，避免竞态篡改发型师
-      if (!_editingHairId && !_cloudEditingId) {
-        if (window.populateHairBarberSelect) window.populateHairBarberSelect(selectedBarber);
-        if (window.loadHairAssistantOptionsForBarber) window.loadHairAssistantOptionsForBarber(selectedBarber, true);
-      }
-    }, 500);
+    // All new-form paths mount synchronously. Old records and booking prefill own
+    // their selectors if they start another read before this microtask runs.
+    var formGeneration = hairStaffFormGeneration;
+    var initialBarberRead = hairBarberReadGeneration, initialTechRead = hairAssistantReadGeneration;
+    Promise.resolve().then(function(){
+      if (formGeneration !== hairStaffFormGeneration || _editingHairId || _cloudEditingId) return;
+      var sel = document.getElementById('hair-form-barber');
+      if (!sel || sel.value !== selectedBarber) return;
+      if (initialBarberRead === hairBarberReadGeneration) window.populateHairBarberSelect(selectedBarber);
+      if (initialTechRead === hairAssistantReadGeneration) window.loadHairAssistantOptionsForBarber(selectedBarber, true);
+    });
     html += '</div></div>';
 
     // ===== 步骤2: 发质诊断（三段式填写） =====
@@ -12407,7 +12590,7 @@ function initApp() {
   };
 
   // ===== 发质分析chip选择器 =====
-  // chip点击事件绑定（在renderHairAnalysis的setTimeout里调用）
+  // 在表单插入时绑定，包含刷新及预约切换。
   window.initHairChips = function() {
     var chips = document.querySelectorAll('.chip-row .chip');
     for (var ci = 0; ci < chips.length; ci++) {
@@ -13552,10 +13735,20 @@ window.uploadHairServicePhoto = function(inputEl, photoType) {
   if (!file || (photoType !== 'before' && photoType !== 'after')) return;
   if (!/^image\//.test(file.type || '')) { alert('请选择照片文件'); return; }
   if (file.size > 12 * 1024 * 1024) { alert('照片太大，请选择12MB以内的照片'); return; }
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    var source = new Image();
-    source.onload = function() {
+  var preview = document.getElementById('hair-service-' + photoType + '-preview');
+  if (!preview) return;
+  var request = preview.photoRead = (preview.photoRead || 0) + 1;
+  var form = document.getElementById('hair-analysis-section');
+  var generation = form && form.photoGeneration;
+  function current() {
+    return preview.photoRead === request && document.getElementById(preview.id) === preview &&
+      document.getElementById('hair-analysis-section') === form && (!form || form.photoGeneration === generation);
+  }
+  var source = new Image(), objectUrl;
+  function release() { if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = ''; } }
+  source.onload = function() {
+    try {
+      if (!current()) return;
       var maxSide = 720;
       var scale = Math.min(1, maxSide / Math.max(source.width, source.height));
       var canvas = document.createElement('canvas');
@@ -13577,14 +13770,31 @@ window.uploadHairServicePhoto = function(inputEl, photoType) {
       else window._hairServiceAfterPhoto = dataUrl;
       window.renderHairServicePhoto(photoType);
       inputEl.value = '';
-    };
-    source.onerror = function() { alert('照片读取失败，请重新选择'); };
-    source.src = e.target.result;
+    } catch (_) {
+      if (current()) alert('照片读取失败，请重新选择');
+    } finally { release(); }
   };
-  reader.readAsDataURL(file);
+  function readAsData() {
+    if (!current()) return;
+    var reader = new FileReader();
+    reader.onload = function(e){ if (current()) source.src = e.target.result; };
+    reader.onerror = function(){ if (current()) alert('照片读取失败，请重新选择'); };
+    source.onerror = reader.onerror;
+    reader.readAsDataURL(file);
+  }
+  source.decoding = 'async';
+  if (window.URL && URL.createObjectURL && URL.revokeObjectURL) {
+    source.onerror = function(){ release(); readAsData(); };
+    try {
+      objectUrl = URL.createObjectURL(file);
+      source.src = objectUrl;
+    } catch (_) { release(); readAsData(); }
+  } else readAsData();
 };
 
 window.removeHairServicePhoto = function(photoType) {
+  var preview = document.getElementById('hair-service-' + photoType + '-preview');
+  if (preview) preview.photoRead = (preview.photoRead || 0) + 1;
   if (photoType === 'before') window._hairServiceBeforePhoto = '';
   if (photoType === 'after') window._hairServiceAfterPhoto = '';
   window.renderHairServicePhoto(photoType);
@@ -13769,6 +13979,7 @@ window.renderHairServicePhoto = function(photoType) {
     var lesson=document.getElementById('plan-academy');
     if(!chooser||!heading||!lesson)return;
     var open=track==='aesthetic';
+    if(open) window.dispatchEvent(new Event('studio-training-open'));
     chooser.style.display=open?'none':'grid';
     heading.style.display=open?'block':'none';
     lesson.style.display=open?'block':'none';
@@ -13778,10 +13989,10 @@ window.renderHairServicePhoto = function(photoType) {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script defer src="data-read-client.js?v=696"></script>
-<script defer src="scoped-read-codec.js?v=696"></script>
-<script defer src="scoped-read-sync.js?v=696"></script>
-<script defer src="studio-navigation.js?v=696"></script>
-<script defer src="app-shell-client.js?v=696"></script>
+<script defer src="data-read-client.js?v=697"></script>
+<script defer src="scoped-read-codec.js?v=697"></script>
+<script defer src="scoped-read-sync.js?v=697"></script>
+<script defer src="studio-navigation.js?v=697"></script>
+<script defer src="app-shell-client.js?v=697"></script>
 </body>
 </html>

@@ -1,3 +1,24 @@
+// User Timing stays in this tab. No analytics endpoint, identifiers or payloads.
+(() => {
+  if (!window.performance?.measure || !performance.clearMeasures) return;
+  const starts = new Map([['identity', 0]]);
+  const timing = {
+    start(key) { starts.set(key, performance.now()); },
+    finish(key) {
+      if (!starts.has(key)) return;
+      const start = starts.get(key);
+      starts.delete(key);
+      const label = 'studio.' + key;
+      try {
+        performance.clearMeasures(label);
+        performance.measure(label, { start, end:performance.now() });
+      } catch (_) { /* User Timing Level 3 is optional. */ }
+    }
+  };
+  window.studioTiming = timing;
+  window.addEventListener('staff-identity-changed', () => timing.finish('identity'), {once:true});
+})();
+
 // A view-only index. Keep the original form mounted, including unsaved inputs and photos.
 (() => {
   if (!window.customElements || customElements.get('studio-hair-nav')) return;

@@ -7,16 +7,24 @@ const start = source.indexOf('  window.renderMyTasks = function()');
 const end = source.indexOf('\n  };', start) + 5;
 assert.ok(start > 0 && end > start);
 let taskReads = 0, makeupReads = 0;
+const query = source.slice(source.indexOf('  function readHairTaskIndex('), source.indexOf('  window.renderMgjMakeupTasks ='));
+const transport = source.slice(source.indexOf('  function employeeReadJson('),source.indexOf('  function employeeBookingsApi('));
 const box = { innerHTML: '' };
 const context = {
+  setTimeout, clearTimeout, verifiedEmployeeSession:()=>({}), employeeIdentityKey:()=> 'synthetic-scope',
   window: { _hairViewMode: 'form', renderMgjMakeupTasks() { makeupReads++; } },
   document: { getElementById() { return box; } },
   localStorage: { getItem() { return 'synthetic-staff'; } },
   BOOKING_BARBER: 'synthetic-staff', SUPABASE_URL: 'https://example.invalid', SUPABASE_KEY: 'synthetic',
-  fetch() { taskReads++; return Promise.resolve({ json: () => Promise.resolve([]) }); }
+  fetch(url) {
+    taskReads++;
+    assert(!new URL(url).searchParams.get('select').split(',').includes('record_data'));
+    assert(url.includes('detail_feedbackRating:record_data->feedbackRating'));
+    return Promise.resolve({ ok:true, json: () => Promise.resolve([]) });
+  }
 };
 vm.createContext(context);
-vm.runInContext(source.slice(start, end), context);
+vm.runInContext(transport + query + source.slice(start, end), context);
 (async () => {
   context.window.renderMyTasks();
   assert.equal(taskReads, 0);

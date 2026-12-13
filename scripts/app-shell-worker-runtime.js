@@ -19,7 +19,7 @@ async function verifiedDownload(file) {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), 15000);
   try {
-    const response = await fetch(keyFor(file), { cache: 'no-store', credentials: 'omit', redirect: 'error', signal: abort.signal });
+    const response = await fetch(keyFor(file), { cache: 'no-store', credentials: 'omit', redirect: 'error', priority: 'low', signal: abort.signal });
     return await checkedPublicBytes(file, response);
   } finally { clearTimeout(timer); }
 }
