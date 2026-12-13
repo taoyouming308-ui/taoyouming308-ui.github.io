@@ -31,7 +31,9 @@
     if (button.dataset.tool) open(button.dataset.tool);
   });
   dialog.addEventListener('close', function () { if (opener && opener.isConnected) opener.focus(); });
+  window.dispatchEvent(new Event('hair-calculator-ready'));
   }
   if (typeof window.switchPlan === 'function') install();
-  else document.addEventListener('DOMContentLoaded', install, {once:true});
+  // The app initializes switchPlan in its document listener. Wait for bubbling.
+  else window.addEventListener('DOMContentLoaded', install, {once:true});
 })();

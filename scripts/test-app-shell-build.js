@@ -19,4 +19,43 @@ const run=args=>cp.spawnSync(process.execPath,['scripts/build-app-shell.js',...a
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'app-shell-worker-runtime.js'),'utf8'),context);
  let install;handlers.install({waitUntil:p=>install=p});await assert.rejects(install);assert.equal(deleted,false,'same release failed reinstall must retain previously complete cache');assert.equal(await stored.get(complete).text(),'637');
  console.log('shell build and reinstall: stale hashes, missing dependency, runtime identity, legacy same-release failure protection passed');
+ // Reopen the actual worker after an interrupted install. Only intact bytes
+ // for this exact release may be reused. Never promote a partial download.
+ stored.clear();
+ const calls = {};
+ const fixture = Array.from({length:8},(_,i)=>'file-'+i+'.js');
+ const urlFor = f=>'https://example.test/'+f;
+ const response = data=>new Response(data,{headers:{'Content-Type':'application/javascript'}});
+ context.SHELL.files=fixture.map(path=>({path,types:['application/javascript'],versions:['637'],
+   sha256:require('node:crypto').createHash('sha256').update(path).digest('hex')}));
+ context.fetch=async url=>{
+   const file = new URL(url).pathname.slice(1);
+   calls[file]=(calls[file]||0)+1;
+   if(file===fixture[7] && calls[file]<=2) throw new TypeError('offline');
+   if(file===fixture[6] && calls[file]===1) return new Response('',{status:503});
+   return response(file);
+ };
+ function runInstall() {
+   const listeners={};
+   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'app-shell-worker-runtime.js'),'utf8'),{
+     ...context,self:{location:context.self.location,addEventListener:(type,fn)=>listeners[type]=fn}
+   });
+   let work;
+   listeners.install({waitUntil:result=>work=result});
+   return work;
+ }
+ await assert.rejects(runInstall());
+ assert(!stored.has(complete));
+ assert.equal(calls[fixture[7]],2);
+ assert.equal(stored.size,7);
+ assert.equal(deleted,false);
+ stored.set(urlFor(fixture[1]),response('wrong hash'));
+ await runInstall();
+ assert.equal(await stored.get(complete).text(),'637');
+ assert.equal(calls[fixture[0]],1);
+ assert.equal(calls[fixture[1]],2);
+ assert.equal(calls[fixture[6]],2);
+ assert.equal(calls[fixture[7]],3);
+ for(const file of fixture) assert.equal(await stored.get(urlFor(file)).clone().text(),file);
+ console.log('shell: bounded retry and resume, rechecked partial hashes, damaged file repaired');
 })().catch(error=>{console.error(error);process.exitCode=1;});
