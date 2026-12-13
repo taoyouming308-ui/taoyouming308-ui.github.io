@@ -14,7 +14,8 @@ const run=args=>cp.spawnSync(process.execPath,['scripts/build-app-shell.js',...a
  // Execute the actual install callback: legacy unregister may leave a complete cache with one evicted entry.
  const handlers={},stored=new Map(),name='zysyr-public-shell-637-same',complete='https://example.test/__zysyr_public_shell_complete__';
  stored.set(complete,new Response('637'));let deleted=false;
- const cache={match:async key=>stored.get(key)?.clone(),put:async(key,value)=>stored.set(key,value)};
+ const cache={match:async key=>stored.get(key)?.clone(),put:async(key,value)=>stored.set(key,value),
+   keys:async()=>Array.from(stored.keys(),url=>({url}))};
  const context={URL,Map,Response,AbortController,setTimeout,clearTimeout,crypto:require('node:crypto').webcrypto,SHELL:{version:637,id:'same',files:[{path:'one.js',types:['application/javascript'],versions:['637'],sha256:'not-needed'}]},self:{location:{href:'https://example.test/app-shell-sw.js'},addEventListener:(type,fn)=>handlers[type]=fn},caches:{keys:async()=>[name],open:async()=>cache,delete:async()=>{deleted=true;}},fetch:async()=>{throw Error('synthetic offline');}};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'app-shell-worker-runtime.js'),'utf8'),context);
  let install;handlers.install({waitUntil:p=>install=p});await assert.rejects(install);assert.equal(deleted,false,'same release failed reinstall must retain previously complete cache');assert.equal(await stored.get(complete).text(),'637');
@@ -22,6 +23,7 @@ const run=args=>cp.spawnSync(process.execPath,['scripts/build-app-shell.js',...a
  // Reopen the actual worker after an interrupted install. Only intact bytes
  // for this exact release may be reused. Never promote a partial download.
  stored.clear();
+ context.caches.keys=async()=>stored.size?[name]:[];
  const calls = {};
  const fixture = Array.from({length:8},(_,i)=>'file-'+i+'.js');
  const urlFor = f=>'https://example.test/'+f;
@@ -57,5 +59,16 @@ const run=args=>cp.spawnSync(process.execPath,['scripts/build-app-shell.js',...a
  assert.equal(calls[fixture[6]],2);
  assert.equal(calls[fixture[7]],3);
  for(const file of fixture) assert.equal(await stored.get(urlFor(file)).clone().text(),file);
+ stored.clear();
+ context.caches.keys=async()=>[name];
+ await runInstall();
+ assert(deleted,'discard an empty rolled-back cache before writing it again');
+ assert(stored.has(complete));
+ stored.clear();
+ context.caches.keys=async()=>[];
+ const put=cache.put;
+ cache.put=async(key,value)=>key===urlFor(fixture[0])?undefined:put(key,value);
+ await assert.rejects(runInstall(),/Missing static files/);
+ assert(!stored.has(complete),'a silently lost write must not promote an incomplete cache');
  console.log('shell: bounded retry and resume, rechecked partial hashes, damaged file repaired');
 })().catch(error=>{console.error(error);process.exitCode=1;});

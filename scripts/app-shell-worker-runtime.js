@@ -49,10 +49,17 @@ self.addEventListener('install', event => {
       if (version === SHELL.version) sameVersion = true;
       if (version > priorVersion && version < SHELL.version) { prior = other; priorVersion = version; }
     }
-    const resume = (await caches.keys()).includes(CACHE);
-    const cache = await caches.open(CACHE);
+    let resume = (await caches.keys()).includes(CACHE);
+    let cache = await caches.open(CACHE);
     const alreadyComplete = !!(await cache.match(COMPLETE));
     if (alreadyComplete && (await Promise.all(SHELL.files.map(file => cache.match(keyFor(file))))).every(Boolean)) return;
+    if (resume && !alreadyComplete && !(await cache.keys()).length) {
+      // WebKit can roll back failed install entries but leave the empty cache
+      // behind. Reusing it can silently drop writes for the rolled-back URLs.
+      await caches.delete(CACHE);
+      cache = await caches.open(CACHE);
+      resume = false;
+    }
     let interrupted = false;
     try {
       // Partial bytes belong to one exact release. A retry must recheck each hash.
@@ -85,6 +92,8 @@ self.addEventListener('install', event => {
         if (errors.every(result => result.reason instanceof InterruptedDownload)) throw new InterruptedDownload();
         throw new Error('Incomplete static release');
       }
+      const persisted = new Set((await cache.keys()).map(request => request.url));
+      if (!SHELL.files.every(file => persisted.has(keyFor(file)))) throw new Error('Missing static files after cache write');
       await cache.put(COMPLETE, new Response(String(SHELL.version), { headers: { 'Content-Type': 'text/plain' } }));
     } catch (error) {
       // Only transient interruptions can resume. Never promote a partial cache.

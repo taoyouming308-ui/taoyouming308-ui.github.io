@@ -6,6 +6,7 @@ const runtime = fs.readFileSync(path.join(__dirname, 'app-shell-worker-runtime.j
 const base = Number(fs.readFileSync(path.join(root, 'version.txt'), 'utf8'));
 const types = { html:'text/html', js:'application/javascript', css:'text/css', json:'application/json', png:'image/png' };
 let release = base, corrupt = '', runtimeSuffix = '', networkDown = false, delay = 60, requests = [], posts = 0;
+let interruptAfter = null;
 // The SW can intercept fetch before browser automation routes see it. Keep the
 // synthetic HTML itself offline-safe in both engines, including after cache activation.
 const sourceBytes=new Map(paths.map(f=>[f,fs.readFileSync(path.join(root,f))]));
@@ -24,6 +25,7 @@ const server=http.createServer(async(req,res)=>{
  if(file==='legacy-sw.js'){res.writeHead(200,{'Content-Type':'application/javascript','Cache-Control':'no-store'});return res.end("self.addEventListener('fetch',()=>{});");}
  if(file==='app-shell-sw.js'){res.writeHead(200,{'Content-Type':'application/javascript','Cache-Control':'no-store'});return res.end(worker());}
  if(file==='version.txt'){res.writeHead(200,{'Content-Type':'text/plain'});return res.end(String(release));}
+ if(paths.includes(file) && interruptAfter !== null && interruptAfter-- <= 0){res.writeHead(503);return res.end();}
  if(paths.includes(file)){await new Promise(r=>setTimeout(r,delay));res.writeHead(200,{'Content-Type':types[file.split('.').pop()],'Cache-Control':'no-store'});return res.end(corrupt===file?'corrupt synthetic release':bytes(file));}
  res.writeHead(404);res.end('not cached');
 });
@@ -41,6 +43,35 @@ async function waitFor(page,fn,arg){
  const browser=await require('playwright')[engine].launch({headless:true});
  let stage='cold';const watchdog=setTimeout(()=>{console.error('bounded test timeout at '+stage);browser.close();},120000);watchdog.unref();
  try {
+  stage='interrupted install';
+  const recovery=await browser.newContext();
+  const probe=await recovery.newPage();
+  await probe.goto(origin+'/harness');
+  const install=()=>probe.evaluate(async()=>{
+    const reg=await navigator.serviceWorker.register('/app-shell-sw.js',{updateViaCache:'none'});
+    const worker=reg.installing || reg.waiting || reg.active;
+    await new Promise(resolve=>{
+      const done=()=>{if(['redundant','activated'].includes(worker.state))resolve();};
+      worker.addEventListener('statechange',done);done();
+    });
+    return worker.state;
+  });
+  interruptAfter=35;
+  assert.equal(await install(),'redundant');
+  assert(!await probe.evaluate(async()=>!!(await navigator.serviceWorker.getRegistration())?.active));
+  interruptAfter=null;
+  assert.equal(await install(),'activated');
+  const readable=await probe.evaluate(async files=>{
+    const ok=await Promise.all(files.map(async f=>{
+      const entry=await caches.match('/'+f);
+      return !!entry && (await entry.arrayBuffer()).byteLength>0;
+    }));
+    return ok.filter(Boolean).length;
+  },paths);
+  assert.equal(readable,paths.length,'every file must be readable after an interrupted install');
+  console.log(engine,'recovered interrupted install with',readable,'readable assets');
+  await recovery.close();
+  stage='cold';
   const context=await browser.newContext({viewport:{width:390,height:844}});
   await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort('internetdisconnected'));
   let page=await context.newPage();page.on('pageerror',e=>console.log('pageerror',e.message));const coldStart=performance.now();await page.goto(origin+'/perm-app.html');
