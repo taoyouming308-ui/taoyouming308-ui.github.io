@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-version="697" data-read-sync-rollout="default-on">
+<html lang="zh-CN" data-version="698" data-read-sync-rollout="default-on">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://pdssrmpeiuwvxzsgschm.supabase.co" crossorigin>
 <link rel="preload" as="image" fetchpriority="high" href="https://taoyouming308-ui.github.io/img/showcase_45_%E7%9F%AD%E5%8F%91_2026-06-14T09-25-44.jpg">
-<link rel="preload" as="script" href="data-read-client.js?v=697">
-<link rel="preload" as="script" href="scoped-read-codec.js?v=697">
-<link rel="preload" as="script" href="scoped-read-sync.js?v=697">
-<link rel="preload" as="script" href="studio-navigation.js?v=697">
-<link rel="preload" as="script" href="app-shell-client.js?v=697">
+<link rel="preload" as="script" href="data-read-client.js?v=698">
+<link rel="preload" as="script" href="scoped-read-codec.js?v=698">
+<link rel="preload" as="script" href="scoped-read-sync.js?v=698">
+<link rel="preload" as="script" href="studio-navigation.js?v=698">
+<link rel="preload" as="script" href="app-shell-client.js?v=698">
+<link rel="preload" as="style" href="perm-academy.css?v=698">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f3f2ed">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1072,8 +1074,8 @@ body {
   body.hair-modal-open{background:var(--soft-app-page)!important}
   body.hair-modal-open #hair-analysis-modal{background:var(--soft-app-page)}
 </style>
-<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=697" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
-<link rel="stylesheet" href="customer-design-archive.css?v=697" media="print" onload="this.media='all'">
+<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=698" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
+<link rel="stylesheet" href="customer-design-archive.css?v=698" media="print" onload="this.media='all'">
 </head>
 <body>
 <!-- Visible before any startup dependency; no account or business data is stored here. -->
@@ -2975,6 +2977,7 @@ body {
       background:#fff;
     }
     .hair-task-card-inner { padding:16px 0; }
+    #hair-tasks-list .hair-task-card { content-visibility:auto; contain-intrinsic-block-size:auto 154px; }
     .hair-task-card-actions { gap:8px; margin-top:10px; }
     .hair-task-card-btn {
       min-height:34px;
@@ -3377,14 +3380,14 @@ body {
 
 <script data-startup>window.ZysyrStartup.lock(['home-page','app-content']);</script>
 <script src="staff-access-client.js?v=539"></script>
-<script src="employee-reports.js?v=697"></script>
-<script src="customer-design-archive.js?v=697"></script>
-<script defer src="aesthetic-study.js?v=697"></script>
-<script defer src="aesthetic-daily.js?v=697"></script>
-<script defer src="hair-calculator-dialog.js?v=697"></script>
-<script src="aesthetic-knowledge.v1.js?v=697"></script>
-<script src="hair-vision-training.v1.js?v=697"></script>
-<script src="aesthetic-growth.v2.js?v=697"></script>
+<script src="employee-reports.js?v=698"></script>
+<script src="customer-design-archive.js?v=698"></script>
+<script defer src="aesthetic-study.js?v=698"></script>
+<script async src="aesthetic-daily.js?v=698"></script>
+<script async src="hair-calculator-dialog.js?v=698"></script>
+<script src="aesthetic-knowledge.v1.js?v=698"></script>
+<script src="hair-vision-training.v1.js?v=698"></script>
+<script src="aesthetic-growth.v2.js?v=698"></script>
 <script>
 /* ─────────────────────────────────────────
    DATA STORE
@@ -5946,6 +5949,24 @@ function initApp() {
       return;
     }
     openFeature(tabName);
+  };
+  // A fast tap while the optional tool is arriving must stay with this form.
+  if (!window.openHairCalculator) window.openHairCalculator = function() {
+    var button = document.querySelector('#hair-analysis-modal .hair-tools-entry button');
+    if (!button || button.dataset.waiting) return;
+    button.dataset.waiting = '1';
+    button.textContent = '正在加载…';
+    function ready() {
+      clearTimeout(timer);
+      window.removeEventListener('hair-calculator-ready', ready);
+      if (!button.isConnected) return;
+      delete button.dataset.waiting;
+      button.textContent = '自由换算';
+      if (document.getElementById('hair-calculator-dialog') && button.getClientRects().length) window.openHairCalculator();
+      else if (button.getClientRects().length) showToast('换算工具暂时无法加载，请稍后重试');
+    }
+    var timer = setTimeout(ready, 10000);
+    window.addEventListener('hair-calculator-ready', ready, {once:true});
   };
   window.switchPlan = function(name) {
     if (name === 'academy') window.dispatchEvent(new Event('studio-training-open'));
@@ -10811,6 +10832,13 @@ function initApp() {
         h += '</div>'; // end card
         return h;
       }
+      // First paint the leading cards. Keep headers, full counts and order stable.
+      var queues = [];
+      function cardGroup(records) {
+        var index = queues.length;
+        queues.push({ records: records, offset: 0 });
+        return '<template data-task-slot="' + index + '"></template>';
+      }
       // ── 构建 HTML ──
       var html = '<div class="hair-tasks-section">';
       // A. 顶部「⚠️ 待处理」优先区
@@ -10818,9 +10846,7 @@ function initApp() {
         html += '<div class="ht-pending-section">';
         html += '<div class="ht-pending-header">⚠️ 待处理（' + pendingRows.length + '）</div>';
         html += '<hr class="ht-pending-divider">';
-        for (var pi = 0; pi < pendingRows.length; pi++) {
-          html += renderCard(pendingRows[pi]);
-        }
+        html += cardGroup(pendingRows);
         html += '</div>';
       }
       // B. 下方日期分组（已完成记录）
@@ -10881,15 +10907,32 @@ function initApp() {
           html += '<hr class="ht-group-divider">';
           var bodyClass = group.expanded ? 'hair-tasks-group-body expanded' : 'hair-tasks-group-body collapsed';
           html += '<div class="' + bodyClass + '" id="' + groupId + '-body">';
-          for (var ii = 0; ii < group.items.length; ii++) {
-            html += renderCard(group.items[ii]);
-          }
+          html += cardGroup(group.items);
           html += '</div>'; // end group-body
           html += '</div>'; // end group
         }
       }
       html += '</div>'; // end section
       container.innerHTML = html;
+      var section = container.firstElementChild;
+      var slots = section.querySelectorAll('template[data-task-slot]');
+      var groupIndex = 0;
+      function paintBatch() {
+        // A newer page, another account or closing the form invalidates this batch.
+        if (!currentTasks() || container.firstElementChild !== section) return;
+        var budget = 32;
+        while (budget > 0 && groupIndex < queues.length) {
+          var queue = queues[groupIndex], slot = slots[groupIndex], chunk = '';
+          while (queue.offset < queue.records.length && budget > 0) {
+            chunk += renderCard(queue.records[queue.offset++]);
+            budget--;
+          }
+          slot.insertAdjacentHTML('beforebegin', chunk);
+          if (queue.offset === queue.records.length) { slot.remove(); groupIndex++; }
+        }
+        if (groupIndex < queues.length) requestAnimationFrame(paintBatch);
+      }
+      paintBatch();
     }
     loadPage();
   };
@@ -13730,6 +13773,62 @@ window.showHairFollowupScreenshot = function(dataUrl, inputEl) {
 };
 
 // ===== 发质分析服务前后照片留档 =====
+// Shared with the temporary photo worker. Keep output dimensions and quality
+// identical to the fallback, and never send originals over the network.
+async function resizeHairPhoto(source, makeCanvas, encode) {
+  var scale = Math.min(1, 720 / Math.max(source.width, source.height));
+  var canvas = makeCanvas(Math.max(1, Math.round(source.width * scale)), Math.max(1, Math.round(source.height * scale)));
+  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+  var quality = 0.58;
+  var dataUrl = await encode(canvas, quality);
+  while (dataUrl.length > 120000 && canvas.width > 360 && canvas.height > 360) {
+    var smaller = makeCanvas(Math.max(1, Math.round(canvas.width * 0.82)), Math.max(1, Math.round(canvas.height * 0.82)));
+    smaller.getContext('2d').drawImage(canvas, 0, 0, smaller.width, smaller.height);
+    canvas = smaller;
+    quality = Math.max(0.38, quality - 0.05);
+    dataUrl = await encode(canvas, quality);
+  }
+  return dataUrl;
+}
+async function processHairPhoto(event) {
+  var image;
+  try {
+    image = await createImageBitmap(event.data);
+    var output = await resizeHairPhoto(image, (w,h) => new OffscreenCanvas(w,h), async (canvas,quality) => {
+      var blob = await canvas.convertToBlob({type:'image/jpeg', quality});
+      if (blob.type !== 'image/jpeg') throw Error('JPEG not supported');
+      return new FileReaderSync().readAsDataURL(blob);
+    });
+    self.postMessage(output);
+  } catch (_) { self.postMessage(null); }
+  finally { if (image) image.close(); }
+}
+function startHairPhotoWorker(file, preview, finish) {
+  if (file.size < 512 * 1024 || !/^image\/(jpeg|png|webp)$/.test(file.type) ||
+      !window.Worker || !window.createImageBitmap || !window.OffscreenCanvas) return false;
+  var worker, uri, timeout;
+  function stop() {
+    clearTimeout(timeout);
+    if (worker) worker.terminate();
+    if (uri) URL.revokeObjectURL(uri);
+    if (preview.stopPhoto === stop) preview.stopPhoto = null;
+  }
+  function done(result) {
+    if (preview.stopPhoto !== stop) return;
+    stop();
+    finish(result);
+  }
+  try {
+    uri = URL.createObjectURL(new Blob([resizeHairPhoto.toString(), '\nself.onmessage=', processHairPhoto.toString()], {type:'text/javascript'}));
+    worker = new Worker(uri);
+    preview.stopPhoto = stop;
+    worker.onmessage = function(e) { done(e.data); };
+    worker.onerror = function(e) { e.preventDefault(); done(null); };
+    timeout = setTimeout(function(){ done(null); }, 8000);
+    worker.postMessage(file);
+    return true;
+  } catch (_) { stop(); return false; }
+}
 window.uploadHairServicePhoto = function(inputEl, photoType) {
   var file = inputEl && inputEl.files && inputEl.files[0];
   if (!file || (photoType !== 'before' && photoType !== 'after')) return;
@@ -13737,6 +13836,7 @@ window.uploadHairServicePhoto = function(inputEl, photoType) {
   if (file.size > 12 * 1024 * 1024) { alert('照片太大，请选择12MB以内的照片'); return; }
   var preview = document.getElementById('hair-service-' + photoType + '-preview');
   if (!preview) return;
+  if (preview.stopPhoto) preview.stopPhoto();
   var request = preview.photoRead = (preview.photoRead || 0) + 1;
   var form = document.getElementById('hair-analysis-section');
   var generation = form && form.photoGeneration;
@@ -13746,30 +13846,22 @@ window.uploadHairServicePhoto = function(inputEl, photoType) {
   }
   var source = new Image(), objectUrl;
   function release() { if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = ''; } }
-  source.onload = function() {
+  function applyPhoto(dataUrl) {
+    if (!current()) return;
+    if (photoType === 'before') window._hairServiceBeforePhoto = dataUrl;
+    else window._hairServiceAfterPhoto = dataUrl;
+    window.renderHairServicePhoto(photoType);
+    inputEl.value = '';
+  }
+  source.onload = async function() {
     try {
       if (!current()) return;
-      var maxSide = 720;
-      var scale = Math.min(1, maxSide / Math.max(source.width, source.height));
-      var canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(source.width * scale));
-      canvas.height = Math.max(1, Math.round(source.height * scale));
-      canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
-      var quality = 0.58;
-      var dataUrl = canvas.toDataURL('image/jpeg', quality);
-      while (dataUrl.length > 120000 && canvas.width > 360 && canvas.height > 360) {
-        var smaller = document.createElement('canvas');
-        smaller.width = Math.max(1, Math.round(canvas.width * 0.82));
-        smaller.height = Math.max(1, Math.round(canvas.height * 0.82));
-        smaller.getContext('2d').drawImage(canvas, 0, 0, smaller.width, smaller.height);
-        canvas = smaller;
-        quality = Math.max(0.38, quality - 0.05);
-        dataUrl = canvas.toDataURL('image/jpeg', quality);
-      }
-      if (photoType === 'before') window._hairServiceBeforePhoto = dataUrl;
-      else window._hairServiceAfterPhoto = dataUrl;
-      window.renderHairServicePhoto(photoType);
-      inputEl.value = '';
+      applyPhoto(await resizeHairPhoto(source, function(width,height) {
+        var canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        return canvas;
+      }, (canvas,quality) => canvas.toDataURL('image/jpeg', quality)));
     } catch (_) {
       if (current()) alert('照片读取失败，请重新选择');
     } finally { release(); }
@@ -13782,18 +13874,23 @@ window.uploadHairServicePhoto = function(inputEl, photoType) {
     source.onerror = reader.onerror;
     reader.readAsDataURL(file);
   }
-  source.decoding = 'async';
-  if (window.URL && URL.createObjectURL && URL.revokeObjectURL) {
-    source.onerror = function(){ release(); readAsData(); };
-    try {
-      objectUrl = URL.createObjectURL(file);
-      source.src = objectUrl;
-    } catch (_) { release(); readAsData(); }
-  } else readAsData();
+  function fallback() {
+    if (!current()) return;
+    source.decoding = 'async';
+    if (window.URL && URL.createObjectURL && URL.revokeObjectURL) {
+      source.onerror = function(){ release(); readAsData(); };
+      try {
+        objectUrl = URL.createObjectURL(file);
+        source.src = objectUrl;
+      } catch (_) { release(); readAsData(); }
+    } else readAsData();
+  }
+  if (!startHairPhotoWorker(file, preview, result => result ? applyPhoto(result) : fallback())) fallback();
 };
 
 window.removeHairServicePhoto = function(photoType) {
   var preview = document.getElementById('hair-service-' + photoType + '-preview');
+  if (preview && preview.stopPhoto) preview.stopPhoto();
   if (preview) preview.photoRead = (preview.photoRead || 0) + 1;
   if (photoType === 'before') window._hairServiceBeforePhoto = '';
   if (photoType === 'after') window._hairServiceAfterPhoto = '';
@@ -13989,10 +14086,10 @@ window.renderHairServicePhoto = function(photoType) {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script defer src="data-read-client.js?v=697"></script>
-<script defer src="scoped-read-codec.js?v=697"></script>
-<script defer src="scoped-read-sync.js?v=697"></script>
-<script defer src="studio-navigation.js?v=697"></script>
-<script defer src="app-shell-client.js?v=697"></script>
+<script defer src="data-read-client.js?v=698"></script>
+<script defer src="scoped-read-codec.js?v=698"></script>
+<script defer src="scoped-read-sync.js?v=698"></script>
+<script defer src="studio-navigation.js?v=698"></script>
+<script defer src="app-shell-client.js?v=698"></script>
 </body>
 </html>

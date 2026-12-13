@@ -15,13 +15,26 @@ async function checkedPublicBytes(file, response) {
   // Reconstruct from verified public bytes, never copy old headers, dates or cookies.
   return new Response(bytes, { status: 200, headers: { 'Content-Type': mime, 'X-Zysyr-Shell': String(SHELL.version), 'Cache-Control': 'no-store' } });
 }
+class InterruptedDownload extends Error {}
 async function verifiedDownload(file) {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), 15000);
   try {
     const response = await fetch(keyFor(file), { cache: 'no-store', credentials: 'omit', redirect: 'error', priority: 'low', signal: abort.signal });
+    if (response.status >= 500 || response.status === 408) throw new InterruptedDownload();
     return await checkedPublicBytes(file, response);
+  } catch (error) {
+    if (error.name === 'AbortError' || error.name === 'TypeError') throw new InterruptedDownload();
+    throw error;
   } finally { clearTimeout(timer); }
+}
+async function installAsset(file) {
+  try { return await verifiedDownload(file); }
+  catch (error) {
+    if (!(error instanceof InterruptedDownload)) throw error;
+    await new Promise(resolve => setTimeout(resolve, 500));
+    return verifiedDownload(file);
+  }
 }
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -36,30 +49,55 @@ self.addEventListener('install', event => {
       if (version === SHELL.version) sameVersion = true;
       if (version > priorVersion && version < SHELL.version) { prior = other; priorVersion = version; }
     }
-    const cache = await caches.open(CACHE);
+    let resume = (await caches.keys()).includes(CACHE);
+    let cache = await caches.open(CACHE);
     const alreadyComplete = !!(await cache.match(COMPLETE));
     if (alreadyComplete && (await Promise.all(SHELL.files.map(file => cache.match(keyFor(file))))).every(Boolean)) return;
+    if (resume && !alreadyComplete && !(await cache.keys()).length) {
+      // WebKit can roll back failed install entries but leave the empty cache
+      // behind. Reusing it can silently drop writes for the rolled-back URLs.
+      await caches.delete(CACHE);
+      cache = await caches.open(CACHE);
+      resume = false;
+    }
+    let interrupted = false;
     try {
-      // Bounded concurrency; a partial release can never become an active worker.
+      // Partial bytes belong to one exact release. A retry must recheck each hash.
       let next = 0;
-      const downloads = await Promise.allSettled(Array.from({ length: 3 }, async () => {
-        while (next < SHELL.files.length) {
+      const downloads = await Promise.allSettled(Array.from({ length: 4 }, async () => {
+        while (!interrupted && next < SHELL.files.length) {
           const file = SHELL.files[next++];
           let response;
+          if (resume) {
+            try {
+              const saved = await cache.match(keyFor(file));
+              if (saved) { await checkedPublicBytes(file, saved); continue; }
+            } catch (_) { /* Damaged or evicted; fetch and verify again. */ }
+          }
           if (prior && !sameVersion && !file.path.endsWith('.html')) {
             try {
               const old = await prior.match(keyFor(file));
               if (old) response = await checkedPublicBytes(file, old);
             } catch (_) { /* Eviction, corruption or changed bytes: get this release's file. */ }
           }
-          await cache.put(keyFor(file), response || await verifiedDownload(file));
+          try { await cache.put(keyFor(file), response || await installAsset(file)); }
+          catch (error) {
+            if (error instanceof InterruptedDownload) interrupted = true;
+            throw error;
+          }
         }
       }));
-      if (downloads.some(result => result.status === 'rejected')) throw new Error('Incomplete static release');
+      const errors = downloads.filter(result => result.status === 'rejected');
+      if (errors.length) {
+        if (errors.every(result => result.reason instanceof InterruptedDownload)) throw new InterruptedDownload();
+        throw new Error('Incomplete static release');
+      }
+      const persisted = new Set((await cache.keys()).map(request => request.url));
+      if (!SHELL.files.every(file => persisted.has(keyFor(file)))) throw new Error('Missing static files after cache write');
       await cache.put(COMPLETE, new Response(String(SHELL.version), { headers: { 'Content-Type': 'text/plain' } }));
     } catch (error) {
-      // All downloads settled before deleting only this incomplete release.
-      if (!alreadyComplete) await caches.delete(CACHE);
+      // Only transient interruptions can resume. Never promote a partial cache.
+      if (!alreadyComplete && !(error instanceof InterruptedDownload)) await caches.delete(CACHE);
       throw error;
     }
   })());

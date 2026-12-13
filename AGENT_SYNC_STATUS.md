@@ -1,4 +1,14 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+## 2026-12-13 · Employee performance round three (App version: v698)
+
+- Current owner: Codex. Last synchronized base checked: github/main 744fd933 (v697). Candidate only. Keep production on the reviewed release until the user approves publication.
+- Load the training view and calculator asynchronously. Use the compact lesson only after matching its digest to the authenticated catalog. Keep the full feed for fallback and history. Regenerate with `node scripts/build-training-start.js` after feed changes.
+- Render task cards in batches of 32. Process large service photos in a temporary worker where supported with the existing canvas fallback. No change to employee scope, follow-up rules, save contracts, archive, bookings or synchronization.
+- Keep partial static downloads only on temporary failures. Revalidate bytes on resume and require a complete shell before activation. No forced refresh. Any rollback after publication requires a higher version.
+- Interrupted first installs can leave WebKit with an empty cache that silently drops subsequent writes. Recreate only that empty incomplete cache. Check every public URL before marking the shell complete. Verify readback in both browser engines.
+- Private-view regression counts document navigations separately from the worker's static HTML download. Keep the one-navigation, private-read and actual typed-value assertions.
+- Check `node scripts/build-training-start.js --check`, `node scripts/test-employee-round3.cjs`, `node scripts/test-employee-speed.cjs` and the app shell build and browser tests alongside the regular release checks. Verify the experience on a phone before publishing.
+
 ## 2026-12-13 · Employee performance preview (App version: v697)
 
 - Current owner: Codex. Last synchronized base checked: github/main 83b44b77 (v696). Preview only. Do not merge, deploy the employee endpoint or update production without review.
