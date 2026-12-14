@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "status": "approved",
+  "reviewedBy": "ChatGPT 内容作者与AI自审（非独立专家）",
+  "reviewedAt": "2026-12-03T00:28:00Z",
+  "approvalReference": "用户已授权每日内容生成及审核后正常发布；本轮作者核对PubMed原始摘要、Wella原页面、外推限制、原创图及模拟案例隐私。非用户逐篇审核，非独立科学认证。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "核对题名、日期、来源类型、结论和限制：https://pubmed.ncbi.nlm.nih.gov/26557428/"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "核对题名、日期、来源类型、结论和限制：https://pubmed.ncbi.nlm.nih.gov/34214523/"
+    },
+    {
+      "id": "s3",
+      "verified": true,
+      "basis": "核对题名、日期、来源类型、结论和限制：https://www.wella.com/professional/en-GB/blog/hair-care/does-a-perm-damage-your-hair"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "fig1",
+      "verified": true,
+      "basis": "本轮原创SVG，无外部图片与真实人物。"
+    },
+    {
+      "id": "fig2",
+      "verified": true,
+      "basis": "本轮原创SVG，无外部图片与真实人物。"
+    },
+    {
+      "id": "fig3",
+      "verified": true,
+      "basis": "本轮原创SVG，无外部图片与真实人物。"
+    }
+  ],
+  "contentSha256": "0017788a8178bc677a5a661da54aff48c72b013a09451a5ee454f90de4ec1e29",
+  "assetSha256": {
+    "assets/2026-12-03/figure1.svg": "10c470fd33af9d2a3591a4282f5032cf8b4c63c58f0f4d6b1aef5b554fbe116d",
+    "assets/2026-12-03/figure2.svg": "fc4b1ae2f9a6b8f6256ac25d900b9c9492cdc2b4a1d4fa29d58981de3054ba37",
+    "assets/2026-12-03/figure3.svg": "417768752174c60fc6c14f96f6d5552f87034b277f3c84f2331ce95657571bd6"
+  }
+}
