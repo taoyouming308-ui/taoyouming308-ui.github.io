@@ -95,6 +95,24 @@ const plain=x=>JSON.parse(JSON.stringify(x));
     await context.loadLedger(suffix,date);assert.equal(calls.at(-1).payload.read_sync,undefined,'no all-history or phone suffix cache');
   }
   assert(calls.every(c=>c.op==='ledger_records'),'reads must not replay writes');
+  const delayed=holding(), end=context.$('ledger-date-end');
+  const reply=payload=>({store,...payload,rows:[{business_date:payload.date_to}]});
+  context.api=async(op,payload)=>{
+    assert.equal(op,'ledger_records');
+    assert.equal(payload.read_sync,undefined,'date ranges must bypass day cache');
+    if(payload.date_to==='2026-01-10')await delayed.p;
+    return reply(payload);
+  };
+  end.value='2026-01-10';
+  const oldRange=context.loadLedger();
+  end.value='2026-01-31';await context.loadLedger();
+  delayed.resolve();await oldRange;
+  assert.equal(state.ledgerRows[0].business_date,end.value,'an earlier range cannot replace the new result');
+  context.api=async()=>({store,rows:[{}]});
+  await context.loadLedger();
+  assert.equal(state.ledgerRows.length,0,'a server ignoring range parameters cannot supply partial results');
+  assert.equal(context.$('ledger-count').textContent,'读取失败');
+  end.value='';
   assert(edge.indexOf('const session = await requireSession(payload)')<edge.indexOf('encodeReadSync(payload.read_sync'));
   assert.match(edge,/data\.business_date && !data\.phone_suffix \? await encodeReadSync/);
   assert.match(html,/function clearSession\(\)\{\s*if\(window.ZysyrReadSync\)window.ZysyrReadSync.clear\(\)/);

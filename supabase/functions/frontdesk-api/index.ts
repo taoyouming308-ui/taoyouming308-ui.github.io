@@ -831,32 +831,48 @@ async function importBatches(session: JsonRecord): Promise<JsonRecord> {
   return { batches: await restRows(path) };
 }
 
+function ledgerDate(value: unknown): string {
+  if (value == null || value === "") return "";
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) {
+    throw new Error("日期格式错误");
+  }
+  const day = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== value) throw new Error("日期无效");
+  return value;
+}
+
 async function ledgerRecords(payload: JsonRecord, session: JsonRecord): Promise<JsonRecord> {
   const store = selectedStore(session, payload);
   if (!store) throw new Error("请先选择分店");
   const rawPhoneSuffix = cleanText(payload.phone_suffix, 20);
   if (rawPhoneSuffix && !/^\d{4}$/.test(rawPhoneSuffix)) throw new Error("手机号后4位格式错误");
-  const rawDate = cleanText(payload.business_date, 10);
-  if (rawDate && !/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) throw new Error("日期格式错误");
+  const rawDate = ledgerDate(payload.business_date);
+  const from = ledgerDate(payload.date_from);
+  const to = ledgerDate(payload.date_to);
+  if ((from || to) && (rawDate || !from || !to)) throw new Error("请选择完整的日期范围");
+  if (from > to) throw new Error("结束日期不能早于开始日期");
   const phoneSuffixFilter = rawPhoneSuffix
     ? `&customer_phone=ilike.${encodeURIComponent(`*${rawPhoneSuffix}`)}`
     : "";
-  const dateFilter = rawDate
-    ? `&visit_date=eq.${encodeURIComponent(rawDate)}`
-    : "";
+  const dateFilter = (column: string) => {
+    if (rawDate) return `&${column}=eq.${rawDate}`;
+    return from ? `&${column}=gte.${from}&${column}=lte.${to}` : "";
+  };
+  // Page dated searches in a stable order. Keep the undated overview bounded.
+  const readLedger = (path: string) => (from || rawDate) ? readCustomerPages(path) : restRows(`${path}&limit=1000`);
   const importedPath = withStore(
-    `frontdesk_import_records?select=id,visit_date,customer_name,customer_phone,service_items,barber_name,technician_name,assistant_name,amount,payment_summary,package_note,source_file,updated_by,created_at,updated_at&order=visit_date.desc,created_at.desc&limit=1000${phoneSuffixFilter}${dateFilter}`,
+    `frontdesk_import_records?select=id,visit_date,customer_name,customer_phone,service_items,barber_name,technician_name,assistant_name,amount,payment_summary,package_note,source_file,updated_by,created_at,updated_at&order=visit_date.desc,created_at.desc,id.asc${phoneSuffixFilter}${dateFilter("visit_date")}`,
     "store",
     store,
   );
   const receptionPath = withStore(
-    `frontdesk_today_customers?select=id,business_date,customer_name,customer_phone,barber_name,technician_name,assistant_name,arrival_time,visit_source,service_intent,amount,payment_summary,reception_notes,status,is_new_customer,shampoo_qualified,created_by,updated_by,created_at,updated_at&order=business_date.desc,arrival_time.desc.nullslast,created_at.desc&limit=1000${phoneSuffixFilter}${rawDate ? `&business_date=eq.${encodeURIComponent(rawDate)}` : ""}`,
+    `frontdesk_today_customers?select=id,business_date,customer_name,customer_phone,barber_name,technician_name,assistant_name,arrival_time,visit_source,service_intent,amount,payment_summary,reception_notes,status,is_new_customer,shampoo_qualified,created_by,updated_by,created_at,updated_at&order=business_date.desc,arrival_time.desc.nullslast,created_at.desc,id.asc${phoneSuffixFilter}${dateFilter("business_date")}`,
     "store",
     store,
   );
   const [imported, reception] = await Promise.all([
-    restRows(importedPath),
-    restRows(receptionPath),
+    readLedger(importedPath),
+    readLedger(receptionPath),
   ]);
   const rows = [
     ...imported.map((row) => ({
@@ -920,6 +936,7 @@ async function ledgerRecords(payload: JsonRecord, session: JsonRecord): Promise<
     today_count: reception.length,
     phone_suffix: rawPhoneSuffix,
     business_date: rawDate,
+    ...(from ? { date_from: from, date_to: to } : {}),
     original_customer_profiles_untouched: true,
   };
 }
