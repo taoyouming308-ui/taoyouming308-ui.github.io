@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "status": "approved",
+  "reviewedBy": "ChatGPT（本轮AI来源、内容、版权与隐私审校；非独立人工审稿或真人化学安全批准）",
+  "reviewedAt": "2026-12-14T00:43:00Z",
+  "approvalReference": "本轮实际检索近七日并核对PubMed 21982353、21923661、22950483的书目、摘要和适用限制；未核查全部正文。三张原创SVG、模拟案例及空实验表；无真人资料。按可信publisher canonical规则绑定内容及素材SHA256。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "2011年7–8月，J Cosmet Sci 62(4):383–391；原始离体研究，以ICP-AES定量；核对PubMed摘要。 发质氧化历史及蛋白结合位点对钙镁吸附的重要性，反复软水接触也可能带来结合。 不能用触感、地区水质或单次清洁推算发丝金属含量，不能制定热烫配方。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "2011-06-24在线、10月刊载，Int J Cosmet Sci 33(5):477–482；原始离体力学与造型测试，部分作者与前篇相同；核对PubMed摘要。 特定测试中钙镁结合使原生及漂发变硬，造型保持在两类发质上出现不同趋势。 不是独立的大型真人试验；不能把硬度、刚度等同于健康，不能证明软水必然更持卷。"
+    },
+    {
+      "id": "s3",
+      "verified": true,
+      "basis": "2012-09-26在线、2013年2月刊载，Int J Cosmet Sci 35(1):41–49；原始模型溶液与离体染发实验，测自由基及蛋白损失；核对PubMed摘要。 铜离子可参与过氧化物副反应；螯合效果依配方和共存离子而变。 实验对象是氧化染发，不是热烫二剂；不能证明具体烫发损伤或支持门店自配螯合剂。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "principle",
+      "verified": true,
+      "basis": "本轮独立绘制静态矢量图，无第三方图像或真实顾客资料"
+    },
+    {
+      "id": "technical",
+      "verified": true,
+      "basis": "本轮独立绘制静态矢量图，无第三方图像或真实顾客资料"
+    },
+    {
+      "id": "aesthetic",
+      "verified": true,
+      "basis": "本轮独立绘制静态矢量图，无第三方图像或真实顾客资料"
+    }
+  ],
+  "contentSha256": "a2af844933d116644c15e692da3b562a97ae3dee6680544ca87524928f0cba66",
+  "assetSha256": {
+    "assets/2026-12-14/figure1.svg": "97b736f7afc750f3f3591ce427442bf95344938208527df2070b01f1a751a41d",
+    "assets/2026-12-14/figure2.svg": "f7057b12492bb80fe4076212b07ad3c4c62e2333d9b4eb61e5a97f432a5d7059",
+    "assets/2026-12-14/figure3.svg": "b44b779ac0e8de4cef0882d65b45f87a036a73ecc300bc74913290269b937c12"
+  }
+}
