@@ -237,4 +237,6 @@ expect(storeDedupeMigration.includes('from public, anon, authenticated') && stor
 expect(newCustomerMigration.includes('is_new_customer boolean not null default false') && newCustomerMigration.includes('frontdesk_today_customers'), 'new-customer flag migration missing');
 expect(shampooMigration.includes('shampoo_qualified boolean not null default false') && shampooMigration.includes('frontdesk_today_customers'), 'shampoo qualified migration missing');
 
-console.log('frontdesk tests passed');
+require('./test-frontdesk-ledger-range.cjs')(edge).then(()=>{
+  console.log('frontdesk tests passed');
+}).catch(error=>{ console.error(error);process.exitCode=1; });

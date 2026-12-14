@@ -13,7 +13,14 @@ const services = ['剪发', '烫发 · 护理', '染发', '剪发 · 头皮护�
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
 const bookings = names.map((name, i) => ({ id: 100+i, customer_name: name, customer_phone: `1380000${String(i).padStart(4,'0')}`, barber_name: barbers[i%6], time_label: ['10:30','11:00','12:30','13:00','11:30','14:00','13:30','12:00'][i], service_name: services[i%4] }));
 const reception = bookings.slice(0, 5).map((b, i) => ({ ...b, id: `preview-${i}`, business_date: today, arrival_time: b.time_label, service_intent: b.service_name, assistant_name: '小禾', technician_name: '小雨', amount: 380, payment_summary: '微信 · 已核对', status: ['completed','in_service','waiting','arrived','cancelled'][i], reception_notes: '示例接待信息', is_new_customer: i===1, shampoo_qualified: i===0 }));
-const ledger = reception.map((r, i) => ({ ...r, record_id: r.id, row_type: i===3?'imported':'today', source: i===3?'历史导入':'当日接待', service_items: r.service_intent, notes: '此处为界面预览的示例记录', amount: i===3?123456.78:380 }));
+const ledgerDates = ['2026-11-11','2026-11-10','2026-11-06','2026-11-01','2026-10-31'];
+const ledger = reception.map((r, i) => ({ ...r, business_date: ledgerDates[i], record_id: r.id, row_type: i===3?'imported':'today', source: i===3?'历史导入':'当日接待', service_items: r.service_intent, notes: '此处为界面预览的示例记录', amount: i===3?123456.78:380 }));
+function ledgerResponse({store, business_date='', date_from, date_to, phone_suffix=''}) {
+  const rows = ledger.filter(r => (!business_date || r.business_date===business_date) &&
+    (!date_from || r.business_date>=date_from) && (!date_to || r.business_date<=date_to) &&
+    r.customer_phone.endsWith(phone_suffix));
+  return {store, business_date, date_from, date_to, phone_suffix, rows};
+}
 const detail = { customer: { name: '林女士', phone: '13800000000' }, summary: { visits: 12, consumption: 123456.78, last_visit: today+' 10:30' }, historical_import: { rows: 6 }, packages: [{ package_name:'剪发护理套餐', name:'剪发', left:3, total:5, shop:user.store, expire_date:'2027-06-30' }, { name:'染发护理套餐', left:2, total:3, shop:user.store }], timeline: [{ date:today, source:'美管加消费', items:['剪发','头皮护理'], amount:380, staff:['林一','小禾'], shop:user.store },{date:'2026-08-12',source:'历史导入',items:['染发'],amount:680,staff:['林一'],shop:user.store}] };
 detail.packages.push({name:'异店过期套餐',left:1,total:4,shop:'向里造型',expire_date:'2024-05-11',expired:true});
 const tinyPhoto='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII=';
@@ -46,7 +53,7 @@ detail.hair_scope_note='旧发质档案门店待确认，请在全部门店查�
             business_details:{available:false,store:user.store,date:today},
             dashboard:{date:today,store:user.store,barbers,technicians:['小雨'],assistants:['小禾'],bookings:bookings.concat({barber_name:'林一',time_label:'12:00'}),services:[],reception,synced_at:new Date().toISOString()},
             customer_search:{store:data.store,customer_scope:data.customer_scope,results:[{name:'林女士',phone:'13800000000',last_visit:today,shops:[user.store],remaining_packages:2}]},
-            customer_detail:{...detail,store:data.store,customer_scope:data.customer_scope,packages:detail.packages.filter(pkg=>data.customer_scope==='all'||pkg.shop===user.store),hair_records:data.customer_scope==='all'?detail.hair_records:[]},ledger_records:{rows:ledger},import_batches:{batches:[]},
+            customer_detail:{...detail,store:data.store,customer_scope:data.customer_scope,packages:detail.packages.filter(pkg=>data.customer_scope==='all'||pkg.shop===user.store),hair_records:data.customer_scope==='all'?detail.hair_records:[]},ledger_records:ledgerResponse(data),import_batches:{batches:[]},
             shampoo_qualification_stats:{month:today.slice(0,7),stats:[{assistant:'小禾',total:20,qualified:18,rate:90},{assistant:'小雨',total:12,qualified:8,rate:66.7}]}
           };
           if(!(data.operation in responses)) { unexpected.push(data.operation);return route.fulfill({status:400,json:{error:'Unexpected preview operation'}}); }
@@ -130,6 +137,37 @@ detail.hair_scope_note='旧发质档案门店待确认，请在全部门店查�
       assert(calls.some(c=>c.operation==='customer_detail'&&c.customer_scope==='all'));
       assert(calls.some(c=>c.operation==='customer_detail'&&c.customer_scope==='store'));
       await page.locator('[data-view="import"]').click();await page.locator('.table-edit').first().waitFor();await bounded('ledger');await shot('ledger');
+      if(width===1440 || width===390) {
+        const start=page.locator('#ledger-date'), end=page.locator('#ledger-date-end');
+        const reads=()=>calls.filter(c=>c.operation==='ledger_records');
+        const checkRows=async (...ids)=>{
+          await page.waitForFunction(n=>document.querySelectorAll('#ledger-table .table-edit').length===n,ids.length);
+          assert.deepEqual(await page.locator('#ledger-table .table-edit').evaluateAll(els=>els.map(e=>e.dataset.record)),ids.map(i=>ledger[i].record_id));
+        };
+        await start.fill('2026-11-01');await checkRows(3);
+        assert.equal(reads().at(-1).business_date,'2026-11-01');
+        await end.fill('2026-11-10');await checkRows(1,2,3);
+        await bounded('ledger range');await shot('ledger-range');
+        for (const control of [start,end,page.locator('#ledger-search-btn'),page.locator('#ledger-date-clear')]) {
+          const box=await control.boundingBox();
+          assert.ok(box && box.x>=0 && box.x+box.width<=width+1,'ledger controls fit the viewport');
+        }
+        await page.locator('#ledger-source').selectOption('today');await checkRows(1,2);
+        await page.locator('#ledger-search').fill('0002');await checkRows(2);
+        const searched=page.waitForResponse(res=>res.url().includes('/frontdesk-api') && res.request().postDataJSON().operation==='ledger_records');
+        await page.locator('#ledger-search-btn').click();await searched;
+        const query=reads().at(-1);
+        assert.deepEqual([query.date_from,query.date_to,query.phone_suffix],['2026-11-01','2026-11-10','0002']);
+        assert.ok(!query.business_date && !query.read_sync,'a range cannot use the single-day cache');
+        await page.locator('#ledger-search').clear();await checkRows(1,2);
+        await page.locator('#ledger-source').selectOption('all');await checkRows(1,2,3);
+        const beforeInvalid=reads().length;
+        await start.fill('2026-11-11');await checkRows();
+        assert.match(await page.locator('#ledger-count').innerText(),/结束日期不能早于开始日期/);
+        await page.locator('#ledger-date-clear').click();await checkRows(0,1,2,3,4);
+        assert.equal(reads().length,beforeInvalid+1,'only clearing the reversed range should fetch rows');
+        assert.equal(await start.inputValue(),'');assert.equal(await end.inputValue(),'');
+      }
       assert.equal(await page.locator('#import-tools').getAttribute('open'),null);
       await page.locator('#import-tools > summary').click();
       await page.locator('#import-tools .drop').waitFor({state:'visible'});await bounded('import');

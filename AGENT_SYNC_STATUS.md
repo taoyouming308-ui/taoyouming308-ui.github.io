@@ -1,4 +1,12 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+
+## 2026-12-14 · Frontdesk customer ledger date range (App version: v699)
+
+- Current owner: Codex. Last synchronized base checked: github/main c581e0e7 (v698).
+- The customer ledger reads both sources for an inclusive date range, keeping the existing store and phone filters. A single date retains day reads. Ranges use live responses and reject missing or mismatched bounds. No changes to data, permissions, report classification or edits.
+- Run the frontdesk API regression, scoped read tests, Chromium and WebKit preview and shared release checks. Before Pages activation, verify the compatible frontdesk-api with the existing deployed dependencies. Its live salon-report-catalog differs from main. Preserve that dependency unchanged for this release.
+- Verify the protected head and public assets before reporting publication. Keep manual refresh and use a higher version for rollback.
+
 ## 2026-12-13 · Employee performance round three (App version: v698)
 
 - Current owner: Codex. Last synchronized base checked: github/main 744fd933 (v697). Candidate only. Keep production on the reviewed release until the user approves publication.
