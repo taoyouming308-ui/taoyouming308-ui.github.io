@@ -1,10 +1,18 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
-## 2026-12-14 · Aesthetic training: mixed texture, light wolf cut and workday low tie (App version: v698 unchanged)
 
-- Current owner: Codex content publisher. Latest protected `github/main` is unchanged at `c581e0e7`/v698; preserve all sixty prepared cases through December 13 and append only unique stable ID `aesthetic-2026-12-14`.
+## 2026-12-14 · Frontdesk customer ledger date range (App version: v699)
+
+- Current owner: Codex. Last synchronized base checked: github/main c581e0e7 (v698).
+- The customer ledger reads both sources for an inclusive date range, keeping the existing store and phone filters. A single date retains day reads. Ranges use live responses and reject missing or mismatched bounds. No changes to data, permissions, report classification or edits.
+- Run the frontdesk API regression, scoped read tests, Chromium and WebKit preview and shared release checks. Before Pages activation, verify the compatible frontdesk-api with the existing deployed dependencies. Its live salon-report-catalog differs from main. Preserve that dependency unchanged for this release.
+- Verify the protected head and public assets before reporting publication. Keep manual refresh and use a higher version for rollback.
+
+## 2026-12-14 · Aesthetic training: mixed texture, light wolf cut and workday low tie (App version: v699 unchanged)
+
+- Current owner: Codex content publisher. Rebased the existing focused candidate onto protected `github/main` `a3e8a558`/v699; preserve all sixty prepared cases through December 13 and append only unique stable ID `aesthetic-2026-12-14`.
 - The new case trains a high-layer light wolf-cut reference against a broad-head/narrow-shoulder visual relationship, fine straight low-support surface, coarse irregular S-bend underlayer, five-day work low tie, three-minute/no-iron styling and a ten-to-twelve-week interval. It includes one original AI-generated fictional current-state triptych WebP, five explicit conditions, one core A/B question, six conditional reference answers and five unscored recaps.
 - Scope remains the aesthetic feed, compact current-lesson index, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
-- Existing focused PR #215 remains unmerged because the final repeated shared publication gate reports four customer-history `ResumeInvalid` errors after all dedicated aesthetic, browser, PostgreSQL, finance, shared UI and Meiguanjia gates pass. Do not bypass or merge until an exact-head protected run is fully successful. Pages and exact live feed/image/App readback remain mandatory before claiming synchronization.
+- Existing focused PR #215 is being revalidated on v699 because the preceding exact-head run stopped at four customer-history `ResumeInvalid` errors. Do not bypass or merge unless the new exact-head protected run is fully successful. Pages and exact live feed/image/App readback remain mandatory before claiming synchronization.
 
 ## 2026-12-13 · Employee performance round three (App version: v698)
 
@@ -30,19 +38,21 @@
 - Center the wordmark, keep the existing carousel unobstructed, group shortcuts in one navigation area and retain the complete brand text in the drawer. The offline demo and review captures stay local.
 - Reuse the home menu actions for direct access and expose the existing booking analysis action as a button. Keep eligibility, explicit creation, permissions, analysis fields and persistence intact. Scope prefill to the opened form and ignore stale booking results when navigating away. A local custom element indexes eight parts of the mounted form and restores the previous scroll position. Other entry points only carry the shared version update.
 - Local Chromium and WebKit tests use synthetic data for same-day repeat bookings, navigation and delayed results. No live customer or backend changes. Verify the protected merge and read back both the employee page and the versioned navigation script from Pages. Keep the user-controlled update prompt.
-## 2026-12-13 · Aesthetic training: slick-back reference, mature hairline boundary and no-product routine (App version: v698 unchanged)
+
+## 2026-12-13 · Aesthetic training: slick-back reference, mature hairline boundary and no-product routine (App version: v699 unchanged)
 
 - Current owner: Codex content publisher. Rebased the focused content candidate onto protected `github/main` `c581e0e7`/v698 after v696–v698 advanced the App; start version/integrity/handoff gates and the December 13 recovery archive completed before edits. Preserve all fifty-nine prepared cases through December 12 and append only unique stable ID `aesthetic-2026-12-13`.
 - Scope is content-only: one original AI-generated fictional current-state four-view WebP, five explicit condition groups, one A/B direction question, six conditional reference-answer sections and five unscored recap fields. The case separates visible face/hairline/outline relationships from fictional three-year stability, zonal texture, presentation routine, no-product constraint and maintenance interval; it makes no hair-loss diagnosis.
 - Default reasoning favors partial forehead exposure with diagonal mixed direction and low-to-mid side support over copying a fully slicked-back, high-short-sided reference. It documents A's reference similarity, B's natural-variation cost, wet/dry and customer-priority switch conditions, two-minute dry/hat recovery/eight-to-ten-week stop signals, and medical-referral boundaries for reported recent change. No haircut, hairline assessment, home reproducibility or long-term result is claimed as performed or proven; no user score is invented.
 - Restricted files remain untouched: no App/runtime/version, retired academy feed or entry, calculator, customer, finance, database/backend, login/permissions, business synchronization, scheduler or automation changes. Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory before reporting synchronization; the earlier unrelated customer-history `ResumeInvalid` failure is rechecked only through the latest-main protected gate and is not bypassed or repaired in this content task.
 
-## 2026-12-12 · Aesthetic training: visual head size, broad uniform shoulders and close-fitting bob (App version: v698 unchanged)
+## 2026-12-12 · Aesthetic training: visual head size, broad uniform shoulders and close-fitting bob (App version: v699 unchanged)
 
 - Current owner: Codex content publisher. Fresh focused worktree from protected `github/main` `0b8a4d6a`/v695; start version/integrity/handoff gates and the December 12 recovery archive completed before edits. Preserve all fifty-eight published cases through December 5 and append only unique stable ID `aesthetic-2026-12-12`.
 - Scope is content-only: one original AI-generated fictional current-state four-view WebP, five explicit condition groups, one A/B proportion question, six conditional reference-answer sections and five unscored recap fields. The case separates visible relative head-neck-shoulder silhouette from fictional zonal texture, structured uniform, ear-tuck routine and maintenance conditions.
 - Default reasoning favors a compact bob with controlled temple-to-occipital support over copying a fully flattened chin-length reference. It documents A's immediate reference similarity, B's proportion/maintenance tradeoff, uniform-on switch conditions and natural-fall/ear-tuck/three-minute-dry stop signals. No haircut, uniform trial, home reproducibility or twelve-week result is claimed as performed or proven; no user score is invented.
 - Restricted files remain untouched: no App/runtime/version, retired academy feed or entry, calculator, customer, finance, database/backend, login/permissions, business synchronization, scheduler or automation changes. Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback are mandatory before reporting synchronization.
+
 ## 2026-12-11 · Dot hair-analysis direct entry candidate (App version: v695)
 
 - Base: v694. The opt-in `perm-app.html?entry=hair-analysis` route opens the existing form after verified 无名 / 自由手艺人 employee login only. Logged-out visitors can use the existing login with the stylist name prefilled; other accounts are prompted to switch manually. No credentials, customer identifiers, appointment writes, finance changes, synchronization changes, or backend changes.
