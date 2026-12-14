@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "approved",
+  "reviewedBy": "ChatGPT（本轮AI来源、内容、版权及隐私审校；非独立人工或真人化学安全批准）",
+  "reviewedAt": "2026-12-06T00:18:49Z",
+  "approvalReference": "本轮查核 PubMed 21443842、15037918 原始摘要及研究限制；模拟案例，无真实顾客资料；原创SVG，精确内容与素材哈希绑定。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "2011年1—2月，J Cosmet Sci 62(1):15–27；原始离体夹板实验，荧光、光学显微和单丝拉伸；特定产品及夹板条件。 湿态和含水喷雾组结构损伤较多，研究者推测快速蒸发是主要原因；化学损伤指标与结构损伤可不同。 不是湿式热烫设备研究，不能推导统一含水率、温度或时间，也不能推导听到声音时的内部损伤程度。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "2004年1—2月，J Cosmet Sci 55(1):13–27；原始离体卷发棒实验和扫描电镜观察，比较干湿、张力与时长。 特定湿发热处理中出现更严重表面损伤，包括起泡、毛鳞片屈曲；干态也可能裂损。 不能把普通卷发棒的结论直接搬到专用热烫设备；不提供真人安全阈值。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "principle",
+      "verified": true,
+      "basis": "本轮独立绘制，无第三方图像或真人资料"
+    },
+    {
+      "id": "technical",
+      "verified": true,
+      "basis": "本轮独立绘制，无第三方图像或真人资料"
+    },
+    {
+      "id": "aesthetic",
+      "verified": true,
+      "basis": "本轮独立绘制，无第三方图像或真人资料"
+    }
+  ],
+  "contentSha256": "03fcdf351fe017303a1c9d26dcb8ca8766737dcfeca9027f39559bdac9d0ad40",
+  "assetSha256": {
+    "assets/2026-12-06/figure1.svg": "2eb4f0184ab778e2602cf1026661524382180d30743b14d5dcf696a11499e47b",
+    "assets/2026-12-06/figure2.svg": "4b0db921ff6617e042b8bf7d94f1f6ba1769d357a7563dc5302fab3b75a7bd47",
+    "assets/2026-12-06/figure3.svg": "dd5ec9d227bc8e9f38de82d9c9be151414f48f47b059601bad493c5a4d634a19"
+  }
+}
