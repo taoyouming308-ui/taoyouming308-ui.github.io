@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "status": "approved",
+  "reviewedBy": "ChatGPT（本轮AI来源、内容、版权及隐私审校；非独立人工审稿或真人化学安全批准）",
+  "reviewedAt": "2026-12-05T00:28:16Z",
+  "approvalReference": "本轮核对Wiley/PubMed 15840091、34214523及NCBI Bookshelf NBK499948；近七日检索未核验直接对照；模拟案例及原创SVG不含真实顾客资料；精确SHA256绑定。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "原始毛囊形态、离体培养及免疫组织化学比较研究；Wiley标注首次发表2005-04-11，期刊2005年4月卷期；有企业研发背景。 弯曲毛囊在离体培养产生的发干仍维持弯曲，毛发天然形态与毛囊分化不对称有关。 不是烫后追踪试验，不提供个体生长速度、复烫周期或药力。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "原始离体毛发形态记忆及温度时间依赖力学实验，2021-09-07卷期，特定实验条件。 还原氧化改变已存在的发干形态，而已烫发干仍可发生时间及温度相关的形态恢复。 不能从发根变直推断旧烫段一定掉卷，也不能把实验温度当真人设备安全参数。"
+    },
+    {
+      "id": "s3",
+      "verified": true,
+      "basis": "NCBI Bookshelf收录的生理学教材型综述，使用头皮毛发生长约1厘米/月的一般量级；未核实作者与确切更新日，故留空。 毛发生长由毛囊产生，生长速率存在差异。 约1厘米/月仅为粗略平均量级，不可替代顾客实际分界观察或复烫计划。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "principle",
+      "verified": true,
+      "basis": "本轮独立绘制，无第三方图或真人资料"
+    },
+    {
+      "id": "technical",
+      "verified": true,
+      "basis": "本轮独立绘制，无第三方图或真人资料"
+    },
+    {
+      "id": "aesthetic",
+      "verified": true,
+      "basis": "本轮独立绘制，无第三方图或真人资料"
+    }
+  ],
+  "contentSha256": "63dc7c1762d057627e72ec7ad5ba72cf6e06e9f0ea2b7b80688e25c8b812297d",
+  "assetSha256": {
+    "assets/2026-12-05/figure1.svg": "a1c8b4f7da43c180d01251cf0f9bb50cab14b917389a9b7255e043b7ac5da4be",
+    "assets/2026-12-05/figure2.svg": "2402be188c45faa744d9945823441caa18ce5e1c6beebcee94af0385c52c30a6",
+    "assets/2026-12-05/figure3.svg": "86ed42fd62004eb3057b48da139bfba605cddb602de4be91817aee5287fe2555"
+  }
+}
