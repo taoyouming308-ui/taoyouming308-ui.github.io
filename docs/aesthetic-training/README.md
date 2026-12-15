@@ -5,7 +5,8 @@
 ## 内容与发布
 
 - 本目录 `feed.v1.json` 是完整课程来源，新近日期优先，历史案例可切换。未连接有效员工账号时，学习标记独立保存在当前浏览器；v611连接后使用独立员工学习记录，旧标记不追溯归属。
-- 内容更新时在仓库根目录运行 `node scripts/build-training-start.js`，将生成的 `current.v1.json` 随课程提交。它只用于加快首课打开，禁止单独编辑。员工页仅在已取得学习目录且当前课内容哈希匹配时使用它。文件缺失、版本过期、目录不可用或打开历史课时仍读取完整课程。可用 `node scripts/build-training-start.js --check` 核对。
+- 内容更新时在仓库根目录运行 `node scripts/build-training-start.js`，将生成的 `current.v1.json` 和 `lessons/` 中变更的单篇文件随课程提交。用 `node scripts/build-training-start.js --check` 核对，禁止单独编辑。员工页仅在已取得学习目录，且所选案例的编号和 SHA-256 均匹配时展示单篇。文件缺失、内容过期或目录不可用时自动读取完整课程。
+- 随 App 发版时可运行 `node scripts/build-training-start.js --refresh-images` 更新最近 128 篇的配图索引，再运行 `node scripts/build-app-shell.js`。仅更新课程时不需要刷新索引。图片只在打开训练或选择案例后请求，未索引的案例仍按正文里的路径显示配图。
 - 图片放 `img/aesthetic-training/`；标注AI生成与虚构教学，不能写成真实顾客或已验证改造效果。不得添加真实顾客私有图片或业务数据。
 - 每条需要唯一id、上海日期date、title、image、caption、conditions、question、answer（至少六段title/text）和recap（看对了什么、遗漏、误判、收获、下次重点）。无作答时仅给自查提示，不编造成绩。
 - 每日追加前先读取最新main与本目录feed。同日同案例以稳定id更新，保留其他日期对象，不能用旧内容改日期凑数。先上传图片与数据到同一提交，再按仓库门禁发布。
