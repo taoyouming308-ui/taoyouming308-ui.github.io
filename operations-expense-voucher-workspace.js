@@ -167,7 +167,8 @@
             if(target.target_kind!=='monthly_source'&&fields.evidence_kind==='monthly_summary'){form.querySelector('[data-library-confirm]').disabled=true;form.querySelector('[data-library-status]').textContent='月度汇总佐证不能直接对应单笔明细，请选择该笔的付款凭证。';}
             form.querySelector('[data-library-confirm]').onclick=async function(){
               if(!active())return;var status=form.querySelector('[data-library-status]'),button=form.querySelector('[data-library-confirm]');
-              if(!picture.querySelector('img,iframe')){status.textContent='请先读取并核对原图，再确认关联。';return;}
+              var image=picture.querySelector('img');
+              if(!(image&&image.complete&&image.naturalWidth>0||picture.querySelector('iframe'))){status.textContent='请先读取并核对原图，再确认关联。';return;}
               if(!form.querySelector('[data-library-attest]').checked){status.textContent='请先核对原图并勾选确认。';return;}
               var summary=kind.value==='monthly_summary',period=summary&&root.ZysyrVoucherCombinationUI?await root.ZysyrVoucherCombinationUI.period(month.value,context.month):summary?month.value:date.value.slice(0,7);
               if(period!==context.month||!(Number(amount.value)>0)||!summary&&!date.value){status.textContent='请核对凭证日期或所属月份、金额。缺少的日期不可猜填。';return;}
@@ -227,9 +228,10 @@
         var library={workspace:data,target:target,key:key,reopen:function(){return root.ZysyrExpenseVoucherWorkspace.openPettyDetail(kind,id);}};
         root.ZysyrExpenseVoucherWorkspace.mountLibrary(body,{expense_library:library,can_upload_vouchers:true},address,context,monthlyVoucherView.fileView);
         var images=body.querySelector('[data-petty-detail-images]');
-        items.forEach(function(item){var host=document.createElement('section');host.className='trace-card voucher-file-preview';images.appendChild(host);
-          async function load(){host.textContent='正在读取本笔原图…';try{var historical=item.evidence_source==='history_evidence';var file=historical?await loadHistoricalEvidenceImages(item,context):await api('voucher_url',{store:context.store,voucher_id:item.id});if(active())monthlyVoucherView.fileView(historical?file:Object.assign({},item,{file_url:file.url,filename:file.filename}),host,load,null,historical?function(source,imageFilename){return loadHistoricalEvidenceImages(item,context,imageFilename);}:undefined);}
-            catch(error){if(active()){host.textContent='原图读取失败：'+error.message;var retry=document.createElement('button');retry.textContent='重新读取原图';retry.onclick=load;host.appendChild(retry);}}}load();
+        monthlyVoucherView.loadCards(items,images,body,active,async function(item,imageFilename){
+          if(item.evidence_source==='history_evidence')return loadHistoricalEvidenceImages(item,context,imageFilename);
+          var file=await api('voucher_url',{store:context.store,voucher_id:item.id});
+          return Object.assign({},item,{file_url:file.url,filename:file.filename});
         });
         drawer.querySelector('.monthly-workbench').scrollTop=0;
       }catch(error){if(active())body.textContent=error.message;}

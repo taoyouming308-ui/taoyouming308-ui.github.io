@@ -164,20 +164,6 @@
     return window.ZysyrVoucherPreview.exactImageFilenames(file)[0] || null;
   }
 
-  async function loadHistoryFile(file, host) {
-    function retry() { host.innerHTML = '<div class="help">正在重新读取本笔凭证…</div>'; loadHistoryFile(file, host); }
-    try {
-      var result = await api('history_evidence_images', { store: currentStore(), evidence_id: file.id, image_filename: exactHistoryImageFilename(file) || undefined });
-      monthlyVoucherView.fileView(Object.assign({}, file, result), host, retry, null, function (sourceFile, imageFilename) {
-        return api('history_evidence_images', { store: currentStore(), evidence_id: file.id, image_filename: imageFilename });
-      });
-    } catch (error) {
-      monthlyVoucherView.fileView(Object.assign({}, file, { preview_error: error.message }), host, retry, null, function (sourceFile, imageFilename) {
-        return api('history_evidence_images', { store: currentStore(), evidence_id: file.id, image_filename: imageFilename });
-      });
-    }
-  }
-
   function openHistoryPetty(recordId) {
     var data = state.pettyCash.data || {};
     var row = (data.history_records || []).find(function (item) { return item.id === recordId; });
@@ -192,12 +178,13 @@
       + (canUpload ? '<button type="button" class="secondary" data-petty-exact-upload="history" data-record-id="' + esc(row.id) + '">' + (files.length ? '补传本笔凭证' : '上传本笔凭证') + '</button>' : '') + '</div>'
       + '<div id="history-petty-file-list">' + (files.length ? '' : '<div class="candidate-warning">当前这一笔没有精确对应的消费凭证，请由财务在这里补传。</div>') + '</div></div>';
     var list = document.getElementById('history-petty-file-list');
-    files.forEach(function (file) {
-      var host = document.createElement('section');
-      host.className = 'voucher-file-preview';
-      host.innerHTML = '<div class="help">正在读取本笔凭证原图…</div>';
-      list.appendChild(host);
-      loadHistoryFile(file, host);
+    var store = currentStore(), month = document.getElementById('month').value, session = state.session;
+    monthlyVoucherView.loadCards(files, list, document.getElementById('trace-content'), function () {
+      return currentStore() === store && state.session === session && document.getElementById('month').value === month
+        && !document.getElementById('trace-backdrop').classList.contains('hidden');
+    }, async function (file, imageFilename) {
+      var result = await api('history_evidence_images', { store: store, evidence_id: file.id, image_filename: imageFilename || exactHistoryImageFilename(file) || undefined });
+      return Object.assign({}, file, result);
     });
     bindUploadButtons();
   }
