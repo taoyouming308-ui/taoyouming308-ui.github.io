@@ -5681,6 +5681,7 @@ async function signedStorageUrl(bucket: string, objectPath: string, transform?: 
 }
 
 function optionalVoucherPreview(payload: JsonRecord, file: JsonRecord, bucket: string, path: string) {
+  if (payload.preview !== true) return "";
   return voucherPreviewURL(Deno.env.get("ZYSYR_VOUCHER_PREVIEWS") === "true", payload.preview, file,
     (transform: JsonRecord) => signedStorageUrl(bucket, path, transform));
 }
@@ -7549,7 +7550,7 @@ async function historyLedgerEvidencePageLink(payload: JsonRecord, session: JsonR
   return { linked: true, reused: false, link_level: cleanText(saved.link_level, 30) || "page_confirmed", source_locator: sourceLocator, formal_ledger_amount_changed: false };
 }
 
-const readVoucherArchive = createVoucherArchiveReader();
+let readVoucherArchive: ReturnType<typeof createVoucherArchiveReader> | undefined;
 
 async function parseVoucherArchive(bytes: Uint8Array) {
   let archive: JSZip;
@@ -7599,6 +7600,7 @@ async function historyEvidenceImages(payload: JsonRecord, session: JsonRecord): 
     return { filename, mime_type: mime, embedded_asset_count: Number(evidence.embedded_asset_count || 0),
       images: [], file_url: await signedStorageUrl(bucket, objectPath), expires_in: 300 };
   }
+  readVoucherArchive ??= createVoucherArchiveReader();
   const { archive, ordered }: Awaited<ReturnType<typeof parseVoucherArchive>> = await readVoucherArchive(
     [companyId, storeId, cleanText(session.auth_account_id, 80), cleanText(session.operations_role, 40)], evidence,
     async () => {
