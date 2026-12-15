@@ -11,6 +11,7 @@ import { readMonthlyVoucherTargets } from "../_shared/monthly-voucher-targets.mj
 import { expenseCombinationPlan } from "../_shared/expense-voucher-combinations.mjs";
 import { recoverVoucherDateCandidate,voucherCodexCandidates } from "../_shared/zysyr-voucher-codex.mjs";
 import JSZip from "jszip";
+import { createVoucherArchiveReader, voucherPreviewURL } from "../_shared/voucher-reading.mjs";
 import { parseMonth } from "../_shared/zysyr-date.mjs";
 import { parseHistoricalWorkbook } from "../_shared/zysyr-history-import.mjs";
 import { dailyRecognitionPrompt } from "../../../packages/prompts/daily-sheet-recognition.mjs";
@@ -5666,16 +5667,22 @@ async function respondQuestion(payload: JsonRecord, session: JsonRecord): Promis
   return { saved, evidence_snapshot_preserved: true };
 }
 
-async function signedStorageUrl(bucket: string, objectPath: string): Promise<string> {
+async function signedStorageUrl(bucket: string, objectPath: string, transform?: JsonRecord): Promise<string> {
   const response = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/${storagePath(bucket)}/${storagePath(objectPath)}`, {
     method: "POST", headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ expiresIn: 300 }),
+    body: JSON.stringify({ expiresIn: 300, ...(transform ? { transform } : {}) }),
+    ...(transform ? { signal: AbortSignal.timeout(1200) } : {}),
   });
   if (!response.ok) throw new Error(`原始图片链接生成失败 (${response.status})`);
   const signed = await response.json() as JsonRecord;
   const path = cleanText(signed.signedURL ?? signed.signedUrl, 2000);
   if (!path) throw new Error("原始图片链接生成失败");
   return path.startsWith("http") ? path : `${SUPABASE_URL}/storage/v1${path}`;
+}
+
+function optionalVoucherPreview(payload: JsonRecord, file: JsonRecord, bucket: string, path: string) {
+  return voucherPreviewURL(Deno.env.get("ZYSYR_VOUCHER_PREVIEWS") === "true", payload.preview, file,
+    (transform: JsonRecord) => signedStorageUrl(bucket, path, transform));
 }
 
 async function approvedDailyVoucher(companyId: string, storeId: string, voucherId: string): Promise<JsonRecord> {
@@ -6993,9 +7000,10 @@ async function photoDailyImport(payload: JsonRecord, session: JsonRecord): Promi
 async function voucherUrl(payload: JsonRecord, session: JsonRecord): Promise<JsonRecord> {
   const store = await selectedStoreInfo(session, payload);
   const voucherId = cleanText(payload.voucher_id, 80);
-  const rows = await restRows(`zysyr_voucher_attachments?select=id,object_path,original_filename&company_id=eq.${cleanText(store.company_id, 40)}&store_id=eq.${cleanText(store.id, 40)}&id=eq.${encodeURIComponent(voucherId)}&limit=1`);
+  const rows = await restRows(`zysyr_voucher_attachments?select=id,object_path,original_filename,mime_type,size_bytes&company_id=eq.${cleanText(store.company_id, 40)}&store_id=eq.${cleanText(store.id, 40)}&id=eq.${encodeURIComponent(voucherId)}&limit=1`);
   const voucher = rows[0];
   if (!voucher) throw new Error("凭证不存在或无权访问");
+  const preview = optionalVoucherPreview(payload, voucher, VOUCHER_BUCKET, cleanText(voucher.object_path, 500));
   const response = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/${VOUCHER_BUCKET}/${storagePath(cleanText(voucher.object_path, 500))}`, {
     method: "POST",
     headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`, "Content-Type": "application/json" },
@@ -7005,7 +7013,7 @@ async function voucherUrl(payload: JsonRecord, session: JsonRecord): Promise<Jso
   const signed = await response.json();
   const signedPath = cleanText(signed.signedURL ?? signed.signedUrl, 2000);
   if (!signedPath) throw new Error("凭证链接生成失败");
-  return { url: signedPath.startsWith("http") ? signedPath : `${SUPABASE_URL}/storage/v1${signedPath}`, expires_in: 300, filename: voucher.original_filename };
+  return { url: signedPath.startsWith("http") ? signedPath : `${SUPABASE_URL}/storage/v1${signedPath}`, expires_in: 300, filename: voucher.original_filename, preview_url: await preview };
 }
 
 async function createStore(payload: JsonRecord, session: JsonRecord): Promise<JsonRecord> {
@@ -7541,31 +7549,9 @@ async function historyLedgerEvidencePageLink(payload: JsonRecord, session: JsonR
   return { linked: true, reused: false, link_level: cleanText(saved.link_level, 30) || "page_confirmed", source_locator: sourceLocator, formal_ledger_amount_changed: false };
 }
 
-async function historyEvidenceImages(payload: JsonRecord, session: JsonRecord): Promise<JsonRecord> {
-  const store = await selectedStoreInfo(session, payload);
-  const companyId = cleanText(store.company_id, 40);
-  const storeId = cleanText(store.id, 40);
-  const evidenceId = uuidValue(payload.evidence_id, "历史凭证编号无效") as string;
-  const rows = await restRows(`zysyr_history_import_evidence?select=id,original_filename,mime_type,size_bytes,embedded_asset_count,bucket_id,object_path&company_id=eq.${companyId}&store_id=eq.${storeId}&id=eq.${evidenceId}&limit=1`);
-  const evidence = rows[0];
-  if (!evidence) throw new Error("历史凭证不存在或无权查看");
-  const bucket = cleanText(evidence.bucket_id, 100);
-  const objectPath = cleanText(evidence.object_path, 500);
-  const filename = cleanText(evidence.original_filename, 200);
-  const mime = cleanText(evidence.mime_type, 120);
-  if (mime.startsWith("image/") && ["image/jpeg", "image/png", "image/webp", "image/gif"].includes(mime)) {
-    return { filename, mime_type: mime, embedded_asset_count: 1, images: [],
-      file_url: await signedStorageUrl(bucket, objectPath), expires_in: 300 };
-  }
-  if (mime !== DOCX_MIME) {
-    return { filename, mime_type: mime, embedded_asset_count: Number(evidence.embedded_asset_count || 0),
-      images: [], file_url: await signedStorageUrl(bucket, objectPath), expires_in: 300 };
-  }
-  const response = await fetch(`${SUPABASE_URL}/storage/v1/object/${storagePath(bucket)}/${storagePath(objectPath)}`, {
-    headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` },
-  });
-  if (!response.ok) throw new Error(`原始凭证图片读取失败 (${response.status})`);
-  const bytes = new Uint8Array(await response.arrayBuffer());
+const readVoucherArchive = createVoucherArchiveReader();
+
+async function parseVoucherArchive(bytes: Uint8Array) {
   let archive: JSZip;
   try { archive = await JSZip.loadAsync(exactArrayBuffer(bytes)); } catch { throw new Error("Word 凭证包无法读取或已损坏"); }
   const available = Object.keys(archive.files).filter((path) => /^word\/media\/[^/]+$/i.test(path) && !archive.files[path].dir && rasterMime(path));
@@ -7589,6 +7575,40 @@ async function historyEvidenceImages(payload: JsonRecord, session: JsonRecord): 
   } catch { /* Fall back to the package's natural media order. */ }
   available.sort(natural).forEach((path) => { if (!ordered.includes(path)) ordered.push(path); });
   if (!ordered.length) throw new Error("Word 凭证包中没有可显示的 JPG、PNG、WEBP 或 GIF 原图");
+  return { archive, ordered };
+}
+
+async function historyEvidenceImages(payload: JsonRecord, session: JsonRecord): Promise<JsonRecord> {
+  const store = await selectedStoreInfo(session, payload);
+  const companyId = cleanText(store.company_id, 40);
+  const storeId = cleanText(store.id, 40);
+  const evidenceId = uuidValue(payload.evidence_id, "历史凭证编号无效") as string;
+  const rows = await restRows(`zysyr_history_import_evidence?select=id,original_filename,mime_type,size_bytes,sha256,embedded_asset_count,bucket_id,object_path&company_id=eq.${companyId}&store_id=eq.${storeId}&id=eq.${evidenceId}&limit=1`);
+  const evidence = rows[0];
+  if (!evidence) throw new Error("历史凭证不存在或无权查看");
+  const bucket = cleanText(evidence.bucket_id, 100);
+  const objectPath = cleanText(evidence.object_path, 500);
+  const filename = cleanText(evidence.original_filename, 200);
+  const mime = cleanText(evidence.mime_type, 120);
+  if (mime.startsWith("image/") && ["image/jpeg", "image/png", "image/webp", "image/gif"].includes(mime)) {
+    const preview = optionalVoucherPreview(payload, evidence, bucket, objectPath);
+    return { filename, mime_type: mime, embedded_asset_count: 1, images: [],
+      file_url: await signedStorageUrl(bucket, objectPath), expires_in: 300, preview_url: await preview };
+  }
+  if (mime !== DOCX_MIME) {
+    return { filename, mime_type: mime, embedded_asset_count: Number(evidence.embedded_asset_count || 0),
+      images: [], file_url: await signedStorageUrl(bucket, objectPath), expires_in: 300 };
+  }
+  const { archive, ordered }: Awaited<ReturnType<typeof parseVoucherArchive>> = await readVoucherArchive(
+    [companyId, storeId, cleanText(session.auth_account_id, 80), cleanText(session.operations_role, 40)], evidence,
+    async () => {
+      const response = await fetch(`${SUPABASE_URL}/storage/v1/object/${storagePath(bucket)}/${storagePath(objectPath)}`, {
+        headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` },
+      });
+      if (!response.ok) throw new Error(`原始凭证图片读取失败 (${response.status})`);
+      return new Uint8Array(await response.arrayBuffer());
+    }, parseVoucherArchive, sha256Bytes,
+  );
   const imageManifest = ordered.map((path) => path.split("/").pop() || "");
   const requestedName = cleanText(payload.image_filename, 200);
   const imageIndex = requestedName ? imageManifest.indexOf(requestedName) : 0;

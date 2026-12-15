@@ -70,6 +70,8 @@
       delete source.images;
       bindSlides(host, strip, source, retry, linkImage, loadPage, pages, pageIndex, active);
       return photos.mount(host, strip.querySelector('img'), images[displayPage] || images[0], {
+        preview: !link && url && images[displayPage] === url && !host.closest('[data-library-preview]')
+          ? core.safeURL(file.preview_url) : '',
         zoom: strip.querySelector('[data-zoom]'), note: note, active: active,
         onReady: function (ok) { if (link) link.disabled = !ok; }
       });

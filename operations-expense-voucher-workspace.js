@@ -230,8 +230,8 @@
         var images=body.querySelector('[data-petty-detail-images]');
         monthlyVoucherView.loadCards(items,images,body,active,async function(item,imageFilename){
           if(item.evidence_source==='history_evidence')return loadHistoricalEvidenceImages(item,context,imageFilename);
-          var file=await api('voucher_url',{store:context.store,voucher_id:item.id});
-          return Object.assign({},item,{file_url:file.url,filename:file.filename});
+          var file=await api('voucher_url',{store:context.store,voucher_id:item.id,preview:true});
+          return Object.assign({},item,{file_url:file.url,filename:file.filename,preview_url:file.preview_url});
         });
         drawer.querySelector('.monthly-workbench').scrollTop=0;
       }catch(error){if(active())body.textContent=error.message;}
