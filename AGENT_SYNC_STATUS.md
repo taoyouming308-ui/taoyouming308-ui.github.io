@@ -1,5 +1,30 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 2026-12-15 · Aesthetic training: glass bob, mixed wave, old lightened ends and frequent swimming (App version: v701 unchanged)
+
+- Current owner: Codex content publisher. Latest protected `github/main` is `31206ae7`/v701; preserve all sixty-one prepared cases through December 14 and append only unique stable ID `aesthetic-2026-12-15`.
+- The new case trains a chin-length mirror-straight glass-bob reference against a compact neck/jaw relationship, fine straighter surface, coarse 2B nape, porous old-lightened ends, three weekly swim-cap cycles, four-minute/no-iron styling and a ten-to-twelve-week interval. It includes one original AI-generated fictional current-state triptych WebP, five explicit conditions, one core A/B question, six conditional reference answers and five unscored recaps.
+- Scope remains the aesthetic feed, generated compact current lesson and per-lesson file, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
+- Local content/protocol/version checks passed. The pinned Chromium executable and Docker are absent locally, so browser and PostgreSQL gates must run in trusted protected CI. Normal merge, Pages success and exact live feed/image/App readback remain mandatory before claiming synchronization; no prior unrelated gate failure may be bypassed.
+
+
+## 2026-12-15 · Finance report reading and voucher photos (App version: v701)
+
+- Current owner: Codex. Last synchronized base checked: github/main 71252e3e (v700). Candidate for review.
+- Check the petty cash read scope before starting parallel work and after it settles. Test rapid changes with `node scripts/test-zysyr-period-response-isolation.js`.
+- Keep the original low-glare warm header background. Validate with the operations minimal browser suite on both engines.
+- Attach fit stages before the first input can receive focus. Keep the full fit in the render microtask and cancel duplicate scheduled measurements. Verify immediate typing in Chromium and WebKit.
+- Preview only. Keep the original report tables and calendar nodes for both reading modes, all existing scope and save guards, and all review warnings. Coalesce repeated fits and overlap the existing authorized expense read with its viewer script. Validate with `node scripts/test-finance-reading.cjs`, the report-fit and navigation regressions, and normal release gates. No production release requested.
+- Monthly and expense detail cards defer distant originals, wait for the image before starting the next mobile read, and keep exact page locators on retry. Only the first monthly scan is warmed. Preserve signed access, original files, accounting, posting and upload contracts.
+- Check with `node scripts/test-voucher-images-mobile.cjs`, the operations, monthly upload, petty and expense browser regressions, and normal release checks. Browser feature simulation still needs a physical older iPhone check. Verify the protected merge and public shell before reporting publication. Keep updates opt-in and rollback forward.
+
+## 2026-12-15 · Employee training and task responsiveness (App version: v700)
+
+- Current owner: Codex. Last synchronized base checked: github/main a3e8a558 (v699).
+- Keep the full training feed authoritative. Generate single lessons on course updates with `node scripts/build-training-start.js`. Refresh optional image hints only on shell releases. Validate the full digest against the connected catalog before displaying a single lesson. Preserve the current case on failure and let the latest selection win.
+- Keep task filters, order, page size and staff scoping unchanged. Adapt later batches to measured render time. Use real card heights near the paging button to avoid missed WebKit taps.
+- Run `node scripts/build-training-start.js --check --refresh-images`, both employee browser regressions, training, app shell and frontdesk range tests plus the normal release gate. Verify protected merge, Pages and public assets. No backend deployment, data mutation or forced refresh. Roll forward under a higher version if needed.
+
 ## 2026-12-14 · Frontdesk customer ledger date range (App version: v699)
 
 - Current owner: Codex. Last synchronized base checked: github/main c581e0e7 (v698).

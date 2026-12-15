@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   root.createZysyrVoucherView = function (options) {
-    var core = root.ZysyrVoucherPreview, esc = options.escape, generation = 0, previewObserver = null;
+    var photos = root.ZysyrVoucherImages, core = root.ZysyrVoucherPreview, esc = options.escape, generation = 0, previewObserver = null;
     function isMonthlyReportAttachment(file) {
       if (!file || file.evidence_kind !== 'supporting_document') return false;
       var monthlyLinks = (Array.isArray(file.trace_links) ? file.trace_links : []).filter(function (link) {
@@ -15,7 +15,9 @@
       var exactLocators = [].concat(file.trace_source_locators || []).filter(Boolean);
       return file.trace_link_level !== 'page_confirmed' && exactLocators.length === 0;
     }
-    function fileView(file, host, retry, linkImage, loadPage) {
+    function fileView(file, host, retry, linkImage, loadPage, active) {
+      if (active && !active()) return;
+      photos.release(host);
       var selected = core.selectImages(file), url = core.safeURL(file.file_url), name = file.filename || file.original_filename || '原始凭证';
       var images = selected.images.map(function (item) { return core.safeURL(item.data_url); }).filter(Boolean);
       if (!images.length && !selected.missing && url && core.kind(file) === 'image') images.push(url);
@@ -35,13 +37,14 @@
         var displayPage = manifest.length === images.length && images.length > 1 ? pageIndex : 0;
         var displayedItem = exactPage ? (selected.images[0] || {}).filename : (manifest.length ? manifest[pageIndex] : (selected.images[0] || {}).filename);
         var locator = String(displayedItem || '').split('/').pop();
-        var linkButton = !exactPage && linkImage && locator ? '<button type="button" class="secondary" data-link-history-page="' + esc(locator) + '">人工确认这张对应当前明细</button>' : '';
+        var linkButton = !exactPage && linkImage && locator ? '<button type="button" class="secondary" disabled data-link-history-page="' + esc(locator) + '">人工确认这张对应当前明细</button>' : '';
         html += '<div class="voucher-gallery-controls"'+(pageCount<=1?' style="display:none"':'')+'><button type="button" class="ghost" data-step="-1"' + (pageIndex <= 0 ? ' disabled' : '') + '>上一张</button><span data-count aria-live="polite">' + (pageIndex + 1) + ' / ' + pageCount + '</span><button type="button" class="ghost" data-step="1"' + (pageIndex >= pageCount - 1 ? ' disabled' : '') + '>下一张</button></div><div class="voucher-gallery-list" tabindex="0" aria-label="原始凭证图片，可左右滑动">';
-        html += '<figure class="voucher-gallery-item"><button type="button" class="voucher-image-open" data-zoom="0" aria-label="放大第 ' + (pageIndex + 1) + ' 张原始凭证"><img src="' + esc(images[displayPage] || images[0]) + '" alt="原始凭证第 ' + (pageIndex + 1) + ' 张" loading="eager"></button><figcaption>原图 ' + (pageIndex + 1) + ' / ' + pageCount + '</figcaption>' + linkButton + '</figure></div>';
+        html += '<figure class="voucher-gallery-item"><button type="button" class="voucher-image-open" data-zoom="0" aria-label="放大第 ' + (pageIndex + 1) + ' 张原始凭证"><img alt="原始凭证第 ' + (pageIndex + 1) + ' 张"></button><div data-photo-status class="help" role="status"></div><figcaption>原图 ' + (pageIndex + 1) + ' / ' + pageCount + '</figcaption>' + linkButton + '</figure></div>';
       } else if (url && core.kind(file) === 'pdf') html += '<iframe class="voucher-pdf-preview" title="' + esc(name) + ' PDF 原件预览" src="' + esc(url) + '"></iframe><div class="help">若浏览器不支持 PDF 内嵌预览，可使用下方备用原文件入口。</div>';
       else if (!file.preview_error && !selected.missing) html += '<div class="help">这份附件没有可直接显示的图片或 PDF；保留原文件供核对，不将其冒充消费凭证截图。</div>';
       html += '<div class="trace-actions"><button type="button" class="ghost" data-retry>重新读取原件</button></div>';
       if (url) html += '<details class="trace-source-details"><summary>备用：打开原文件</summary><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(name) + '</a></details>';
+      host.setAttribute('data-original-preview', '');
       host.innerHTML = html;
       host.querySelector('[data-retry]').onclick = retry;
       host.querySelectorAll('[data-link-history-page]').forEach(function (button) {
@@ -57,52 +60,95 @@
           }
         };
       });
-      bindSlides(host, images, file, retry, linkImage, loadPage, pages, pageIndex);
-    }
-    function bindSlides(host, images, file, retry, linkImage, loadPage, pages, pageIndex) {
+      if (!images.length) return;
       var strip = host.querySelector('.voucher-gallery-list');
-      if (!strip) return;
-      var manifest = pages;
-      if (manifest.length > 1 && typeof loadPage === 'function') {
-        host.querySelectorAll('[data-step]').forEach(function (button) { button.onclick = async function () {
-          var next = pageIndex + Number(button.dataset.step);
-          if (next < 0 || next >= manifest.length || button.disabled) return;
-          host.innerHTML = '<div class="voucher-gallery-loading">正在读取第 ' + (next + 1) + ' 张原图…</div>';
-          try {
-            var result = await loadPage(file, manifest[next]);
-            fileView(Object.assign({}, file, result, { image_index: next }), host, retry, linkImage, loadPage);
-          } catch (error) {
-            fileView(Object.assign({}, file, { preview_error: error.message || '原图读取失败' }), host, retry, linkImage, loadPage);
-          }
-        }; });
-        host.querySelectorAll('[data-zoom]').forEach(function (button) { button.onclick = function () {
-          var dialog = document.createElement('dialog'); dialog.className = 'voucher-zoom-dialog';
-          dialog.innerHTML = '<form method="dialog"><button class="secondary">关闭放大</button></form><div class="voucher-zoom-scroll"><img src="' + esc(images[0]) + '" alt="放大的原始凭证"></div>';
-          document.body.appendChild(dialog); dialog.addEventListener('close', function () { dialog.remove(); }); dialog.showModal();
-        }; });
-        host.querySelectorAll('img').forEach(function (img) { img.onerror = function () { if (!img.nextElementSibling) img.insertAdjacentHTML('afterend', '<span class="candidate-warning">图片加载失败或链接过期，请点击重新读取原件。</span>'); }; });
-        return;
+      var link = host.querySelector('[data-link-history-page]');
+      var note = host.querySelector('[data-photo-status]');
+      // A page response contains only the requested photo. Retain the locators,
+      // not the embedded data, when stepping between pages.
+      var source = Object.assign({}, file);
+      delete source.images;
+      bindSlides(host, strip, source, retry, linkImage, loadPage, pages, pageIndex, active);
+      return photos.mount(host, strip.querySelector('img'), images[displayPage] || images[0], {
+        zoom: strip.querySelector('[data-zoom]'), note: note, active: active,
+        onReady: function (ok) { if (link) link.disabled = !ok; }
+      });
+    }
+    function bindSlides(host, strip, file, retry, linkImage, loadPage, manifest, pageIndex, active) {
+      if (!manifest.length || typeof loadPage !== 'function') return;
+      var busy = false, note = host.querySelector('[data-photo-status]'), refresh = host.querySelector('[data-retry]');
+      function current() { return host.contains(strip) && host.isConnected && (!active || active()); }
+      async function read(next) {
+        if (busy || !current() || next < 0 || next >= manifest.length) return;
+        busy = true;
+        refresh.disabled = true;
+        note.hidden = false;
+        note.textContent = '正在读取第 ' + (next + 1) + ' 张原图…';
+        try {
+          var result = await loadPage(file, manifest[next]);
+          if (!current()) return;
+          if (result.preview_error) throw new Error(result.preview_error);
+          return fileView(Object.assign({}, file, result, {image_index:next}), host, retry, linkImage, loadPage, active);
+        } catch (error) {
+          if (!current()) return;
+          busy = false;
+          refresh.disabled = false;
+          note.hidden = false;
+          note.textContent = '第 ' + (next + 1) + ' 张读取失败，' + (error.message || '请重试');
+          refresh.textContent = '重试第 ' + (next + 1) + ' 张';
+          refresh.onclick = function () { return read(next); };
+        }
       }
-      var figures = Array.from(strip.children), position = 0;
-      function update() {
-        position = figures.reduce(function (best, item, i) {
-          return Math.abs(item.offsetLeft - figures[0].offsetLeft - strip.scrollLeft) < Math.abs(figures[best].offsetLeft - figures[0].offsetLeft - strip.scrollLeft) ? i : best;
-        }, 0);
-        host.querySelector('[data-count]').textContent = (position + 1) + ' / ' + figures.length;
-        host.querySelector('[data-step="-1"]').disabled = position === 0;
-        host.querySelector('[data-step="1"]').disabled = position === figures.length - 1;
+      refresh.onclick = function () { return read(pageIndex); };
+      host.querySelectorAll('[data-step]').forEach(function (button) {
+        button.onclick = function () { return read(pageIndex + Number(button.dataset.step)); };
+      });
+      strip.onkeydown = function (event) {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          read(pageIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+        }
+      };
+    }
+
+    // The main drawer and the historical expense overlay have independent lifetimes.
+    function cancelCards(container) {
+      if (container.voucherQueue) container.voucherQueue.disconnect();
+      container.voucherQueue = null;
+      photos.release(container);
+      container.querySelectorAll('[data-original-preview]').forEach(function (host) {
+        host.textContent = '';
+        host.removeAttribute('data-original-preview');
+      });
+    }
+    function loadCards(files, container, scope, active, load) {
+      cancelCards(scope);
+      var hosts = files.map(function () {
+        var host = document.createElement('section');
+        host.className = 'trace-card voucher-file-preview';
+        host.innerHTML = '<div class="voucher-gallery-loading">滚动到此处后自动加载原件</div>';
+        container.appendChild(host);
+        return host;
+      });
+      function current() { return container.isConnected && active() && scope.voucherQueue === queue; }
+      function show(file, index) {
+        var item = files[index], host = hosts[index];
+        async function retry() {
+          if (!current()) return;
+          photos.release(host);
+          host.textContent = '正在重新读取本笔凭证…';
+          var result;
+          try { result = await load(item); }
+          catch (error) { result = Object.assign({}, item, {preview_error:error.message}); }
+          if (current()) return show(result, index);
+        }
+        return fileView(file, host, retry, null, function (_, filename) { return load(item, filename); }, current);
       }
-      function step(value) { var next = Math.max(0, Math.min(figures.length - 1, position + value)); strip.scrollTo({ left: figures[next].offsetLeft - figures[0].offsetLeft, behavior: 'smooth' }); }
-      strip.addEventListener('scroll', update, { passive: true });
-      strip.onkeydown = function (event) { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); step(event.key === 'ArrowLeft' ? -1 : 1); } };
-      host.querySelectorAll('[data-step]').forEach(function (button) { button.onclick = function () { step(Number(button.dataset.step)); }; });
-      host.querySelectorAll('[data-zoom]').forEach(function (button) { button.onclick = function () {
-        var dialog = document.createElement('dialog'); dialog.className = 'voucher-zoom-dialog';
-        dialog.innerHTML = '<form method="dialog"><button class="secondary">关闭放大</button></form><div class="voucher-zoom-scroll"><img src="' + esc(images[Number(button.dataset.zoom)]) + '" alt="放大的原始凭证"></div>';
-        document.body.appendChild(dialog); dialog.addEventListener('close', function () { dialog.remove(); }); dialog.showModal();
-      }; });
-      host.querySelectorAll('img').forEach(function (img) { img.onerror = function () { if (!img.nextElementSibling) img.insertAdjacentHTML('afterend', '<span class="candidate-warning">图片加载失败或链接过期，请点击重新读取原件。</span>'); }; });
-      update();
+      var queue = core.loadVisibleFiles(files, hosts, function (item, index) {
+        hosts[index].querySelector('.voucher-gallery-loading').textContent = '正在读取本笔原图…';
+        return load(item);
+      }, show, current);
+      scope.voucherQueue = queue;
     }
     async function mount(data, address, context, body) {
       if (previewObserver) { previewObserver.disconnect(); previewObserver = null; }
@@ -152,27 +198,35 @@
           gallery.appendChild(host); return host;
         });
         if (root.ZysyrExpenseVoucherWorkspace) root.ZysyrExpenseVoucherWorkspace.mountLibrary(gallery, data, address, context, fileView);
-        function show(file, index) { fileView(file, hosts[index], async function () {
-          hosts[index].innerHTML = '<div class="voucher-gallery-loading">正在重新读取…</div>';
-          try { var result = await options.load(voucherEvidence[index], context, data.historical); if (active()) show(result, index); }
-          catch (error) { if (active()) show(Object.assign({}, voucherEvidence[index], { preview_error: error.message }), index); }
-        }, canLinkPage && file.trace_link_level === 'bundle_only' ? async function (filename) {
-          if (!active()) throw new Error('页面已切换，请重新打开当前金额');
-          var reason = window.prompt('请先放大核对原图确实对应“' + (target.label || address) + '”这笔，再填写核对说明。系统不会按金额自动配对。');
-          if (!reason || !reason.trim()) return false;
-          await options.linkHistoryPage({ store: context.store, ledger_entry_id: target.historical_ledger_entry_id,
-            evidence_id: file.id, source_locator: 'word/media/' + filename, reason: reason.trim() });
-          if (active()) options.reopen(address);
-        } : null, function (sourceFile, imageFilename) {
-          return options.load(voucherEvidence[index], context, data.historical, imageFilename);
-        }); }
+        function show(file, index) {
+          var evidenceId = file.id;
+          return fileView(file, hosts[index], async function () {
+            if (!active()) return;
+            photos.release(hosts[index]);
+            hosts[index].innerHTML = '<div class="voucher-gallery-loading">正在重新读取…</div>';
+            try { var result = await options.load(voucherEvidence[index], context, data.historical); if (active()) show(result, index); }
+            catch (error) { if (active()) show(Object.assign({}, voucherEvidence[index], { preview_error: error.message }), index); }
+          }, canLinkPage && file.trace_link_level === 'bundle_only' ? async function (filename) {
+            if (!active()) throw new Error('页面已切换，请重新打开当前金额');
+            var reason = window.prompt('请先放大核对原图确实对应“' + (target.label || address) + '”这笔，再填写核对说明。系统不会按金额自动配对。');
+            if (!reason || !reason.trim()) return false;
+            await options.linkHistoryPage({ store: context.store, ledger_entry_id: target.historical_ledger_entry_id,
+              evidence_id: evidenceId, source_locator: 'word/media/' + filename, reason: reason.trim() });
+            if (active()) options.reopen(address);
+          } : null, function (sourceFile, imageFilename) {
+            return options.load(voucherEvidence[index], context, data.historical, imageFilename);
+          }, active);
+        }
         var observed = core.loadVisibleFiles(voucherEvidence, hosts,
-          function (file) { return options.load(file, context, data.historical); }, show, active);
+          function (file, index) {
+            hosts[index].querySelector('.voucher-gallery-loading').textContent = '正在读取本笔原图…';
+            return options.load(file, context, data.historical);
+          }, show, active);
         previewObserver = observed;
       } catch (error) {
         if (active()) gallery.innerHTML = header + '<div class="candidate-warning">凭证预览读取失败：' + esc(error.message) + '。下方追溯与修改记录仍可核对。</div>';
       }
     }
-    return { mount: mount, cancel: function () { generation++; if (previewObserver) { previewObserver.disconnect(); previewObserver = null; } }, fileView: fileView };
+    return { mount: mount, loadCards: loadCards, cancelCards: cancelCards, cancel: function () { generation++; if (previewObserver) { previewObserver.disconnect(); previewObserver = null; } }, fileView: fileView };
   };
 })(window);
