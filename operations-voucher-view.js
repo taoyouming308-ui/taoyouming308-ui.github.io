@@ -128,6 +128,7 @@
       var hosts = files.map(function () {
         var host = document.createElement('section');
         host.className = 'trace-card voucher-file-preview';
+        if (files.length > 1) host.classList.add('voucher-series');
         host.innerHTML = '<div class="voucher-gallery-loading">滚动到此处后自动加载原件</div>';
         container.appendChild(host);
         return host;
@@ -193,6 +194,7 @@
           && target.historical_ledger_entry_id && target.historical_import_row_id);
         var hosts = voucherEvidence.map(function (file) {
           var host = document.createElement('section'); host.className = 'trace-card voucher-file-preview';
+          if (voucherEvidence.length > 1) host.classList.add('voucher-series');
           var scope = file.trace_link_level === 'bundle_only'
             ? '<div class="candidate-warning">当前关联范围：本月整包凭证，尚未确认哪张对应当前金额。以下展示整包原图，不代表每张都计入该金额。</div>'
             : file.trace_link_level === 'page_confirmed' ? '<div class="help">以下为已关联到该金额的原图。</div>' : '';

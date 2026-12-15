@@ -4,6 +4,7 @@
 
 - Current owner: Codex. Last synchronized base checked: github/main 31206ae7 (v701). Review branch only. No Pages or Edge deployment.
 - Initialize the archive reader only inside the authorized Word path. Keep unrelated account and staff session startup independent of voucher dependencies.
+- Reserve a stable viewing area for multi-photo lists. Check jumping to the final card before preceding photos finish. Zoom must retain full resolution.
 - Preserve the existing report scope, temporary link expiry, page order, library confirmation and accounting paths. Viewport reads use at most two mobile slots. The optional source panel can arrive after startup.
 - Edge keeps one verified archive up to 12 MiB for at most 30 seconds per worker. Authorize every call, including cache hits. Never cache a signed URL or an extracted photo in the worker.
 - ZYSYR_VOUCHER_PREVIEWS is off by default. Only enable after storage transformation entitlement, private signed delivery and cost review. Older Edge remains compatible. See docs/finance-release-runbook.md.
