@@ -52,14 +52,14 @@
     stage.appendChild(table);
     return stage;
   }
-  function prepare() {
-    // Moving a focused table in the next frame blurs its first input. Attach
-    // the stage in the render microtask; only measurements wait for the frame.
-    document.querySelectorAll('.sheet-scroll table.sheet-table,.daily-grid-scroll table.daily-grid,.salary-paper-scroll table.salary-paper')
-      .forEach(fitStage);
-    schedule();
-  }
   function apply(targets) {
+    // The renderer requests a full fit in a microtask before the next input.
+    // That pass also covers pending observer work. Avoid moving a focused table
+    // into its fit stage a second time in the next animation frame.
+    if (!targets && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0; pending.clear(); pendingAll = false;
+    }
     var wrappers = targets ? Array.from(targets).filter(function (wrapper) {
       return wrapper && wrapper.matches && wrapper.matches(selector);
     }) : Array.from(document.querySelectorAll(selector));
@@ -121,7 +121,7 @@
       apply(all ? null : targetsToApply);
     });
   }
-  window.ZysyrReportFit = { apply: apply, prepare: prepare };
+  window.ZysyrReportFit = { apply: apply };
   window.addEventListener('resize', schedule);
   window.addEventListener('orientationchange', schedule);
   function start() {
