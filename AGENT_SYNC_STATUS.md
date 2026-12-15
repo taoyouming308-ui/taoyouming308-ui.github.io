@@ -1,5 +1,11 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 2026-12-15 · Finance voucher photos (App version: v701)
+
+- Current owner: Codex. Last synchronized base checked: github/main 71252e3e (v700). Candidate for review.
+- Monthly and expense detail cards defer distant originals, wait for the image before starting the next mobile read, and keep exact page locators on retry. Only the first monthly scan is warmed. Preserve signed access, original files, accounting, posting and upload contracts.
+- Check with `node scripts/test-voucher-images-mobile.cjs`, the operations, monthly upload, petty and expense browser regressions, and normal release checks. Browser feature simulation still needs a physical older iPhone check. Verify the protected merge and public shell before reporting publication. Keep updates opt-in and rollback forward.
+
 ## 2026-12-15 · Employee training and task responsiveness (App version: v700)
 
 - Current owner: Codex. Last synchronized base checked: github/main a3e8a558 (v699).

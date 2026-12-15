@@ -116,42 +116,91 @@
   function loadVisibleFiles(files, elements, load, onFile, active, Observer) {
     active = active || function () { return true; };
     Observer = Observer || root.IntersectionObserver;
-    if (typeof Observer !== 'function') {
-      return { disconnect: function () {}, done: loadFiles(files, load, onFile, active) };
-    }
-    var states = files.map(function () { return 'idle'; }), queue = [], running = 0, maxConcurrent = 3;
+    var states = files.map(function () { return 'idle'; }), queue = [], running = 0;
+    var smallScreen = root.innerWidth && root.innerWidth <= 900;
+    var maxConcurrent = smallScreen || (root.matchMedia && root.matchMedia('(pointer: coarse)').matches) ? 1 : 3;
+    var stopped = false, observer, frame = 0;
     var resolveDone, done = new Promise(function (resolve) { resolveDone = resolve; });
-    var observer = new Observer(function (entries) {
+    function visible(element) {
+      if (!element.getBoundingClientRect) return true;
+      var rect = element.getBoundingClientRect();
+      return rect.width > 0 && rect.bottom >= -320 && rect.top <= root.innerHeight + 320;
+    }
+    function enqueue(index) {
+      if (index < 0 || states[index] !== 'idle') return;
+      states[index] = 'queued'; queue.push(index);
+    }
+    function observeEntries(entries) {
       entries.forEach(function (entry) {
         var index = elements.indexOf(entry.target);
-        if (index < 0 || states[index] !== 'idle' || !(entry.isIntersecting || entry.intersectionRatio > 0)) return;
-        states[index] = 'queued'; queue.push(index); observer.unobserve(entry.target);
+        if (entry.isIntersecting || entry.intersectionRatio > 0) enqueue(index);
       });
       pump();
-    }, { rootMargin: '320px 0px' });
-    function finishIfIdle() {
-      if (running || queue.length || states.some(function (state) { return state === 'idle'; })) return;
+    }
+    function scan() {
+      frame = 0;
+      if (stopped || !active()) return disconnect();
+      elements.forEach(function (el, index) {
+        if (states[index] === 'idle' && visible(el)) enqueue(index);
+      });
+      pump();
+    }
+    function scheduleScan() {
+      if (!frame && !stopped) frame = root.requestAnimationFrame(scan);
+    }
+    function disconnect() {
+      if (stopped) return;
+      stopped = true; queue.length = 0;
+      if (observer) observer.disconnect();
+      if (frame) root.cancelAnimationFrame(frame);
+      if (root.removeEventListener) {
+        root.removeEventListener('scroll', scheduleScan, true);
+        root.removeEventListener('resize', scheduleScan);
+      }
       resolveDone();
     }
+    function finishIfIdle() {
+      if (!running && !queue.length && states.every(function (state) { return state === 'loaded'; })) disconnect();
+    }
     function pump() {
-      while (running < maxConcurrent && queue.length && active()) {
+      if (stopped || !active()) return disconnect();
+      while (running < maxConcurrent && queue.length) {
+        var next = queue.shift();
+        // The previous photo can push a queued placeholder far below the fold.
+        if (!visible(elements[next])) { states[next] = 'idle'; continue; }
+        if (observer) observer.unobserve(elements[next]);
         (function (index) {
           running++; states[index] = 'loading';
-          Promise.resolve().then(function () { return load(files[index]); })
+          Promise.resolve().then(function () {
+            if (!stopped && active()) return load(files[index], index);
+          })
             .catch(function (error) { return Object.assign({}, files[index], { preview_error: error.message || '读取失败' }); })
-            .then(function (result) { if (active()) { states[index] = 'loaded'; onFile(result, index); } })
-            .finally(function () { running--; pump(); finishIfIdle(); });
-        })(queue.shift());
+            .then(function (result) {
+              // A signed link arriving does not mean its image has finished loading.
+              if (!stopped && active()) return onFile(result, index);
+            })
+            .finally(function () {
+              states[index] = 'loaded'; running--; pump();
+              if (!observer && root.requestAnimationFrame) scheduleScan();
+            });
+        })(next);
       }
       finishIfIdle();
     }
-    elements.forEach(function (element) { observer.observe(element); });
+    if (typeof Observer === 'function') {
+      try {
+        observer = new Observer(observeEntries, { rootMargin: '320px 0px' });
+        elements.forEach(function (element) { observer.observe(element); });
+      } catch (_) { if (observer) observer.disconnect(); observer = null; }
+    }
+    if (!observer && root.addEventListener) {
+      root.addEventListener('scroll', scheduleScan, true);
+      root.addEventListener('resize', scheduleScan);
+    }
+    if (root.requestAnimationFrame) scheduleScan();
+    else if (!observer) scan();
     finishIfIdle();
-    return { disconnect: function () {
-      observer.disconnect(); queue = [];
-      states = states.map(function (state) { return state === 'idle' || state === 'queued' ? 'cancelled' : state; });
-      resolveDone();
-    }, done: done };
+    return { disconnect: disconnect, done: done };
   }
   var api = { collect: collect, exactImageFilenames: exactImageFilenames, selectImages: selectImages, safeURL: safeURL, kind: kind, loadFiles: loadFiles, loadVisibleFiles: loadVisibleFiles, merge: merge };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

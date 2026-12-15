@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-version="700" data-read-sync-rollout="default-on">
+<html lang="zh-CN" data-version="701" data-read-sync-rollout="default-on">
 <head>
   <meta charset="utf-8">
   <style>.report-scope-invalid body>:not(#report-scope-message){display:none!important}#report-scope-message{padding:30px;font:16px/1.7 system-ui}</style>
@@ -158,7 +158,7 @@
   #view-monthly .sheet-table input[data-monthly-cell]{font-size:13px!important}
   .monthly-daily-completeness-text{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.5}
 </style>
-  <link id="operations-report-morandi" rel="stylesheet" href="operations-report-morandi.css?v=700" media="print" onload="this.media='all'">
+  <link id="operations-report-morandi" rel="stylesheet" href="operations-report-morandi.css?v=701" media="print" onload="this.media='all'">
 </head>
 <body>
 <!-- Visible before any startup dependency; no account or business data is stored here. -->
@@ -796,20 +796,21 @@
     }
   </style>
   <script data-startup>window.ZysyrStartup.lock();</script>
-<script src="operations-voucher-combinations.js?v=700"></script>
-<script src="operations-expense-voucher-workspace.js?v=700"></script>
-<script src="operations-petty-detail-import.js?v=700"></script>
+<script src="operations-voucher-combinations.js?v=701"></script>
+<script src="operations-expense-voucher-workspace.js?v=701"></script>
+<script src="operations-petty-detail-import.js?v=701"></script>
 
-<script src="operations-time.js?v=700"></script>
-<script src="operations-staff-view.js?v=700"></script>
-<script src="operations-monthly-daily-performance.js?v=700"></script>
-  <script src="operations-report-fit.js?v=700"></script>
-  <script src="operations-input-focus.js?v=700"></script>
-  <script src="operations-auth-bridge.js?v=700"></script>
-  <script src="operations-voucher-preview.js?v=700"></script>
-  <script src="operations-voucher-view.js?v=700"></script>
-<script data-optional-display="daily-original" src="operations-daily-original-display.js?v=700"></script>
-  <script src="operations-monthly-verification.js?v=700"></script>
+<script src="operations-time.js?v=701"></script>
+<script src="operations-staff-view.js?v=701"></script>
+<script src="operations-monthly-daily-performance.js?v=701"></script>
+  <script src="operations-report-fit.js?v=701"></script>
+  <script src="operations-input-focus.js?v=701"></script>
+  <script src="operations-auth-bridge.js?v=701"></script>
+  <script src="operations-voucher-preview.js?v=701"></script>
+  <script src="operations-voucher-images.js?v=701"></script>
+  <script src="operations-voucher-view.js?v=701"></script>
+<script data-optional-display="daily-original" src="operations-daily-original-display.js?v=701"></script>
+  <script src="operations-monthly-verification.js?v=701"></script>
 <script>
   var SUPABASE_URL='https://pdssrmpeiuwvxzsgschm.supabase.co';
   var SUPABASE_KEY='sb_publishable_MDx4d2QzQpTojF8yLRHIqw_uKQW7A7t';
@@ -1353,8 +1354,8 @@
       if(!evidence||evidence.evidence_kind!=='supporting_document'){button.remove();return}
       photoIndex+=1;button.textContent='月报照片 '+photoIndex;
       var payload={file_kind:'evidence',id:evidence.id},isImage=/^image\/(?:jpeg|png|webp|gif)$/i.test(evidence.mime_type||'')||/\.(?:jpe?g|png|webp|gif)$/i.test(evidence.original_filename||'');
-      button.title=isImage?'正在安全预载月报照片，点击即可打开':'点击打开月报附件';
-      if(!isLocalPreview())primePrivateLink('history_import_file_url',payload,isImage).then(function(result){if(!button.isConnected||!result)return;button.dataset.privatePrefetched='true';button.title='月报照片已预载，点击打开'});
+      button.title=isImage?'点击查看月报照片':'点击打开月报附件';
+      if(photoIndex===1&&isImage&&!isLocalPreview())primePrivateLink('history_import_file_url',payload,isImage).then(function(result){if(!button.isConnected||!result)return;button.dataset.privatePrefetched='true';button.title='点击查看月报照片'});
     });
     if(!actions.querySelector('button'))actions.remove();
   };
@@ -1425,7 +1426,7 @@
     if(pettyCashEvidenceModulePromise)return pettyCashEvidenceModulePromise;
     pettyCashEvidenceModulePromise=new Promise(function(resolve,reject){
       var script=document.createElement('script');
-      script.src='operations-petty-cash-evidence.js?v=700';
+      script.src='operations-petty-cash-evidence.js?v=701';
       script.onload=function(){if(window.ZysyrPettyCashEvidenceReady)resolve();else reject(new Error('备用金凭证模块未能初始化'))};
       script.onerror=function(){reject(new Error('备用金凭证功能加载失败，请刷新后重试'))};
       document.head.appendChild(script);
@@ -1485,13 +1486,13 @@
   function evidencePolicyLabel(policy){return{voucher_required:'必须有凭证',source_report:'原始报表即可',none:'无需凭证'}[policy]||'原始报表即可'}
   function formatAmount(value){var n=Number(value);return Number.isFinite(n)?n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:4}):esc(value)}
   function bindTraceCells(){document.querySelectorAll('[data-trace-cell]').forEach(function(cell){cell.onclick=function(){openMonthlyVoucher(cell.dataset.traceCell)}})}
-  function closeVoucherGallery(){$('voucher-gallery-backdrop').classList.add('hidden');$('voucher-gallery-backdrop').setAttribute('aria-hidden','true');$('voucher-gallery-content').innerHTML=''}
+  function closeVoucherGallery(){window.ZysyrVoucherImages.release($('voucher-gallery-content'));$('voucher-gallery-backdrop').classList.add('hidden');$('voucher-gallery-backdrop').setAttribute('aria-hidden','true');$('voucher-gallery-content').innerHTML=''}
   function monthlyCellRoutesToPettyCash(address){var report=state.data.monthly_report||{},display=report.display_data||{},cell=(display.cells||[]).find(function(item){return item.cell_address===address}),label=String(cell&&cell.label||'').replace(/\s/g,'').replace(/[／·]/g,'/');var parts=label.split('/'),last=parts[parts.length-1];return last==='备用金'||parts[parts.length-2]==='备用金'&&/^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?$|^\d{1,2}月$|^20\d{2}-\d{2}$/i.test(last)}
   function openMonthlyPettyCashDetails(){if(!(state.user.can_manage_finance_workbench||state.user.can_read_petty_cash_reports)){toast('当前账号没有备用金明细查看权限');return}closeMonthlyWorkbench();state.pettyCash.focusDetailsScope=JSON.stringify([currentStore(),$('month').value]);return showView('finance-workbench')}
   function openMonthlyVoucher(address){return monthlyCellRoutesToPettyCash(address)?openMonthlyPettyCashDetails():openCellTrace(address)}
-  function closeTrace(){$('trace-backdrop').classList.add('hidden');$('trace-backdrop').setAttribute('aria-hidden','true');state.trace.address='';state.trace.data=null}
+  function closeTrace(){monthlyVoucherView.cancelCards($('trace-content'));$('trace-backdrop').classList.add('hidden');$('trace-backdrop').setAttribute('aria-hidden','true');state.trace.address='';state.trace.data=null}
   $('cell-trace-upload-voucher').addEventListener('click',function(){var report=state.data.monthly_report,data=state.trace.data||{},target=data.target;if(!report||!target||!target.id){toast('请先打开一个月报金额');return}var reason=window.prompt('请输入补传凭证原因：','补充 '+(target.label||state.trace.address)+' 的原始凭证');if(!reason)return;var picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,application/pdf';picker.onchange=async function(){var file=picker.files[0];if(!file)return;if(file.size>10*1024*1024){toast('凭证不能超过 10MB');return}toast('正在上传并绑定这个数字…');try{if(isLocalPreview()){toast('本地预览不写入数据库');return}var payload={store:currentStore(),filename:file.name,mime_type:file.type,base64:await fileBase64(file),reason:reason},result;if(report.historical){payload.ledger_entry_id=target.historical_ledger_entry_id||target.id;result=await api('history_ledger_evidence_upload',payload)}else{result=await api('voucher_upload',Object.assign(payload,{record_type:'report',record_id:report.id,monthly_cell_id:target.id,monthly_cell_reason:reason,note:reason}))}if(result.cell_link_error)toast(result.cell_link_error);else toast('凭证已保存并直接绑定这个数字');await openCellTrace(state.trace.address)}catch(error){toast(error.message)}};picker.click()});
-  function closeMonthlyWorkbench(){monthlyVoucherRequest++;monthlyVoucherView.cancel();$('view-cell-trace').classList.add('hidden');$('view-cell-trace').setAttribute('aria-hidden','true');state.trace.address='';state.trace.data=null}
+  function closeMonthlyWorkbench(){monthlyVoucherRequest++;monthlyVoucherView.cancel();monthlyVoucherView.cancelCards($('cell-trace-body'));$('view-cell-trace').classList.add('hidden');$('view-cell-trace').setAttribute('aria-hidden','true');state.trace.address='';state.trace.data=null}
   $('cell-trace-back').addEventListener('click',closeMonthlyWorkbench);
   $('view-cell-trace').addEventListener('click',function(event){if(event.target===$('view-cell-trace'))closeMonthlyWorkbench()});
   $('cell-trace-edit-entry').addEventListener('click',function(){closeMonthlyWorkbench();showView('finance-workbench')});
@@ -1518,7 +1519,7 @@
   },linkHistoryPage:async function(payload){if(isLocalPreview())throw new Error('本地预览不关联历史凭证');await api('history_ledger_evidence_page_link',payload);toast('已记录人工原图关联；正式账金额未修改')}});
   async function openCellTrace(address){
     var report=state.data.monthly_report;if(!report)return;
-    var request=++monthlyVoucherRequest,context=voucherContext();monthlyVoucherView.cancel();
+    var request=++monthlyVoucherRequest,context=voucherContext();monthlyVoucherView.cancel();monthlyVoucherView.cancelCards($('cell-trace-body'));
     $('view-cell-trace').classList.remove('hidden');$('view-cell-trace').setAttribute('aria-hidden','false');if(!voucherContextCurrent(context)||request!==monthlyVoucherRequest)return;
     state.trace.address=address;$('cell-trace-page-title').textContent='金额与原始凭证';$('cell-trace-body').innerHTML='<div class="trace-card">正在读取原始凭证…</div>';
     $('cell-trace-edit-entry').classList.add('hidden');$('cell-trace-upload-voucher').classList.toggle('hidden',true);
@@ -1551,12 +1552,94 @@
   function renderTraceSourceCells(data,result){var cells=(result.cells||[]).filter(function(cell){return cell.numeric_value!=null}),report=result.report||{};$('trace-source-cell-box').innerHTML='<div class="field"><label for="trace-source-search">筛选原表行列</label><input id="trace-source-search" placeholder="输入姓名、栏目或单元格"></div><div id="trace-source-list" class="trace-list"></div>';function draw(){var query=$('trace-source-search').value.trim().toLowerCase(),visible=cells.filter(function(cell){return!query||[cell.label,cell.cell_address,cell.display_value].join(' ').toLowerCase().indexOf(query)>=0}).slice(0,400);$('trace-source-list').innerHTML=visible.length?visible.map(function(cell){return'<label class="trace-check"><input type="checkbox" data-trace-source="'+esc(cell.id)+'"><span><strong>'+esc(cell.label||cell.cell_address)+' · '+esc(cell.cell_address)+'</strong><small>原表第 '+esc(cell.row_number)+' 行 · '+formatAmount(cell.numeric_value)+(cell.formula?' · ='+esc(cell.formula):'')+'</small></span></label>'}).join(''):'<div class="help" style="padding:10px">没有匹配的数字。</div>';document.querySelectorAll('[data-trace-source]').forEach(function(input){input.checked=!!state.trace.selectedSources[input.dataset.traceSource];input.onchange=function(){var cell=cells.find(function(item){return item.id===input.dataset.traceSource});if(input.checked&&cell)state.trace.selectedSources[cell.id]=Object.assign({_report:report},cell);else delete state.trace.selectedSources[input.dataset.traceSource];renderTraceSelectedSummary(data)}})}$('trace-source-search').oninput=draw;draw()}
   function renderTraceSelectedSummary(data){var box=$('trace-selected-summary');if(!box)return;var cells=Object.keys(state.trace.selectedSources).map(function(id){return state.trace.selectedSources[id]}),sum=cells.reduce(function(total,cell){return total+Number(cell.numeric_value||0)},0),expected=Number(data.target&&data.target.numeric_value||0),delta=sum-expected;box.innerHTML='<strong>已选 '+cells.length+' 个来源数字，'+Object.keys(state.trace.selectedVouchers).length+' 份凭证</strong><br>来源合计 '+formatAmount(sum)+'；月报金额 '+formatAmount(expected)+'；差额 <span style="color:'+(Math.abs(delta)>.01?'#a12e24':'#185b37')+'">'+formatAmount(delta)+'</span>'}
   async function saveTraceSelection(data){var button=$('trace-save');button.disabled=true;$('trace-save-result').textContent='正在保存不可覆盖的追溯修订…';try{var sourceIds=Object.keys(state.trace.selectedSources),voucherIds=Object.keys(state.trace.selectedVouchers);await api('cell_trace_save',{store:currentStore(),target_cell_id:data.target.id,source_cell_ids:sourceIds,voucher_ids:voucherIds});await loadOverview();await openCellTrace(state.trace.address);toast('追溯已保存并重新核对')}catch(error){$('trace-save-result').textContent=error.message;toast(error.message)}finally{if($('trace-save'))$('trace-save').disabled=false}}
-  var privateLinkCache=new Map();
-  function privateLinkKey(operation,payload){var scoped=Object.assign({store:currentStore()},payload),keys=Object.keys(scoped).sort();return operation+'|'+keys.map(function(key){return key+'='+String(scoped[key])}).join('&')}
-  function freshPrivateLink(operation,payload){var entry=privateLinkCache.get(privateLinkKey(operation,payload));return entry&&entry.result&&entry.expiresAt>Date.now()+15000?entry:null}
-  function loadPrivateLink(operation,payload){var key=privateLinkKey(operation,payload),fresh=freshPrivateLink(operation,payload);if(fresh)return Promise.resolve(fresh.result);var existing=privateLinkCache.get(key);if(existing&&existing.pending)return existing.pending;var entry={expiresAt:0,result:null,pending:null,image:null};entry.pending=api(operation,Object.assign({store:currentStore()},payload)).then(function(result){entry.result=result;entry.expiresAt=Date.now()+Math.max(30,Math.min(Number(result.expires_in||300),240))*1000;entry.pending=null;return result}).catch(function(error){privateLinkCache.delete(key);throw error});privateLinkCache.set(key,entry);return entry.pending}
-  function primePrivateLink(operation,payload,preloadImage){return loadPrivateLink(operation,payload).then(function(result){if(preloadImage&&result&&result.url){var entry=privateLinkCache.get(privateLinkKey(operation,payload)),image=new Image();image.decoding='async';image.fetchPriority='low';image.src=result.url;if(entry)entry.image=image}return result}).catch(function(){return null})}
-  async function openPrivate(operation,payload){var fresh=freshPrivateLink(operation,payload),target=window.open(fresh&&fresh.result&&fresh.result.url?fresh.result.url:'about:blank','_blank');if(target)target.opener=null;if(fresh)return true;try{var result=await loadPrivateLink(operation,payload);if(target)target.location=result.url;else window.location.href=result.url;return true}catch(error){if(target)target.close();toast(error.message);return false}}
+  var privateLinkCache=new Map(),privateLinkScope='';
+  function clearPrivateLinks(){
+    privateLinkCache.forEach(function(entry){if(entry.image)entry.image.removeAttribute('src')});
+    privateLinkCache.clear();privateLinkScope='';closeVoucherGallery();
+  }
+  function clearVoucherViews(){
+    monthlyVoucherRequest++;
+    clearPrivateLinks();
+    monthlyVoucherView.cancel();
+    monthlyVoucherView.cancelCards($('cell-trace-body'));
+    monthlyVoucherView.cancelCards($('trace-content'));
+  }
+  window.addEventListener('zysyr:report-session-ended',clearVoucherViews);
+  $('store-select').addEventListener('change',clearVoucherViews);
+  $('month').addEventListener('change',clearVoucherViews);
+  function privateLinkKey(operation,payload){
+    var scope=secondaryScope();
+    if(privateLinkScope!==scope){clearPrivateLinks();privateLinkScope=scope}
+    var scoped=Object.assign({store:currentStore()},payload),keys=Object.keys(scoped).sort();
+    return operation+'|'+keys.map(function(key){return key+'='+String(scoped[key])}).join('&')
+  }
+  function freshPrivateLink(operation,payload){
+    var entry=privateLinkCache.get(privateLinkKey(operation,payload));
+    return entry&&entry.result&&entry.expiresAt>Date.now()+15000?entry:null
+  }
+  function loadPrivateLink(operation,payload){
+    var key=privateLinkKey(operation,payload),fresh=freshPrivateLink(operation,payload);
+    if(fresh)return Promise.resolve(fresh.result);
+    var existing=privateLinkCache.get(key);
+    if(existing&&existing.pending)return existing.pending;
+    privateLinkCache.forEach(function(value,id){if(!value.pending&&value.expiresAt<=Date.now()+15000)privateLinkCache.delete(id)});
+    var entry={expiresAt:0,result:null,pending:null,image:null},started=Date.now();
+    entry.pending=api(operation,Object.assign({store:currentStore()},payload)).then(function(result){
+      if(privateLinkCache.get(key)!==entry||privateLinkScope!==secondaryScope())throw new Error('报表已切换，请重新打开');
+      entry.result=result;entry.expiresAt=started+Math.min(Number(result.expires_in||300),240)*1000;
+      entry.pending=null;return result
+    }).catch(function(error){if(privateLinkCache.get(key)===entry)privateLinkCache.delete(key);throw error});
+    privateLinkCache.set(key,entry);return entry.pending
+  }
+  function primePrivateLink(operation,payload,preloadImage){
+    return loadPrivateLink(operation,payload).then(function(result){
+      var key=privateLinkKey(operation,payload),entry=privateLinkCache.get(key);
+      if(!entry||entry.result!==result)return null;
+      if(preloadImage&&!entry.preloaded&&result.url){
+        entry.preloaded=true;
+        var image=entry.image=new Image();
+        image.decoding='async';image.fetchPriority='low';image.referrerPolicy='no-referrer';
+        image.onload=image.onerror=function(event){
+          entry.image=null;image.onload=image.onerror=null;
+          if(event.type==='error'&&privateLinkCache.get(key)===entry)privateLinkCache.delete(key)
+        };
+        image.src=result.url
+      }
+      return result
+    }).catch(function(){return null})
+  }
+  function showPrivatePhoto(operation,payload,result){
+    var body=$('voucher-gallery-content'),host=document.createElement('section'),scope=secondaryScope();
+    closeVoucherGallery();
+    $('voucher-gallery-title').textContent='原始凭证';
+    $('voucher-gallery-backdrop').classList.remove('hidden');$('voucher-gallery-backdrop').setAttribute('aria-hidden','false');
+    body.appendChild(host);
+    function active(){return host.isConnected&&scope===secondaryScope()}
+    function display(file){return monthlyVoucherView.fileView(file,host,retry,null,null,active)}
+    async function retry(){
+      if(!active())return;
+      privateLinkCache.delete(privateLinkKey(operation,payload));
+      window.ZysyrVoucherImages.release(host);
+      host.textContent='正在重新读取原件…';
+      try{var next=await loadPrivateLink(operation,payload);display({filename:next.filename,file_url:next.url})}
+      catch(error){display({filename:result.filename,preview_error:error.message})}
+    }
+    display({filename:result.filename,file_url:result.url})
+  }
+  async function openPrivate(operation,payload){
+    var scope=secondaryScope(),fresh=freshPrivateLink(operation,payload),target;
+    try{target=window.open(fresh?fresh.result.url:'about:blank','_blank')}catch(ignore){}
+    if(target)target.opener=null;
+    if(fresh&&target)return true;
+    try{
+      var result=fresh?fresh.result:await loadPrivateLink(operation,payload);
+      if(scope!==secondaryScope()){if(target)target.close();return false}
+      if(target)target.location=result.url;
+      else if((operation==='voucher_url'||operation==='history_import_file_url')&&window.ZysyrVoucherPreview.kind(result)==='image')showPrivatePhoto(operation,payload,result);
+      else window.location.href=result.url;
+      return true
+    }catch(error){if(target)target.close();if(scope===secondaryScope())toast(error.message);return false}
+  }
   async function loadOverview(options){
     if(state.view==='monthly'&&state.monthlySummary&&state.monthlySummary.active)return window.ZysyrMonthlySummary.refresh();
     var store=currentStore(),month=$('month').value,requestId=(state.monthlyLoadRequest||0)+1;
@@ -2322,23 +2405,23 @@ function calculateDailyControls(root,cardSalesCheck){
   salaryInputCell=function(field,row,readonly){if(field.kind==='employee'&&readonly&&row.historical)return'<td class="salary-employee-name">'+esc(row.employee_name||'—')+'</td>';return salaryInputCellBase(field,row,readonly)};
   $('daily-detail-archive').addEventListener('click',function(){var sheet=state.imports.sheet;if(!sheet||!sheet.draft)return;if(window.ZysyrDailyBatchUpload&&window.ZysyrDailyBatchUpload.openArchive)window.ZysyrDailyBatchUpload.openArchive(sheet.draft.report_date);else toast('原图存档功能尚未加载，请稍后重试');});
   </script>
-  <script src="operations-voucher-ai-settings.js?v=700"></script>
-  <script src="operations-daily-review.js?v=700"></script>
-  <script src="operations-daily-correction.js?v=700"></script>
-  <script src="operations-daily-electronic.js?v=700"></script>
-  <script src="operations-monthly-workbench.js?v=700"></script>
-  <script src="operations-daily-recognition.js?v=700"></script>
-  <script src="operations-daily-batch-upload.js?v=700"></script>
-<script src="operations-daily-history.js?v=700"></script>
-<link rel="stylesheet" href="operations-monthly-review.css?v=700">
-<script src="operations-monthly-review.js?v=700"></script>
-<script src="operations-monthly-save.js?v=700"></script>
-<script src="operations-monthly-source-archive.js?v=700"></script>
-<script data-optional-display="report-source-review" src="operations-report-source-review.js?v=700"></script>
+  <script src="operations-voucher-ai-settings.js?v=701"></script>
+  <script src="operations-daily-review.js?v=701"></script>
+  <script src="operations-daily-correction.js?v=701"></script>
+  <script src="operations-daily-electronic.js?v=701"></script>
+  <script src="operations-monthly-workbench.js?v=701"></script>
+  <script src="operations-daily-recognition.js?v=701"></script>
+  <script src="operations-daily-batch-upload.js?v=701"></script>
+<script src="operations-daily-history.js?v=701"></script>
+<link rel="stylesheet" href="operations-monthly-review.css?v=701">
+<script src="operations-monthly-review.js?v=701"></script>
+<script src="operations-monthly-save.js?v=701"></script>
+<script src="operations-monthly-source-archive.js?v=701"></script>
+<script data-optional-display="report-source-review" src="operations-report-source-review.js?v=701"></script>
 <script data-startup>Promise.resolve(initialSessionRestore).then(window.ZysyrStartup.finish,window.ZysyrStartup.failed);</script>
-<script defer src="data-read-client.js?v=700"></script>
-<script defer src="scoped-read-codec.js?v=700"></script>
-<script defer src="scoped-read-sync.js?v=700"></script>
-<script defer src="app-shell-client.js?v=700"></script>
+<script defer src="data-read-client.js?v=701"></script>
+<script defer src="scoped-read-codec.js?v=701"></script>
+<script defer src="scoped-read-sync.js?v=701"></script>
+<script defer src="app-shell-client.js?v=701"></script>
 </body>
 </html>
