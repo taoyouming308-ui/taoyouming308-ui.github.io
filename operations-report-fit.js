@@ -43,6 +43,22 @@
     }
     return reading;
   }
+  function fitStage(table) {
+    var parent = table.parentElement;
+    if (parent.classList.contains('report-fit-stage')) return parent;
+    var stage = document.createElement('div');
+    stage.className = 'report-fit-stage';
+    parent.insertBefore(stage, table);
+    stage.appendChild(table);
+    return stage;
+  }
+  function prepare() {
+    // Moving a focused table in the next frame blurs its first input. Attach
+    // the stage in the render microtask; only measurements wait for the frame.
+    document.querySelectorAll('.sheet-scroll table.sheet-table,.daily-grid-scroll table.daily-grid,.salary-paper-scroll table.salary-paper')
+      .forEach(fitStage);
+    schedule();
+  }
   function apply(targets) {
     var wrappers = targets ? Array.from(targets).filter(function (wrapper) {
       return wrapper && wrapper.matches && wrapper.matches(selector);
@@ -70,33 +86,11 @@
           document.body.classList.contains('report-focus')) reading = false;
       var scale = reading ? 1 : Math.min(1, available / natural);
       table.style.width = natural + 'px';
-      if (table.classList.contains('sheet-table') || table.classList.contains('daily-grid')) {
-        // WebKit enforces a minimum rendered font size under CSS zoom, so it
-        // can enlarge glyphs without enlarging these fixed columns. Scale the
-        // laid-out monthly/daily sheet as a whole, keeping every digit intact.
-        var stage = table.parentElement;
-        if (!stage.classList.contains('report-fit-stage')) {
-          stage = document.createElement('div'); stage.className = 'report-fit-stage';
-          table.parentElement.insertBefore(stage, table); stage.appendChild(table);
-        }
+      if (table.classList.contains('sheet-table') || table.classList.contains('daily-grid') || table.classList.contains('salary-paper')) {
+        // Scale the laid-out table as a whole. WebKit may otherwise enlarge
+        // the glyphs under CSS zoom without enlarging the fixed columns.
+        var stage = fitStage(table);
         stage.style.cssText = 'position:relative;overflow:hidden;width:' + (natural * scale) + 'px;height:' + (table.offsetHeight * scale + 1) + 'px';
-        table.style.position = 'absolute'; table.style.left = '0'; table.style.top = '0';
-        table.style.transformOrigin = 'top left'; table.style.transform = 'scale(' + scale + ')';
-        wrapper.scrollLeft = reading ? previousLeft : 0;
-        if (observer && !widths.has(wrapper)) { widths.set(wrapper, wrapper.clientWidth); observer.observe(wrapper); }
-        return;
-      }
-      if (table.classList.contains('salary-paper')) {
-        // Safari enforces a minimum rendered font size under CSS zoom. The
-        // 21-column salary sheet then remains wider than the viewport even
-        // though zoom is reduced. Scale the whole laid-out sheet geometrically
-        // so every column stays visible; native pinch zoom remains enabled.
-        var salaryStage = table.parentElement;
-        if (!salaryStage.classList.contains('report-fit-stage')) {
-          salaryStage = document.createElement('div'); salaryStage.className = 'report-fit-stage';
-          table.parentElement.insertBefore(salaryStage, table); salaryStage.appendChild(table);
-        }
-        salaryStage.style.cssText = 'position:relative;overflow:hidden;width:' + (natural * scale) + 'px;height:' + (table.offsetHeight * scale + 1) + 'px';
         table.style.position = 'absolute'; table.style.left = '0'; table.style.top = '0';
         table.style.transformOrigin = 'top left'; table.style.transform = 'scale(' + scale + ')';
         wrapper.scrollLeft = reading ? previousLeft : 0;
@@ -127,7 +121,7 @@
       apply(all ? null : targetsToApply);
     });
   }
-  window.ZysyrReportFit = { apply: apply, schedule: schedule };
+  window.ZysyrReportFit = { apply: apply, prepare: prepare };
   window.addEventListener('resize', schedule);
   window.addEventListener('orientationchange', schedule);
   function start() {

@@ -60,7 +60,15 @@ async function check(engine, width) {
       await control.click();
     }
     await page.evaluate(()=>showView('monthly'));
-    await page.locator('#monthly-edit-toggle').click();
+    const firstFocus=await page.evaluate(async()=>{
+      document.getElementById('monthly-edit-toggle').click();
+      await Promise.resolve();
+      const first=document.querySelector('input[data-monthly-cell]');
+      first.focus();
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      return first.isConnected&&document.activeElement===first;
+    });
+    assert.equal(firstFocus,true,'initial fit must not detach a focused monthly input');
     const input=page.locator('input[data-monthly-cell="C3"]');
     await input.fill('9123.45');
     await page.evaluate(()=>{window.editing=document.querySelector('input[data-monthly-cell="C3"]');});

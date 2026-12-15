@@ -3,6 +3,7 @@
 ## 2026-12-15 · Finance report reading and voucher photos (App version: v701)
 
 - Current owner: Codex. Last synchronized base checked: github/main 71252e3e (v700). Candidate for review.
+- Attach fit stages before the first input can receive focus. Continue to batch measurements only. Verify immediate typing in Chromium and WebKit.
 - Preview only. Keep the original report tables and calendar nodes for both reading modes, all existing scope and save guards, and all review warnings. Coalesce repeated fits and overlap the existing authorized expense read with its viewer script. Validate with `node scripts/test-finance-reading.cjs`, the report-fit and navigation regressions, and normal release gates. No production release requested.
 - Monthly and expense detail cards defer distant originals, wait for the image before starting the next mobile read, and keep exact page locators on retry. Only the first monthly scan is warmed. Preserve signed access, original files, accounting, posting and upload contracts.
 - Check with `node scripts/test-voucher-images-mobile.cjs`, the operations, monthly upload, petty and expense browser regressions, and normal release checks. Browser feature simulation still needs a physical older iPhone check. Verify the protected merge and public shell before reporting publication. Keep updates opt-in and rollback forward.
