@@ -16,9 +16,10 @@ async function test(engine) {
   const page = await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});
   page.setDefaultTimeout(8500);
   const errors = [], files = [];
-  let resumeCalc, resumeStudy, history = 'fail', corrupt = false;
+  let resumeCalc, resumeStudy, resumeHistory, history = 'fail', corrupt = false;
   const calc = new Promise(resolve=>resumeCalc=resolve);
   const daily = new Promise(resolve=>resumeStudy=resolve);
+  const slow = new Promise(resolve=>resumeHistory=resolve);
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(person=>{
     localStorage.setItem('booking-session',JSON.stringify({...person,session_token:'synthetic',loggedAt:Date.now()}));
@@ -34,9 +35,15 @@ async function test(engine) {
       if (file==='hair-calculator-dialog.js') await calc;
       if (file==='aesthetic-daily.js') await daily;
       if (file.endsWith('/current.v1.json')) return send({json:corrupt ? {...lessons[0],title:'错版'} : lessons[0]});
+      if (file.startsWith('docs/aesthetic-training/lessons/')) {
+        const entry = catalog.find(x=>file.endsWith('/'+x.id+'.json'));
+        if (!entry || url.searchParams.get('v')!==entry.version) errors.push('unknown lesson or wrong hash');
+        if (history==='fail') return send({status:404,body:''});
+        if (history==='slow' && entry?.id===lessons[1].id) await slow;
+        if (history==='stale') return send({json:{...lessons[1],title:'错版'}});
+      }
       if (file.endsWith('/feed.v1.json')) {
         if (history==='fail') return send({status:503,body:'failed'});
-        if (history==='slow') await new Promise(r=>setTimeout(r,260));
       }
       if (file.includes('..') || !fs.existsSync(file) || !fs.statSync(file).isFile()) return send({status:404,body:''});
       return send({path:file});
@@ -107,16 +114,48 @@ async function test(engine) {
     assert.equal(await select.locator('option').count(),lessons.length);
     assert(!files.some(f=>f.endsWith('/feed.v1.json')));
     const choose=id=>select.evaluate((el,id)=>{el.value=id;el.dispatchEvent(new Event('change',{bubbles:true}));},id);
+    const displayed=lesson=>page.waitForFunction(x=>{
+      const article=document.querySelector('.academy-detail');
+      return article?.querySelector('h3').textContent===x.title &&
+        article.querySelector('select').value===x.id &&
+        article.querySelector('img')?.getAttribute('src')===x.image &&
+        !article.querySelector('[data-history-status]');
+    },{id:lesson.id,title:lesson.title,image:lesson.image});
     await choose(lessons[1].id);
     await page.waitForFunction(()=>document.querySelector('[data-history-status]')?.textContent.includes('保留'));
     assert.equal(await heading(),lessons[0].title);
     history='slow';
     await choose(lessons[1].id);
+    assert(files.includes(lessons[1].image),'image starts before lesson text finishes');
+    assert(await page.locator('[data-complete]').isDisabled());
     await choose(lessons.at(-1).id);
-    await page.waitForFunction(title=>document.querySelector('.academy-detail h3').textContent===title,lessons.at(-1).title);
-    assert.equal(files.filter(f=>f.endsWith('/feed.v1.json')).length,2);
+    await displayed(lessons.at(-1));
+    const slowDone=page.waitForEvent('requestfinished',req=>req.url().includes('/lessons/'+lessons[1].id+'.json'));
+    resumeHistory();
+    await slowDone;
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    assert.equal(await heading(),lessons.at(-1).title);
+    assert.equal(files.filter(f=>f.endsWith('/feed.v1.json')).length,1);
     await choose(lessons[0].id);
     assert.equal(await heading(),lessons[0].title);
+    history='stale';
+    await choose(lessons[1].id);
+    await displayed(lessons[1]);
+    assert.equal(files.filter(f=>f.endsWith('/feed.v1.json')).length,2);
+    history='ok';files.length=0;
+    await page.evaluate(()=>sessionStorage.clear());
+    await open();
+    await page.locator('.studio-study').click();
+    await displayed(lessons[0]);
+    for (const lesson of lessons.slice(1)) {
+      await choose(lesson.id);
+      await displayed(lesson);
+    }
+    await choose(lessons[1].id);
+    await displayed(lessons[1]);
+    assert.equal(files.filter(f=>f.includes('/lessons/')).length,lessons.length-1);
+    assert(!files.some(f=>f.endsWith('/feed.v1.json')));
+    console.log(engine,'verified selection and reuse across',lessons.length,'lessons');
     corrupt=true;history='ok';files.length=0;
     await page.evaluate(()=>sessionStorage.clear());
     await open();

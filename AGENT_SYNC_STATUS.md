@@ -1,5 +1,12 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 2026-12-15 · Employee training and task responsiveness (App version: v700)
+
+- Current owner: Codex. Last synchronized base checked: github/main a3e8a558 (v699).
+- Keep the full training feed authoritative. Generate single lessons on course updates with `node scripts/build-training-start.js`. Refresh optional image hints only on shell releases. Validate the full digest against the connected catalog before displaying a single lesson. Preserve the current case on failure and let the latest selection win.
+- Keep task filters, order, page size and staff scoping unchanged. Adapt later batches to measured render time. Use real card heights near the paging button to avoid missed WebKit taps.
+- Run `node scripts/build-training-start.js --check --refresh-images`, both employee browser regressions, training, app shell and frontdesk range tests plus the normal release gate. Verify protected merge, Pages and public assets. No backend deployment, data mutation or forced refresh. Roll forward under a higher version if needed.
+
 ## 2026-12-14 · Frontdesk customer ledger date range (App version: v699)
 
 - Current owner: Codex. Last synchronized base checked: github/main c581e0e7 (v698).
