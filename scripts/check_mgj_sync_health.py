@@ -133,6 +133,147 @@ def supabase_get(path: str, timeout: int = 15) -> list[dict[str, Any]]:
     return value
 
 
+BOOKING_ZONE = dt.timezone(dt.timedelta(hours=8))
+BOOKING_STORES = 2  # The two stores in sync_mgj_bookings.SHOPS, no credentials or writer import.
+BOOKING_NOTICES = {
+    "unavailable": "未取得完整同步状态，请检查运行环境",
+    "stale": "同步状态过期或时间异常，请检查运行环境",
+    "incomplete": "同步回执计数不完整，请核查本轮结果",
+    "source_network": "来源网络异常，等待原同步任务重试",
+    "repeated": "连续两轮或以上未完成，请人工检查",
+    "source_read": "来源读取失败，请核查来源响应及会话",
+    "source_invalid": "来源校验未通过，请人工复核完整性",
+    "begin_unknown": "租约申请结果未确认，请人工核对，禁止重放",
+    "commit_unknown": "提交结果未确认，请人工核对回执，禁止重放",
+    "permission": "权限异常，请人工核查运行身份及密钥权限",
+    "budget": "本轮运行预算耗尽，等待原任务调度",
+    "sync_failed": "本轮未完成，请检查同步状态及会话验证结果",
+    "cooldown": "全局冷却中，等待原任务调度",
+    "date_retry": "仍有日期未完成同步，请检查重试状态",
+    "cadence": "未取得有效的同步时间记录",
+    "today": "北京时间当天的两店成功记录缺失或过期",
+    "deletion": "本轮有删除回执，请人工核对变更记录",
+}
+
+
+def booking_failure(status: dict[str, Any]) -> str:
+    # The runner only retains exception classes. Never echo arbitrary messages
+    # or infer an HTTP status code, expired login or a successful commit.
+    errors = status.get("errors")
+    codes = [code for code in errors if isinstance(code, str)] if isinstance(errors, list) else []
+    for stage in ("commit", "begin"):
+        if any(code.startswith(stage + "_") for code in codes):
+            return stage + "_unknown"
+    if status.get("error") == "PermissionError":
+        return "permission"
+    if "source_ValueError" in codes or "source_JSONDecodeError" in codes:
+        return "source_invalid"
+    if status.get("error") in ("TimeoutError", "ConnectionResetError", "URLError"):
+        return "source_network"
+    if any(code in ("source_TimeoutError", "source_ConnectionResetError",
+                    "source_ConnectionAbortedError", "source_URLError") for code in codes):
+        return "source_network"
+    if any(code.startswith("source_") for code in codes):
+        return "source_read"
+    return "budget" if "run_budget_exhausted" in codes else "sync_failed"
+
+
+def booking_watch(status: dict[str, Any], cadence: dict[str, Any], now: dt.datetime,
+                  max_age: int) -> dict[str, Any]:
+    """Inspect the existing runner's local reports only. No locks, queries or recovery."""
+    today = now.astimezone(BOOKING_ZONE).date()
+    days = [(today + dt.timedelta(days=n)).isoformat() for n in range(8)]
+    reasons = []
+    try:
+        checked = dt.datetime.fromisoformat(str(status.get("updated_at")).replace("Z", "+00:00"))
+    except ValueError:
+        checked = None
+    state = status.get("status")
+    failures = status.get("consecutive_failures")
+    counts = ("pairs_expected", "pairs_ok", "pairs_written", "pairs_failed", "write_errors",
+              "fetched", "upserted", "deleted", "consecutive_failures")
+    counts_valid = all(type(status.get(k)) is int and status[k] >= 0 for k in counts)
+    dates = status.get("dates")
+    if not status or state not in ("healthy", "partial", "degraded"):
+        reasons.append("unavailable")
+    if checked is None or checked.tzinfo is None or not 0 <= (now - checked).total_seconds() <= max_age * 60:
+        reasons.append("stale")
+    if state in ("partial", "degraded"):
+        reasons.append(booking_failure(status))
+        if type(failures) is int and failures >= 2:
+            reasons.append("repeated")
+    elif state == "healthy":
+        if (not counts_valid or not isinstance(dates, list) or not dates
+                or not all(isinstance(day, str) and day in days for day in dates)
+                or len(set(dates)) != len(dates)
+                or not (status["pairs_ok"] == status["pairs_written"] == status["pairs_expected"]
+                        == BOOKING_STORES * len(dates))
+                or status["pairs_failed"] or status["write_errors"] or failures
+                or status["fetched"] != status["upserted"] or status.get("errors") != [] or status.get("error")):
+            reasons.append("incomplete")
+    if type(status.get("deleted")) is int and status["deleted"] > 0:
+        reasons.append("deletion")
+
+    def valid_time(value: Any) -> bool:
+        return type(value) in (int, float) and 0 <= value < 253402300800
+
+    epoch = now.timestamp()
+    history = cadence.get("dates")
+    until = cadence.get("cooldown_until", 0)
+    retry_days = []
+    if not isinstance(history, dict) or not valid_time(until):
+        reasons.append("cadence")
+    else:
+        if epoch < until:
+            reasons.append("cooldown")
+        for day in days:
+            item = history.get(day, {})
+            if not isinstance(item, dict) or not valid_time(item.get("retry_after", 0)):
+                reasons.append("cadence")
+                break
+            # retry_after remains set until both stores succeed, even when the
+            # cooldown has expired and today is the only date in the last run.
+            if item.get("retry_after"):
+                retry_days.append(day)
+            if day == days[0] or (state == "healthy" and isinstance(dates, list) and day in dates):
+                success = item.get("success_at")
+                if not valid_time(success) or not 0 <= epoch - success <= max_age * 60:
+                    reasons.append("today" if day == days[0] else "cadence")
+        if retry_days:
+            reasons.append("date_retry")
+
+    return {
+        "mode": "read_only",
+        "auto_recovery": False,
+        "four_way": "unverified",
+        "sync_check": "attention" if reasons else "completed",
+        "reasons": list(dict.fromkeys(reasons)),
+        "retry_dates": retry_days,
+        "pairs_expected": status["pairs_expected"] if counts_valid else None,
+        "pairs_written": status["pairs_written"] if counts_valid else None,
+    }
+
+
+def audit_booking(hermes_home: Path, status: dict[str, Any], now: dt.datetime, max_age: int,
+                  issues: list[str], details: dict[str, Any]) -> None:
+    try:
+        cadence = load_json(hermes_home / "mgj_booking_cadence.json")
+    except (OSError, ValueError):
+        cadence = {}
+    review = booking_watch(status, cadence, now, max_age)
+    details["booking_review"] = review
+    state = status.get("status")
+    failures = status.get("consecutive_failures")
+    age = age_minutes(status.get("updated_at"), now)
+    details["booking_sync"] = {
+        "status": state if state in ("healthy", "partial", "degraded") else "unknown",
+        "age_minutes": round(age, 1) if age is not None else None,
+        "consecutive_failures": failures if type(failures) is int and failures >= 0 else None,
+    }
+    for reason in review["reasons"]:
+        issues.append("booking_watch: " + BOOKING_NOTICES[reason])
+
+
 def audit_status_files(
     hermes_home: Path,
     now: dt.datetime,
@@ -144,7 +285,12 @@ def audit_status_files(
         try:
             status = load_json(path)
         except (OSError, ValueError, json.JSONDecodeError) as exc:
-            issues.append(f"{label}: 状态文件不可用({type(exc).__name__})")
+            if label != "booking_sync":
+                issues.append(f"{label}: 状态文件不可用({type(exc).__name__})")
+                continue
+            status = {}
+        if label == "booking_sync":
+            audit_booking(hermes_home, status, now, max_age, issues, details)
             continue
         age = age_minutes(status.get("updated_at"), now)
         details[label] = {
@@ -373,13 +519,35 @@ def run_audit(
     }
 
 
-def render_report(report: dict[str, Any]) -> str:
-    if report["status"] == "healthy":
-        return "美管加同步健康：预约、客户、会话、护理队列及运行副本均正常"
-    lines = ["🔔 美管加同步巡检告警"]
-    lines.extend(f"- {issue}" for issue in report.get("issues") or [])
-    lines.append("- 向里造型自动出库仍按配置保持关闭")
-    return "\n".join(lines)
+def booking_transition(current: dict[str, Any], previous: dict[str, Any]) -> str | None:
+    """Compare polls, ignoring changing counts and ages. Never suppress other jobs."""
+    prior = previous.get("details")
+    old = prior.get("booking_review") if isinstance(prior, dict) else None
+    if not isinstance(old, dict) or old.get("mode") != "read_only":
+        return "initial"
+    keys = ("sync_check", "four_way", "auto_recovery", "reasons", "retry_dates")
+    if all(old.get(k) == current.get(k) for k in keys):
+        return None
+    return "changed" if current["reasons"] else "sync_resumed"
+
+
+def render_report(report: dict[str, Any], quiet: bool = False) -> str:
+    watch = report["details"]["booking_review"]
+    show = not quiet or watch.get("event") is not None
+    lines = ["- " + issue for issue in report["issues"] if show or not issue.startswith("booking_watch:")]
+    if show:
+        if watch["sync_check"] == "completed":
+            label = "同步已恢复" if watch.get("event") == "sync_resumed" else "本轮同步已完成"
+            lines.append(f"- 预约{label}，写入回执覆盖 {watch['pairs_written']}/{watch['pairs_expected']} 个门店日期组合")
+        if watch["retry_dates"]:
+            lines.append("- 预约待重试日期 " + "、".join(watch["retry_dates"]))
+        lines.append("- 预约四端一致性未核实，巡检只读，自动恢复已关闭")
+    if not lines:
+        return ""
+    if report["issues"] and report["details"].get("xiangli_outbound", {}).get("enabled") is False:
+        lines.append("- 向里造型自动出库仍按配置保持关闭")
+    title = "🔔 美管加同步巡检告警" if report["issues"] else "美管加同步巡检"
+    return "\n".join([title, *lines])
 
 
 def main() -> int:
@@ -396,9 +564,16 @@ def main() -> int:
         args.hermes_home,
         network=not args.no_network,
     )
+    try:
+        previous = load_json(status_path)
+    except (OSError, ValueError):
+        previous = {}
+    watch = report["details"]["booking_review"]
+    watch["event"] = booking_transition(watch, previous)
     atomic_write_json(status_path, report)
-    if report["status"] != "healthy" or not args.quiet_healthy:
-        print(render_report(report))
+    message = render_report(report, quiet=args.quiet_healthy)
+    if message:
+        print(message)
     return 0 if report["status"] == "healthy" else 1
 
 

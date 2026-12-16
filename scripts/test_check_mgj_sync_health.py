@@ -55,6 +55,14 @@ class HealthAuditTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
+        self.day = self.now.date().isoformat()
+        self.status = dict(status="healthy", updated_at=self.now.isoformat(), consecutive_failures=0,
+                           dates=[self.day], errors=[], pairs_expected=2, pairs_ok=2, pairs_written=2,
+                           pairs_failed=0, fetched=0, upserted=0, deleted=0, write_errors=0)
+        self.cadence = {"dates": {self.day: {"success_at": self.now.timestamp(), "retry_after": 0}}}
+        (self.hermes / "sync_bookings_status.json").write_text(json.dumps(self.status))
+        (self.hermes / "mgj_booking_cadence.json").write_text(json.dumps(self.cadence))
+
     def tearDown(self):
         self.temp.cleanup()
 
@@ -67,6 +75,94 @@ class HealthAuditTests(unittest.TestCase):
         )
         self.assertEqual(report["status"], "healthy")
         self.assertEqual(report["issues"], [])
+
+    def test_booking_read_only_success_is_not_four_way_verification(self):
+        with mock.patch.object(HEALTH, "supabase_get", side_effect=AssertionError("offline")), \
+             mock.patch.object(HEALTH, "atomic_write_json", side_effect=AssertionError("no writer")):
+            report = HEALTH.run_audit(self.repo, self.hermes, now=self.now, network=False)
+        watch = report["details"]["booking_review"]
+        self.assertEqual(watch["mode"], "read_only")
+        self.assertIs(watch["auto_recovery"], False)
+        self.assertEqual(watch["four_way"], "unverified")
+        self.assertEqual(watch["sync_check"], "completed")
+        self.assertIn("四端一致性未核实", HEALTH.render_report(report))
+        self.assertIn("2/2", HEALTH.render_report(report))
+
+    def test_booking_invalid_receipt_counts_never_pass(self):
+        for changes in ({"pairs_expected": 0}, {"pairs_expected": 1, "pairs_ok": 1, "pairs_written": 1},
+                        {"pairs_written": 1}, {"pairs_failed": 1}, {"write_errors": 1},
+                        {"consecutive_failures": "unknown"}, {"deleted": True}, {"upserted": 1},
+                        {"dates": ["wrong-day"]}, {"dates": [self.day, self.day]}, {"errors": ["unknown"]}):
+            watch = HEALTH.booking_watch(dict(self.status, **changes), self.cadence, self.now, 20)
+            self.assertIn("incomplete", watch["reasons"])
+        watch = HEALTH.booking_watch(dict(self.status, deleted=1), self.cadence, self.now, 20)
+        self.assertIn("deletion", watch["reasons"])
+
+    def test_booking_failures_redacted_and_distinct(self):
+        for error, code in (("commit_TimeoutError", "commit_unknown"), ("begin_HTTPError", "begin_unknown"),
+                            ("source_ValueError", "source_invalid"), ("source_HTTPError", "source_read"),
+                            ("source_TimeoutError", "source_network"), ("run_budget_exhausted", "budget"),
+                            ("arbitrary-private-text", "sync_failed")):
+            s = dict(self.status, status="partial", consecutive_failures=2, errors=[error])
+            watch = HEALTH.booking_watch(s, self.cadence, self.now, 20)
+            self.assertIn(code, watch["reasons"])
+            self.assertIn("repeated", watch["reasons"])
+            self.assertNotIn(error, json.dumps(watch))
+        s = dict(status="degraded", error="PermissionError", updated_at=self.now.isoformat())
+        self.assertIn("permission", HEALTH.booking_watch(s, self.cadence, self.now, 20)["reasons"])
+
+    def test_booking_cooldowns_and_future_retry(self):
+        epoch = self.now.timestamp()
+        tomorrow = (self.now.date() + dt.timedelta(days=1)).isoformat()
+        history = dict(self.cadence["dates"])
+        history[tomorrow] = {"retry_after": epoch - 1}
+        watch = HEALTH.booking_watch(self.status, {"dates": history, "cooldown_until": epoch+15}, self.now, 20)
+        self.assertEqual(watch["retry_dates"], [tomorrow])
+        self.assertEqual(watch["reasons"], ["cooldown", "date_retry"])
+        for cadence in ({}, {"dates": []}, {"dates": {self.day: {"success_at": epoch - 1201}}},
+                        {"dates": {self.day: {"success_at": epoch+1}}}, {"dates": {self.day: None}}):
+            self.assertEqual(HEALTH.booking_watch(self.status, cadence, self.now, 20)["sync_check"], "attention")
+
+    def test_booking_missing_stale_and_future_data(self):
+        for offset in (-1201, 60):
+            s = dict(self.status, updated_at=(self.now+dt.timedelta(seconds=offset)).isoformat())
+            self.assertIn("stale", HEALTH.booking_watch(s, self.cadence, self.now, 20)["reasons"])
+        path = self.hermes / "sync_bookings_status.json"
+        path.write_text("invalid-json")
+        report = HEALTH.run_audit(self.repo, self.hermes, now=self.now, network=False)
+        self.assertEqual(report["status"], "degraded")
+        self.assertIsNone(report["details"]["booking_review"]["pairs_written"])
+
+    def test_booking_cli_only_writes_health_report_and_deduplicates(self):
+        import io
+        from contextlib import redirect_stdout
+        args = ["health", "--no-network", "--repo-root", str(self.repo),
+                "--hermes-home", str(self.hermes), "--quiet-healthy"]
+        def poll(expected):
+            stream = io.StringIO()
+            with mock.patch("sys.argv", args), mock.patch.object(HEALTH, "now_local", return_value=self.now), \
+                 mock.patch.object(HEALTH, "supabase_get", side_effect=AssertionError("offline")), \
+                 redirect_stdout(stream):
+                self.assertEqual(HEALTH.main(), expected)
+            return stream.getvalue()
+        status = self.hermes / "sync_bookings_status.json"
+        cadence = self.hermes / "mgj_booking_cadence.json"
+        before = (status.read_bytes(), cadence.read_bytes())
+        self.assertIn("四端一致性未核实", poll(0))
+        self.assertEqual(poll(0), "")
+        self.assertEqual(before, (status.read_bytes(), cadence.read_bytes()))
+        status.write_text(json.dumps(dict(self.status, status="partial", errors=["commit_TimeoutError"])))
+        self.assertIn("提交结果未确认", poll(1))
+        self.assertEqual(poll(1), "")
+        runtime = self.hermes / "scripts/sync_mgj_bookings.py"
+        original = runtime.read_bytes()
+        runtime.write_text("drift")
+        self.assertIn("运行副本不一致", poll(1))
+        runtime.write_bytes(original)
+        status.write_bytes(before[0])
+        self.assertIn("同步已恢复", poll(0))
+        self.assertEqual(poll(0), "")
+        self.assertEqual((self.hermes/"mgj_sync_health_status.json").stat().st_mode & 0o777, 0o600)
 
     def test_watchdog_defaults_to_current_canonical_checkout(self):
         text = WATCH_PATH.read_text(encoding="utf-8")
