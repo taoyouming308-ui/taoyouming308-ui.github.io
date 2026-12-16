@@ -183,7 +183,7 @@
       return currentStore() === store && state.session === session && document.getElementById('month').value === month
         && !document.getElementById('trace-backdrop').classList.contains('hidden');
     }, async function (file, imageFilename) {
-      var result = await api('history_evidence_images', { store: store, evidence_id: file.id, image_filename: imageFilename || exactHistoryImageFilename(file) || undefined });
+      var result = await api('history_evidence_images', { store: store, evidence_id: file.id, preview: true, image_filename: imageFilename || exactHistoryImageFilename(file) || undefined });
       return Object.assign({}, file, result);
     });
     bindUploadButtons();

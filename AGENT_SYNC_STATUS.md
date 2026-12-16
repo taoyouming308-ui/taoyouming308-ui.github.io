@@ -1,5 +1,16 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 2026-12-16 · Finance voucher reading (App version: v702)
+
+- Current owner: Codex. Last synchronized base checked: github/main 31206ae7 (v701). Review branch only. No Pages or Edge deployment.
+- Initialize the archive reader only inside the authorized Word path. Keep unrelated account and staff session startup independent of voucher dependencies.
+- Bind the original per-cell monthly trace handlers only after non-amount cells lose their trace attributes. Keep the v472 workbench guard intact.
+- Reserve a stable viewing area for multi-photo lists. Check jumping to the final card before preceding photos finish. Zoom must retain full resolution.
+- Preserve the existing report scope, temporary link expiry, page order, library confirmation and accounting paths. Viewport reads use at most two mobile slots. The optional source panel can arrive after startup.
+- Edge keeps one verified archive up to 12 MiB for at most 30 seconds per worker. Authorize every call, including cache hits. Never cache a signed URL or an extracted photo in the worker.
+- ZYSYR_VOUCHER_PREVIEWS is off by default. Only enable after storage transformation entitlement, private signed delivery and cost review. Older Edge remains compatible. See docs/finance-release-runbook.md.
+- Run node scripts/test-voucher-reading.mjs and node scripts/test-voucher-images-mobile.cjs, verify popup and on-page fallback, then retest on physical older iOS. No store reads, uploads or accounting writes are part of this review.
+
 ## 2026-12-15 · Finance report reading and voucher photos (App version: v701)
 
 - Current owner: Codex. Last synchronized base checked: github/main 71252e3e (v700). Candidate for review.

@@ -118,13 +118,17 @@
     Observer = Observer || root.IntersectionObserver;
     var states = files.map(function () { return 'idle'; }), queue = [], running = 0;
     var smallScreen = root.innerWidth && root.innerWidth <= 900;
-    var maxConcurrent = smallScreen || (root.matchMedia && root.matchMedia('(pointer: coarse)').matches) ? 1 : 3;
+    var mobile = smallScreen || (root.matchMedia && root.matchMedia('(pointer: coarse)').matches);
+    var device = root.navigator || {}, network = device.connection || {};
+    var constrained = network.saveData || /2g/.test(network.effectiveType || '') || (device.deviceMemory && device.deviceMemory <= 2);
+    var slowTimer = 0, started = [], scrolling = false;
     var stopped = false, observer, frame = 0;
     var resolveDone, done = new Promise(function (resolve) { resolveDone = resolve; });
-    function visible(element) {
+    function visible(element, margin) {
       if (!element.getBoundingClientRect) return true;
+      if (margin == null) margin = 320;
       var rect = element.getBoundingClientRect();
-      return rect.width > 0 && rect.bottom >= -320 && rect.top <= root.innerHeight + 320;
+      return rect.width > 0 && rect.bottom > -margin && rect.top < root.innerHeight + margin;
     }
     function enqueue(index) {
       if (index < 0 || states[index] !== 'idle') return;
@@ -148,13 +152,19 @@
     function scheduleScan() {
       if (!frame && !stopped) frame = root.requestAnimationFrame(scan);
     }
+    function onScroll() {
+      if (stopped) return;
+      scrolling = true;
+      if (!observer || (mobile && running === 1)) scheduleScan();
+    }
     function disconnect() {
       if (stopped) return;
       stopped = true; queue.length = 0;
       if (observer) observer.disconnect();
       if (frame) root.cancelAnimationFrame(frame);
+      clearTimeout(slowTimer);
       if (root.removeEventListener) {
-        root.removeEventListener('scroll', scheduleScan, true);
+        root.removeEventListener('scroll', onScroll, true);
         root.removeEventListener('resize', scheduleScan);
       }
       resolveDone();
@@ -164,13 +174,24 @@
     }
     function pump() {
       if (stopped || !active()) return disconnect();
-      while (running < maxConcurrent && queue.length) {
-        var next = queue.shift();
+      clearTimeout(slowTimer); slowTimer = 0;
+      while (running < (mobile ? 2 : 3) && queue.length) {
+        // A second slot is reserved for a visible card, never for prefetch.
+        var foreground = mobile ? queue.findIndex(function (i) { return visible(elements[i], 0); }) : -1;
+        if (mobile && running) {
+          if (foreground < 0 || constrained) break;
+          var elapsed = Date.now() - started[states.indexOf('loading')];
+          if (!scrolling && elapsed < 240) {
+            slowTimer = setTimeout(pump, 240 - elapsed);
+            break;
+          }
+        }
+        var next = queue.splice(Math.max(0, foreground), 1)[0];
         // The previous photo can push a queued placeholder far below the fold.
         if (!visible(elements[next])) { states[next] = 'idle'; continue; }
         if (observer) observer.unobserve(elements[next]);
         (function (index) {
-          running++; states[index] = 'loading';
+          running++; states[index] = 'loading'; started[index] = Date.now(); scrolling = false;
           Promise.resolve().then(function () {
             if (!stopped && active()) return load(files[index], index);
           })
@@ -193,9 +214,9 @@
         elements.forEach(function (element) { observer.observe(element); });
       } catch (_) { if (observer) observer.disconnect(); observer = null; }
     }
-    if (!observer && root.addEventListener) {
-      root.addEventListener('scroll', scheduleScan, true);
-      root.addEventListener('resize', scheduleScan);
+    if (root.addEventListener && root.requestAnimationFrame) {
+      if (mobile || !observer) root.addEventListener('scroll', onScroll, true);
+      if (!observer) root.addEventListener('resize', scheduleScan);
     }
     if (root.requestAnimationFrame) scheduleScan();
     else if (!observer) scan();
