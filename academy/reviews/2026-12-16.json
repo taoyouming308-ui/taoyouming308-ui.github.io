@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "status": "approved",
+  "reviewedBy": "ChatGPT（本轮AI来源、内容、版权与隐私审校；非独立人工审稿或真人化学安全批准）",
+  "reviewedAt": "2026-12-16T00:22:00Z",
+  "approvalReference": "本轮核对PubMed 29799809、17919197及Wiley 2007-10-04摘要，检索近七日资料；模拟案例、原创SVG、无真实顾客资料，明确证据限制；精确内容及素材SHA256绑定。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "2018年3—4月 J Cosmet Sci 69(2):121–130；原始微束小角X射线散射实验，作者具有企业研发背景；本轮核对PubMed摘要。 在该实验中，保持弯形的烫发凸凹两侧中间丝取向存在差异，而松卷样本差异不明显；提示卷形与微结构取向相关。 不能从照片推断中间丝取向或二硫键比例；不能证明增加张力、温度或药力可防止掉卷。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "2007年10月4日在线；Int J Dermatol 46 Suppl 1:7–10；天然直至卷发多尺度比较研究，含电镜，全部作者为企业研究人员；核对PubMed及Wiley摘要。 天然弯形与皮质不对称分布、宏原纤维排列及截面旋转有关。 天然卷的形成不等同于化学烫发；不能根据截面或天然卷给出统一排杠、药剂配方。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "principle",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，无第三方图像或真实顾客资料"
+    },
+    {
+      "id": "technical",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，无第三方图像或真实顾客资料"
+    },
+    {
+      "id": "aesthetic",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，无第三方图像或真实顾客资料"
+    }
+  ],
+  "contentSha256": "91578a463d05707a747081cb39c73456aab4d591080d674893d9ffaf03a0ff92",
+  "assetSha256": {
+    "assets/2026-12-16/figure1.svg": "ac1c66644548ad5db192bbd6f6049e56b3d616511f5f2dd7f3a0168a4d9512aa",
+    "assets/2026-12-16/figure2.svg": "77859733d49b18829d659897aa71f8c107a48335d03c2a09d55757acb52f451a",
+    "assets/2026-12-16/figure3.svg": "b620a85500581c7a15760c2658a85ccb0d41c8faf5f0c269ffcf813c48089dd0"
+  }
+}
