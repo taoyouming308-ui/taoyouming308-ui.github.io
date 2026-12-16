@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "status": "approved",
+  "reviewedBy": "ChatGPT — 本轮内容、科研公开摘要、版权与隐私核验（AI编辑角色）",
+  "reviewedAt": "2026-12-15T01:26:05.338Z",
+  "approvalReference": "用户已授权日更内容审核后正常发布；本轮实际核对上述出版页面及公开摘要，区分实验与教学推演，逐项审查原创SVG和无真人资料，绑定精确内容与素材SHA256；非人工或独立科研同行评审。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "Wiley原始研究页面与PubMed摘要相互核对；2025年4月卷47(2)270–280。动态水蒸气吸附比较原生、热造型、漂发及分离毛鳞片和皮质；模型考虑膨润和样品质量。产业研究背景，离体实验。；已对照本课结论及限制。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "PubMed与SAGE摘要核对，2003年7月，Biorheology 40(4):431–439；不同湿度下弯曲松弛试验及模型预测。；已对照本课结论及限制。"
+    },
+    {
+      "id": "s3",
+      "verified": true,
+      "basis": "Wiley公开研究摘要，原文载IFSCC Magazine 2007年10(4):317–320，2008年摘要转载；Manchester大学书目交叉核对。温度相关吸脱湿等温线、扩散与滞后。；已对照本课结论及限制。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮以基础SVG几何路径及中文标签绘制，无第三方图片或真人资料。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮以基础SVG几何路径及中文标签绘制，无第三方图片或真人资料。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮以基础SVG几何路径及中文标签绘制，无第三方图片或真人资料。"
+    }
+  ],
+  "contentSha256": "c035b48e6deb2412545d8cd5e3fcb18da646567345009a4b267b84cde6b967ba",
+  "assetSha256": {
+    "assets/2026-12-15/figure1.svg": "f5ec67551dcb22c6bab1c16668424baa339aea2d123fa08321b8b972de800e84",
+    "assets/2026-12-15/figure2.svg": "bba10a5233e2e815c8f2f5d300757116587589f126cf6cbda520212b57f6ecd4",
+    "assets/2026-12-15/figure3.svg": "be18bef072cbe441bb1d3dfa0ae495feb9cb7724a75da3653072ad89c50986b0"
+  }
+}
