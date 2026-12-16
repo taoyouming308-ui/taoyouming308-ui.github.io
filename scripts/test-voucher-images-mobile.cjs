@@ -128,6 +128,54 @@ async function run(engine) {
     assert.deepEqual(result, { width: 3600, blob: true, size: result.size, onError: '1 / 2', after: '2 / 2',
       released: true, pages: ['image2.jpeg', 'image2.jpeg', 'image1.jpeg'], clean: true });
     assert.ok(result.size < 4096, 'large image bytes stay out of the rendered markup');
+    const photoStart = requests.length;
+    await page.evaluate(async () => {
+      fixture.textContent = '';
+      await monthlyVoucherView.fileView({
+        filename: 'original.jpg', file_url: location.origin + '/test-photo/full',
+        preview_url: location.origin + '/test-photo/small'
+      },fixture,()=>{});
+    });
+    assert.deepEqual(requests.slice(photoStart), ['/test-photo/small'], 'do not fetch the original until zoom');
+    await page.locator('main [data-zoom][data-preview]').tap();
+    await page.locator('.voucher-zoom-dialog img[src$="/full"]').waitFor();
+    await page.locator('.voucher-zoom-dialog button').tap();
+    await page.locator('main [data-zoom]:not([data-preview]) img[src$="/full"]').waitFor();
+    assert.deepEqual(requests.slice(photoStart), ['/test-photo/small','/test-photo/full']);
+    await page.evaluate(async () => {
+      await monthlyVoucherView.fileView({
+        filename: 'original.jpg', file_url: location.origin + '/test-photo/recover',
+        preview_url: location.origin + '/test-photo/broken'
+      },fixture,()=>{});
+    });
+    await page.locator('main [data-zoom]:enabled img[src$="/recover"]').waitFor();
+    const priority = await page.evaluate(async () => {
+      ZysyrVoucherImages.release(fixture);
+      fixture.textContent = '';
+      const calls = [];
+      let unlock;
+      const hold = new Promise(resolve => { unlock = resolve; });
+      const files = Array.from({length:8}, (_,id)=>({id, filename:'test.jpg'}));
+      fixture.scrollTop = 0;
+      monthlyVoucherView.loadCards(files,fixture,fixture,()=>true,async item=>{
+        calls.push(item.id);
+        if (item.id === 0) await hold;
+        return {...item,file_url:location.origin + '/test-photo/peek-' + item.id};
+      });
+      await new Promise(resolve=>setTimeout(resolve,70));
+      fixture.scrollTop = fixture.scrollHeight;
+      await new Promise(resolve=>setTimeout(resolve,350));
+      const started = calls.slice();
+      monthlyVoucherView.cancelCards(fixture);
+      unlock();
+      await new Promise(resolve=>setTimeout(resolve,50));
+      return {started, after:calls, stale:fixture.querySelectorAll('img').length};
+    });
+    assert.equal(priority.started[0],0);
+    assert.ok(priority.started.some(i=>i>=6),'a stalled photo cannot block the new viewport');
+    assert.ok(!priority.started.includes(3),'skip intermediate originals');
+    assert.deepEqual(priority.after,priority.started);
+    assert.equal(priority.stale,0);
     assert.deepEqual(errors, []);
     console.log(engine.name(), 'mobile voucher tests passed', { initial, ...result });
   } finally { await browser.close(); }

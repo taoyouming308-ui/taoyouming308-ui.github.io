@@ -35,6 +35,23 @@
 - Default reasoning favors a compact bob with controlled temple-to-occipital support over copying a fully flattened chin-length reference. It documents A's immediate reference similarity, B's proportion/maintenance tradeoff, uniform-on switch conditions and natural-fall/ear-tuck/three-minute-dry stop signals. No haircut, uniform trial, home reproducibility or twelve-week result is claimed as performed or proven; no user score is invented.
 - Restricted files remain untouched: no App/runtime/version, retired academy feed or entry, calculator, customer, finance, database/backend, login/permissions, business synchronization, scheduler or automation changes. Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback are mandatory before reporting synchronization.
 
+## 2026-12-16 · 预约只读巡检 (App version: v702)
+
+- Current owner 为 Codex。Last synchronized base checked 为 github/main c774a173。
+- 在已有健康巡检中读取预约任务的状态和日期记录，校验本轮写入覆盖范围、时间、失败及冷却。相同预约提示去重，保留巡检失败返回值和其他任务的告警。
+- 仅发布 check_mgj_sync_health.py。四端一致性保持未核实，自动恢复关闭。合并后只替换巡检脚本，按原调度自然运行后检查报告，不安装整套运行文件。
+
+## 2026-12-16 · Finance voucher reading (App version: v702)
+
+- Current owner: Codex. Last synchronized base checked: github/main 31206ae7 (v701). Review branch only. No Pages or Edge deployment.
+- Initialize the archive reader only inside the authorized Word path. Keep unrelated account and staff session startup independent of voucher dependencies.
+- Bind the original per-cell monthly trace handlers only after non-amount cells lose their trace attributes. Keep the v472 workbench guard intact.
+- Reserve a stable viewing area for multi-photo lists. Check jumping to the final card before preceding photos finish. Zoom must retain full resolution.
+- Preserve the existing report scope, temporary link expiry, page order, library confirmation and accounting paths. Viewport reads use at most two mobile slots. The optional source panel can arrive after startup.
+- Edge keeps one verified archive up to 12 MiB for at most 30 seconds per worker. Authorize every call, including cache hits. Never cache a signed URL or an extracted photo in the worker.
+- ZYSYR_VOUCHER_PREVIEWS is off by default. Only enable after storage transformation entitlement, private signed delivery and cost review. Older Edge remains compatible. See docs/finance-release-runbook.md.
+- Run node scripts/test-voucher-reading.mjs and node scripts/test-voucher-images-mobile.cjs, verify popup and on-page fallback, then retest on physical older iOS. No store reads, uploads or accounting writes are part of this review.
+
 ## 2026-12-15 · Finance report reading and voucher photos (App version: v701)
 
 - Current owner: Codex. Last synchronized base checked: github/main 71252e3e (v700). Candidate for review.
