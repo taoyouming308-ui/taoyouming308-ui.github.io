@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-17",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "fb308e9189f5cd87d8dbf29020acb0089ba601a4",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured face, skull or shoulder proportions, zonal diameter or density, wet-to-dry behavior, nape growth, home reproducibility, reference compatibility, or that the proposed bob has been performed and maintained for ten weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional three-person mixed-reference versus current natural-texture and ten-week-maintenance case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All sixty-three prepared feed objects remain preserved; one unique stable December 17 ID is appended",
+      "Visible current outline relationships are separated from fictional zonal texture, work pattern, time budgets, maintenance interval and undisplayed reference images",
+      "A/B benefits, costs, priorities, live checks, stop conditions and switch signals are explicit; no haircut or ten-week result is presented as completed",
+      "Generated mobile WebP shows one consistent fictional adult in three current-state views with complete head, hair baseline, neck and shoulders; it does not show the three undisplayed references or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual face, skull and shoulder dimensions, zonal diameter, density, bend type, nape direction and shrinkage are not established by the image; case-only settings require live verification",
+      "Reference ranking, clip simulation, wet-to-dry checks and ten-minute fall can guide choice but cannot prove home reproducibility or ten-week stability",
+      "Preparer audit is not independent scientific, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-17-mixed-reference-structural-anchor.webp",
+    "sha256": "034cc2fce790569f053e287fde4b52035c573dd126b9ac7880d17a5e3ecbe7ba",
+    "dimensions": "1774x887",
+    "bytes": 118506,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "a29bbe8cb543bb8bb711ea1fa4879b6fc4a8ba775c6a33584d6dd097d6798952",
+    "caseCanonicalSha256": "4fd5ae0599e8da57fb0699e2174c76c54f3e470bf148557586058f89712b0cc2"
+  },
+  "localChecks": {
+    "content": "build/check, test-aesthetic-daily (64 cases), aesthetic-system, study, study-Edge and 11 coach endpoint tests passed; version, release-integrity, agent-handoff and app smoke checks also passed",
+    "browser": "not runnable locally: the pinned Playwright Chromium executable is absent; exact protected CI daily, study, admin and related browser gates remain mandatory",
+    "sql": "not runnable locally: Docker availability not assumed; exact protected CI PostgreSQL 17 gate remains mandatory",
+    "protectedCI": "the preceding head stopped at four existing customer-history ResumeInvalid errors; this exact new head requires a fresh complete protected run and no bypass"
+  }
+}
