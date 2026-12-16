@@ -1,5 +1,11 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 2026-12-16 · 预约只读巡检 (App version: v701)
+
+- Current owner 为 Codex。Last synchronized base checked 为 github/main 31206ae7。
+- 在已有健康巡检中读取预约任务的状态和日期记录，校验本轮写入覆盖范围、时间、失败及冷却。相同预约提示去重，保留巡检失败返回值和其他任务的告警。
+- 仅发布 check_mgj_sync_health.py。四端一致性保持未核实，自动恢复关闭。合并后只替换巡检脚本，按原调度自然运行后检查报告，不安装整套运行文件。
+
 ## 2026-12-15 · Finance report reading and voucher photos (App version: v701)
 
 - Current owner: Codex. Last synchronized base checked: github/main 71252e3e (v700). Candidate for review.
