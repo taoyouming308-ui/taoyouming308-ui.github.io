@@ -1,5 +1,11 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 2026-12-18 · 作品灵感分类和历史浏览 (App version: v703)
+
+- Current owner: Codex. Last synchronized base checked: github/main fb308e91 (v702).
+- 使用作品灵感原有分类与双列展示。读取已通过的作品，每批 100 张，按编号从新到旧浏览。保留首页轮播及普通员工提审流程。
+- 外部参考在详情中标明 Pinterest 原帖。每日索引只用于同日限量、跨日去重，无图片文件、无客户信息。已应用的独立增量迁移不重复执行。未更改原图库表和权限。
+
 ## 2026-12-16 · 预约只读巡检 (App version: v702)
 
 - Current owner 为 Codex。Last synchronized base checked 为 github/main c774a173。
