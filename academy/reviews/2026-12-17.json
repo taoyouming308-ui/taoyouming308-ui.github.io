@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "status": "approved",
+  "reviewedBy": "ChatGPT（本轮AI来源、内容、版权与隐私审校；非独立人工审稿或真人化学安全批准）",
+  "reviewedAt": "2026-12-17T00:43:44.424Z",
+  "approvalReference": "本轮检索近七日公开研究并核对PubMed 35780570和J-STAGE 10.4188/jte.61.41原始摘要、发表日期及证据限制；模拟教学案例、原创静态SVG，无真实顾客资料；精确内容和素材SHA256绑定。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "2022年6月28日在线，9月刊载，J Mech Behav Biomed Mater 133:105346。原始单丝弯曲、拉伸、纳米压痕与模型研究；公开摘要核验，模型估计而非直接逐层测力。 在该研究模型中，毛鳞片承担约35%弯曲负荷，拉伸时皮质承担超过90%负荷；两类载荷的分担不同。 不能把这些比例当作所有发质的固定数值，不能由拉伸表现推导弯曲支撑、还原百分比或真人热烫安全参数。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "Journal of Textile Engineering 61(4):41–47；原始离体毛束研究，核对J-STAGE摘要；单一供者399根未经化学处理的头发，作者含产业研究人员。 在该毛束中，单丝横截面积与同位置弯曲刚度未见相关，截面惯性矩与刚度仅弱相关；不同材料弹性可能解释差异。 不能推广到所有人、漂烫发或全头发型，不能据发径、手感推断固定药力。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "principle",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，未使用第三方图片或真人顾客资料"
+    },
+    {
+      "id": "technical",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，未使用第三方图片或真人顾客资料"
+    },
+    {
+      "id": "aesthetic",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，未使用第三方图片或真人顾客资料"
+    }
+  ],
+  "contentSha256": "495a038c4858c2fb4dd300e0a0a8c4c5dbc1b7d6fe9af38fc7f7307898688f11",
+  "assetSha256": {
+    "assets/2026-12-17/figure1.svg": "ee42247aa1ed2a1714703da0441aac679750f77c2b4c2b7aa43cfcc528b739c4",
+    "assets/2026-12-17/figure2.svg": "539ef445326b9304dc3c8478ad41776355f4cd422742e52fa3c02600381b5ba2",
+    "assets/2026-12-17/figure3.svg": "2195ae85e5a4a5c02adc632328a7490dc929338745c6a1730ea3f9e62a60d9ab"
+  }
+}
