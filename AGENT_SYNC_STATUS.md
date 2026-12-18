@@ -1,46 +1,35 @@
-<!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+<!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->\n\n## 2026-12-18 · 发型审美训练 12–18 日内容候选 (App version: v707 unchanged)
 
-## 2026-12-17 · Aesthetic training: mixed reference views and one structural anchor (App version: v702 unchanged)
+- Current owner: Codex. Last synchronized base checked: github/main 17e251d0 (v707). Content-only protected PR; no App code, business data, permissions, database, login or synchronization changes.
+- Preserve and publish the seven unique stable cases `aesthetic-2026-12-12` through `aesthetic-2026-12-18`. The December 18 case separates visible current outline from fictional low bidirectional nape growth, collar use, styling budget and ten-week maintenance, with six conditional answers and five unscored recaps.
+- Original AI-generated fictional images and corresponding feed objects must remain in the same commit. Local content, study, Edge, coach, version, integrity and smoke checks passed; local pinned Chromium is absent, so exact-head protected browser, PostgreSQL and complete shared publication gates remain mandatory. Do not merge or claim App synchronization until all required checks, Pages deployment and exact live feed/image readback succeed.\n\n
 
-- Current owner: Codex content publisher. Latest protected `github/main` is `fb308e91`/v702; preserve all sixty-three prepared cases through December 16 and append only unique stable ID `aesthetic-2026-12-17`.
-- The new case trains a front/side/back reference set taken from three different people against a softly elongated face, existing crown height, short-to-medium neck, fine low-support top/temples, coarse dense 2B nape, shoulder collision, five-minute/no-iron styling and a ten-week interval. It includes one original AI-generated fictional current-state triptych WebP, five explicit conditions, one core A/B question, six conditional reference answers and five unscored recaps.
-- Scope remains the aesthetic feed, generated compact current lesson and per-lesson file, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
-- The preceding exact-head protected run failed only at four existing customer-history backlog tests raising `ResumeInvalid`; content-specific, browser, finance, sync and handoff checks passed. Do not bypass or merge. This exact new head requires a fresh protected run, normal merge, Pages success and exact live feed/image/App readback before claiming synchronization.
+## 停用月报股东确认 (App version: v707)
 
-## 2026-12-16 · Aesthetic training: dual-state asymmetric bixie (App version: v701 unchanged)
+- Current owner: Codex. Last synchronized base checked: github/main 117774a (v706). Release requires both Pages and operations-api.
+- 停止员工端待办及报表端提交、确认和已阅写入，保留原授权报表查看和历史记录。无迁移、无业务数据回填。旧静态脚本只供旧版本加载，新版本不引用。
+- 模拟接口、手机和桌面浏览器尺寸、权限撤回、隔离库历史保护检查通过。回滚：恢复发布前核对过的函数包，前端按更高版本恢复，不修改历史记录。
 
-- Current owner: Codex content publisher. Latest protected `github/main` remains `31206ae7`/v701; preserve all sixty-two prepared cases through December 15 and append only unique stable ID `aesthetic-2026-12-16`.
-- The new case trains a strongly asymmetric straight bixie reference against asymmetric 2A/2C natural response, fine temples, coarse dense nape, five-day natural-curl use, two weekly blowouts, two maintenance budgets and an eight-to-ten-week interval. It includes one original AI-generated fictional current-state triptych WebP, five explicit conditions, one core A/B question, six conditional reference answers and five unscored recaps.
-- Scope remains the aesthetic feed, generated compact current lesson and per-lesson file, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
-- The preceding exact-head protected run failed only at four existing customer-history backlog tests raising `ResumeInvalid`; content-specific checks passed. Do not bypass or merge. A new exact-head protected run, normal merge, Pages success and exact live feed/image/App readback remain mandatory before claiming synchronization.
+## 作品大图居中 (App version: v706)
 
-## 2026-12-15 · Aesthetic training: glass bob, mixed wave, old lightened ends and frequent swimming (App version: v701 unchanged)
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate, not published.
+- 仅调整作品大图布局和打开时的滚动位置。WebKit 和 Chromium 模拟 393×852 居中、375×600 滚动及重新打开检查通过。
 
-- Current owner: Codex content publisher. Latest protected `github/main` is `31206ae7`/v701; preserve all sixty-one prepared cases through December 14 and append only unique stable ID `aesthetic-2026-12-15`.
-- The new case trains a chin-length mirror-straight glass-bob reference against a compact neck/jaw relationship, fine straighter surface, coarse 2B nape, porous old-lightened ends, three weekly swim-cap cycles, four-minute/no-iron styling and a ten-to-twelve-week interval. It includes one original AI-generated fictional current-state triptych WebP, five explicit conditions, one core A/B question, six conditional reference answers and five unscored recaps.
-- Scope remains the aesthetic feed, generated compact current lesson and per-lesson file, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
-- Local content/protocol/version checks passed. The pinned Chromium executable and Docker are absent locally, so browser and PostgreSQL gates must run in trusted protected CI. Normal merge, Pages success and exact live feed/image/App readback remain mandatory before claiming synchronization; no prior unrelated gate failure may be bypassed.
+## 作品灵感灰白底 (App version: v705)
 
-## 2026-12-14 · Aesthetic training: mixed texture, light wolf cut and workday low tie (App version: v699 unchanged)
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate on top of unpublished v704.
+- 作品页和大图切换为浅色，保留分析卡隐藏。Chromium、WebKit 手机尺寸模拟检查底色、标题、筛选、原帖链接、重新打开和返回首页样式复位通过。未发布。
 
-- Current owner: Codex content publisher. Rebased the existing focused candidate onto protected `github/main` `a3e8a558`/v699; preserve all sixty prepared cases through December 13 and append only unique stable ID `aesthetic-2026-12-14`.
-- The new case trains a high-layer light wolf-cut reference against a broad-head/narrow-shoulder visual relationship, fine straight low-support surface, coarse irregular S-bend underlayer, five-day work low tie, three-minute/no-iron styling and a ten-to-twelve-week interval. It includes one original AI-generated fictional current-state triptych WebP, five explicit conditions, one core A/B question, six conditional reference answers and five unscored recaps.
-- Scope remains the aesthetic feed, compact current-lesson index, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
-- Existing focused PR #215 is being revalidated on v699 because the preceding exact-head run stopped at four customer-history `ResumeInvalid` errors. Do not bypass or merge unless the new exact-head protected run is fully successful. Pages and exact live feed/image/App readback remain mandatory before claiming synchronization.
+## 作品灵感大图精简 (App version: v704)
 
-## 2026-12-13 · Aesthetic training: slick-back reference, mature hairline boundary and no-product routine (App version: v699 unchanged)
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate.
+- 仅在作品灵感大图隐藏分析卡，不修改作品、分类、原帖链接或业务数据。Chromium 和 WebKit 模拟手机宽度检查标题、返回、再次打开和原帖链接通过；分页、前台读取、版本和缓存检查通过。未发布。
 
-- Current owner: Codex content publisher. Rebased the focused content candidate onto protected `github/main` `c581e0e7`/v698 after v696–v698 advanced the App; start version/integrity/handoff gates and the December 13 recovery archive completed before edits. Preserve all fifty-nine prepared cases through December 12 and append only unique stable ID `aesthetic-2026-12-13`.
-- Scope is content-only: one original AI-generated fictional current-state four-view WebP, five explicit condition groups, one A/B direction question, six conditional reference-answer sections and five unscored recap fields. The case separates visible face/hairline/outline relationships from fictional three-year stability, zonal texture, presentation routine, no-product constraint and maintenance interval; it makes no hair-loss diagnosis.
-- Default reasoning favors partial forehead exposure with diagonal mixed direction and low-to-mid side support over copying a fully slicked-back, high-short-sided reference. It documents A's reference similarity, B's natural-variation cost, wet/dry and customer-priority switch conditions, two-minute dry/hat recovery/eight-to-ten-week stop signals, and medical-referral boundaries for reported recent change. No haircut, hairline assessment, home reproducibility or long-term result is claimed as performed or proven; no user score is invented.
-- Restricted files remain untouched: no App/runtime/version, retired academy feed or entry, calculator, customer, finance, database/backend, login/permissions, business synchronization, scheduler or automation changes. Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory before reporting synchronization; the earlier unrelated customer-history `ResumeInvalid` failure is rechecked only through the latest-main protected gate and is not bypassed or repaired in this content task.
+## 2026-12-18 · 作品灵感分类和历史浏览 (App version: v703)
 
-## 2026-12-12 · Aesthetic training: visual head size, broad uniform shoulders and close-fitting bob (App version: v699 unchanged)
-
-- Current owner: Codex content publisher. Fresh focused worktree from protected `github/main` `0b8a4d6a`/v695; start version/integrity/handoff gates and the December 12 recovery archive completed before edits. Preserve all fifty-eight published cases through December 5 and append only unique stable ID `aesthetic-2026-12-12`.
-- Scope is content-only: one original AI-generated fictional current-state four-view WebP, five explicit condition groups, one A/B proportion question, six conditional reference-answer sections and five unscored recap fields. The case separates visible relative head-neck-shoulder silhouette from fictional zonal texture, structured uniform, ear-tuck routine and maintenance conditions.
-- Default reasoning favors a compact bob with controlled temple-to-occipital support over copying a fully flattened chin-length reference. It documents A's immediate reference similarity, B's proportion/maintenance tradeoff, uniform-on switch conditions and natural-fall/ear-tuck/three-minute-dry stop signals. No haircut, uniform trial, home reproducibility or twelve-week result is claimed as performed or proven; no user score is invented.
-- Restricted files remain untouched: no App/runtime/version, retired academy feed or entry, calculator, customer, finance, database/backend, login/permissions, business synchronization, scheduler or automation changes. Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback are mandatory before reporting synchronization.
+- Current owner: Codex. Last synchronized base checked: github/main fb308e91 (v702).
+- 使用作品灵感原有分类与双列展示。读取已通过的作品，每批 100 张，按编号从新到旧浏览。保留首页轮播及普通员工提审流程。
+- 外部参考在详情中标明 Pinterest 原帖。每日索引只用于同日限量、跨日去重，无图片文件、无客户信息。已应用的独立增量迁移不重复执行。未更改原图库表和权限。
 
 ## 2026-12-16 · 预约只读巡检 (App version: v702)
 

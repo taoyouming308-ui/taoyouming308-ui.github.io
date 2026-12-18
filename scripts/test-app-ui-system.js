@@ -16,7 +16,10 @@ const styleEnd = app.indexOf('</style>', styleStart);
 const styles = app.slice(styleStart, styleEnd);
 
 assert(styleStart >= 0 && styleEnd > styleStart, 'shared minimal design system is missing');
-assert(app.includes('class="page-intro page-intro-light"') && app.includes('class="page-intro page-intro-dark"'), 'plan and showcase page headers are not unified');
+for (const tab of ['plans', 'showcase']) {
+  const section = app.split('id="tab-' + tab + '"')[1]?.split('</section>')[0];
+  assert(section?.includes('class="page-intro page-intro-light"'), tab + ' light page header missing');
+}
 assert(app.includes("openHomeDrawerFeature('showcase')"), 'showcase is missing from the main workbench menu');
 assert(app.includes('技术，是一切发型设计的基础。') && app.includes('我们用专业技术，让每一次设计都更稳定、更适合、更有品质。'), 'full brand culture copy is missing from the home page');
 assert(styles.includes('font-size:35px') && styles.includes('font-size:33px'), 'home brand title size is not protected');

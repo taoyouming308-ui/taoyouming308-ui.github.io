@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-18",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "17e251d065cc44c184a335e670c3759153efd040",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured face, skull, neck or shoulder proportions, nape hairline height or direction, zonal diameter or density, wet-to-dry behavior, home reproducibility, reference compatibility, or that the proposed haircut has been performed and maintained for ten weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional high-nape reference versus low bidirectional nape growth and ten-week-maintenance case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All sixty-four prepared feed objects remain preserved; one unique stable December 18 ID is appended",
+      "Visible current outline relationships are separated from fictional nape growth, zonal texture, collar use, styling budget, maintenance interval and undisplayed reference image",
+      "A/B benefits, costs, priorities, live checks, stop conditions and switch signals are explicit; no haircut or ten-week result is presented as completed",
+      "Generated mobile WebP shows one consistent fictional adult in three current-state views with complete head, haircut baseline, neck and shoulders; it does not show the undisplayed reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual face, skull, neck and shoulder dimensions, nape hairline, growth direction, diameter, density and shrinkage are not established by the image; case-only settings require live verification",
+      "Clip simulation, wet-to-dry checks, collar testing and growth checkpoints can guide choice but cannot prove home reproducibility or ten-week stability",
+      "Preparer audit is not independent scientific, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-18-low-nape-growth-maintenance.webp",
+    "sha256": "f4257a68979c6a396612986add260d0f3b69848976501fe05bedbbdd629481ef",
+    "dimensions": "1774x887",
+    "bytes": 109476,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "b3e6a1377e1364528955742ec25cc0aa201ee1d1206d7c86b791aff471002d1d",
+    "caseCanonicalSha256": "ff3fbbcff08fb232ec8aac23e14d1d0c1a1031b197fece061801f06cc7079512"
+  },
+  "localChecks": {
+    "content": "build/check, test-aesthetic-daily (65 cases), aesthetic-system, study, study-Edge and 11 coach endpoint tests passed; local version, release-integrity, agent-handoff and app smoke checks also passed on the content worktree",
+    "browser": "not runnable locally: the pinned Playwright Chromium executable is absent; exact protected CI daily, study, admin and related browser gates remain mandatory",
+    "sql": "not runnable locally: Docker availability not assumed; exact protected CI PostgreSQL gate remains mandatory",
+    "protectedCI": "fresh exact-head run required after rebasing the content branch onto latest main; no bypass"
+  }
+}

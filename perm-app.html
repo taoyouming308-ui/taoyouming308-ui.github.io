@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-version="702" data-read-sync-rollout="default-on">
+<html lang="zh-CN" data-version="707" data-read-sync-rollout="default-on">
 <head>
 <meta charset="UTF-8">
 <link rel="preconnect" href="https://pdssrmpeiuwvxzsgschm.supabase.co" crossorigin>
 <link rel="preload" as="image" fetchpriority="high" href="https://taoyouming308-ui.github.io/img/showcase_45_%E7%9F%AD%E5%8F%91_2026-06-14T09-25-44.jpg">
-<link rel="preload" as="script" href="data-read-client.js?v=702">
-<link rel="preload" as="script" href="scoped-read-codec.js?v=702">
-<link rel="preload" as="script" href="scoped-read-sync.js?v=702">
-<link rel="preload" as="script" href="studio-navigation.js?v=702">
-<link rel="preload" as="script" href="app-shell-client.js?v=702">
-<link rel="preload" as="style" href="perm-academy.css?v=702">
+<link rel="preload" as="script" href="data-read-client.js?v=707">
+<link rel="preload" as="script" href="scoped-read-codec.js?v=707">
+<link rel="preload" as="script" href="scoped-read-sync.js?v=707">
+<link rel="preload" as="script" href="studio-navigation.js?v=707">
+<link rel="preload" as="script" href="app-shell-client.js?v=707">
+<link rel="preload" as="style" href="perm-academy.css?v=707">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f3f2ed">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1074,8 +1074,8 @@ body {
   body.hair-modal-open{background:var(--soft-app-page)!important}
   body.hair-modal-open #hair-analysis-modal{background:var(--soft-app-page)}
 </style>
-<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=702" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
-<link rel="stylesheet" href="customer-design-archive.css?v=702" media="print" onload="this.media='all'">
+<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=707" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
+<link rel="stylesheet" href="customer-design-archive.css?v=707" media="print" onload="this.media='all'">
 </head>
 <body>
 <!-- Visible before any startup dependency; no account or business data is stored here. -->
@@ -1517,14 +1517,18 @@ body {
       .upload-page .up-btn:disabled { opacity:0.4; }
       .upload-page .up-msg { text-align:center;font-size:14px;padding:20px;color:var(--accent); }
       /* 灯箱 */
-      .lightbox { position:fixed; top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:9999;overflow-y:auto;display:none; }
-      .lightbox.show { display:block; }
-      .lightbox .back-btn { position:fixed; top:max(16px, env(safe-area-inset-top));left:16px;width:48px;height:48px;border:none;background:transparent;color:#fff;font-size:28px;cursor:pointer;z-index:10030;border-radius:50%;display:flex;align-items:center;justify-content:center; }
-      .lightbox .back-btn:active { background:rgba(255,255,255,0.2); }
-      .lightbox .lb-content { padding:40px 16px 40px; max-width:480px; margin:0 auto; }
+      .lightbox { position:fixed; top:0;left:0;width:100%;height:100%;background:var(--gallery-paper);z-index:9999;overflow-y:auto;display:none; }
+      .lightbox.show { display:flex; flex-direction:column; }
+      .lightbox .back-btn { position:fixed; top:max(16px, env(safe-area-inset-top));left:16px;width:48px;height:48px;border:none;background:var(--gallery-paper);color:var(--ui-ink);font-size:28px;cursor:pointer;z-index:10030;border-radius:50%;display:flex;align-items:center;justify-content:center; }
+      .lightbox .back-btn:active { background:var(--ui-line); }
+      .lightbox .lb-content {
+        /* 有余量时整组居中，长图从顶部开始滚动。 */
+        flex:none; width:100%; max-width:480px; margin:auto;
+        padding:calc(max(20px, env(safe-area-inset-top, 0px)) + 52px) 16px calc(72px + env(safe-area-inset-bottom, 0px));
+      }
     </style>
 
-    <header class="page-intro page-intro-dark">
+    <header class="page-intro page-intro-light">
       <span class="page-kicker">WORK / SELECTED</span>
       <h2>作品灵感</h2>
       <p>从真实作品中找到下一次设计方向。</p>
@@ -1546,6 +1550,7 @@ body {
 
     <!-- 缩略图网格 -->
     <div class="thumb-grid" id="thumb-grid"></div>
+    <button type="button" class="filter-btn" id="showcase-more" hidden>查看更多作品</button>
 
     <!-- 灯箱 -->
     <div class="lightbox" id="lightbox">
@@ -1602,6 +1607,8 @@ body {
           var img = document.createElement('img');
           img.loading = 'lazy';
           img.decoding = 'async';
+          img.alt = item.title || '发型参考';
+          if (item.pin) img.referrerPolicy = 'no-referrer';
           img.src = item.img || '';
           var label = document.createElement('div');
           label.className = 'thumb-label';
@@ -1624,6 +1631,7 @@ body {
         if (!item.html && item.detail) item.html = item.detail();
         content.innerHTML = item.html;
         lb.classList.add('show');
+        lb.scrollTop = 0;
         document.body.style.overflow = 'hidden';
       };
       window.closeLightbox = function() {
@@ -1636,8 +1644,9 @@ body {
       });
 
       // 筛选按钮
-      var btns = document.querySelectorAll('#tab-showcase .filter-btn');
+      var btns = document.querySelectorAll('#tab-showcase .filter-nav .filter-btn');
       var activeFilter = 'all';
+      document.getElementById('showcase-more').addEventListener('click', function(){ loadShowcase(true); });
       btns.forEach(function(b){
         b.addEventListener('click', function(){
           btns.forEach(function(x){ x.classList.remove('on'); });
@@ -1666,17 +1675,35 @@ body {
       '漂发发色':'潮流个性 · 色彩鲜明 | 适合追求前卫风格的客人'
     };
     window._lastShowcaseSig = window._lastShowcaseSig || '';
-    var galleryRead = null;
-    function loadShowcase() {
+    var galleryRead = null, galleryRows = [];
+    function loadShowcase(older) {
       if (galleryRead) return galleryRead;
-      galleryRead = fetch(SUPABASE_URL + '/rest/v1/showcase_images?select=id,image_url,category,uploaded_by,ai_analysis,status&status=eq.approved&order=created_at.asc&limit=100', {
+      var more = document.getElementById('showcase-more');
+      var last = galleryRows[galleryRows.length - 1];
+      var before = older && last ? last.id : null;
+      if (before != null && !Number.isSafeInteger(before)) return;
+      more.disabled = true;
+      var path = '/rest/v1/showcase_images?select=id,image_url,category,uploaded_by,ai_analysis,status&status=eq.approved&order=id.desc&limit=100';
+      if (before != null) path += '&id=lt.' + before;
+      galleryRead = fetch(SUPABASE_URL + path, {
         headers: { 'apikey': SUPABASE_KEY }
-      }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(rows){
-        if (!rows || !rows.length) return;
-        // 无变化不刷新
-        var sig = JSON.stringify(rows);
-        if (sig === window._lastShowcaseSig) return;
-        window._lastShowcaseSig = sig;
+      }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(page){
+        if (!Array.isArray(page)) throw new Error('无效作品列表');
+        // Poll only the newest page. Leave previously loaded pages in place if unchanged.
+        if (before == null) {
+          var sig = JSON.stringify(page);
+          if (sig === window._lastShowcaseSig) return;
+          window._lastShowcaseSig = sig;
+          galleryRows = page;
+        } else {
+          if (page.some(function(row){ return !Number.isSafeInteger(row.id) || row.id >= before; })) {
+            throw new Error('作品分页没有前进');
+          }
+          galleryRows = galleryRows.concat(page);
+        }
+        more.hidden = page.length < 100;
+        more.textContent = '查看更多作品';
+        var rows = galleryRows;
 
         var items = window._showcaseItems;
         if (!items) { console.log('showcase items not found'); return; }
@@ -1695,7 +1722,18 @@ body {
           }
           var ai = img.ai_analysis || {};
           var styleName = ai.style_name || tags;
+          var pin = ai.source === 'pinterest' && typeof ai.pin_id === 'string' && /^[0-9]{6,24}$/.test(ai.pin_id) ? ai.pin_id : '';
+          var filters = pin && typeof ai.secondary_category === 'string' &&
+            Object.prototype.hasOwnProperty.call(_catDesc, ai.secondary_category)
+            ? [tags, ai.secondary_category] : [tags];
           function detail() {
+            if (pin) {
+              return '<div class="showcase-card"><img class="showcase-img" referrerpolicy="no-referrer" src="' +
+                escAttr(imgUrl) + '" alt="' + escAttr(styleName) + '"><h3>' + esc(styleName) +
+                '</h3><p>' + esc(ai.visual_note || '') + '</p>' +
+                '<a class="pin-original" rel="noopener noreferrer" target="_blank" href="https://www.pinterest.com/pin/' +
+                pin + '/">查看 Pinterest 原帖 ↗</a></div>';
+            }
             var aiDetail = '';
             if (ai.style_name) {
               var c = ai.cut || {}, p = ai.perm || {}, col = ai.color || {}, s = ai.suit || {};
@@ -1715,7 +1753,7 @@ body {
               (aiDetail ? aiDetail : '<div class="sub">'+esc(desc)+'</div>') + '</div>';
             return html;
           }
-          items.push({img: imgUrl, title: styleName, tags: String(tags), detail: detail, index: nextIdx++});
+          items.push({img: imgUrl, title: styleName, tags: filters, pin: pin, detail: detail, index: nextIdx++});
         });
         window._showcaseNextIndex = nextIdx;
         var active = document.querySelector('#tab-showcase .filter-btn.on');
@@ -1728,7 +1766,11 @@ body {
         });
       }).catch(function(e){
         console.warn('展示作品加载失败:', e);
-      }).finally(function(){ galleryRead = null; });
+        if (older || !galleryRows.length) {
+          more.hidden = false;
+          more.textContent = '加载失败，点击重试';
+        }
+      }).finally(function(){ more.disabled = false; galleryRead = null; });
       return galleryRead;
     }
     // The tab can retain its active class under the home page or the hair form.
@@ -1992,8 +2034,6 @@ body {
       line-height:1.6;
     }
     .page-intro-light h2 { color:var(--ui-ink); }
-    .page-intro-dark h2 { color:#f5f5f3; }
-    .page-intro-dark { --ui-muted:#aaa9a3; }
 
     /* 单屏作品封面。底栏直接使用原菜单的四个动作。 */
     #home-page {
@@ -2170,7 +2210,7 @@ body {
     }
     @media (hover:hover) {
       #home-page .home-drawer-item:hover { background:rgba(255,255,255,.06); }
-      #tab-showcase .filter-btn:hover { color:#fff; }
+      #tab-showcase .filter-btn:hover { color:var(--ui-black); }
     }
 
     /* 预约沿用原有核对状态，慢网只显示细线，不预示顾客数或结果。 */
@@ -2239,7 +2279,8 @@ body {
       backdrop-filter:blur(16px);
       -webkit-backdrop-filter:blur(16px);
     }
-    body.plan-white-mode .home-btn-bottom {
+    body.plan-white-mode .home-btn-bottom,
+    body.showcase-light-mode .home-btn-bottom {
       border-color:rgba(0,0,0,.1) !important;
       background:rgba(255,255,255,.88) !important;
       color:var(--ui-ink) !important;
@@ -2339,63 +2380,72 @@ body {
     }
 
     /* 作品 */
-    #tab-showcase { padding:0 0 96px; }
-    #tab-showcase .page-intro { padding-top:18px; }
+    body.showcase-light-mode {
+      --gallery-paper:#f6f6f4;
+      background:var(--gallery-paper);
+    }
+    body.showcase-light-mode .main { padding:16px 0 0; }
+    #tab-showcase { padding:0 0 96px; background:var(--ui-white); }
+    #tab-showcase .page-intro { padding:18px 16px 22px; background:var(--gallery-paper); }
     #tab-showcase .filter-nav {
       position:sticky; top:env(safe-area-inset-top,0px); z-index:2;
-      gap:8px;
-      padding:8px 0 12px;
-      background:#0d0e0d;
-      margin-bottom:14px;
-      border-bottom:1px solid #222220;
+      gap:12px;
+      padding:0 16px 8px;
+      background:var(--gallery-paper);
+      margin-bottom:4px;
     }
     #tab-showcase .filter-btn {
       min-height:44px;
-      padding:7px 15px;
+      padding:7px 6px;
       border:0;
-      border-radius:22px;
-      background:#242422;
-      color:#d4d3cc;
+      border-radius:0;
+      background:transparent;
+      color:#565653;
       font-size:13px;
       font-weight:520;
     }
     #tab-showcase .filter-btn.on {
-      background:#ead4af;
-      color:#242119;
-      box-shadow:none;
+      color:var(--ui-black);
+      font-weight:650;
+      box-shadow:inset 0 -2px currentColor;
     }
-    #tab-showcase .thumb-grid { column-gap:12px; }
+    #tab-showcase .thumb-grid { column-gap:6px; padding:0 6px 16px; }
+    #tab-showcase #showcase-more[hidden] { display:none; }
+    #tab-showcase #showcase-more:not([hidden]) { display:block; margin:0 auto 16px; }
+    #tab-showcase .pin-original { display:inline-block; line-height:44px; color:var(--ui-ink); }
     #tab-showcase .thumb-item {
-      margin-bottom:12px;
-      border-radius:14px;
-      background:#151514;
+      margin-bottom:4px;
+      border-radius:0;
+      background:var(--ui-white);
     }
     /* Reserve space while lazy thumbnails load. Keep their intrinsic ratio once decoded. */
-    #tab-showcase .thumb-item img { aspect-ratio:auto 3/4; border-radius:0; }
+    #tab-showcase .thumb-item img { aspect-ratio:auto 3/4; border-radius:14px; background:var(--gallery-paper); }
     #tab-showcase .thumb-item .thumb-label {
-      padding:10px 9px 12px;
-      color:#d8d8d4;
+      padding:8px 6px 10px;
+      color:var(--ui-ink);
       font-size:12px;
       font-weight:520;
     }
+    #tab-showcase .lightbox {
+      --text:var(--ui-ink);
+      --text-secondary:var(--ui-muted);
+      color:var(--text);
+    }
     #tab-showcase .showcase-card {
       padding:0;
+      margin:0;
       border:0;
       border-radius:0;
-      background:#000;
+      background:var(--gallery-paper);
     }
-    #tab-showcase .showcase-img { border-radius:2px; }
-    #tab-showcase .showcase-card .ai-badge {
-      border:0;
-      border-radius:12px;
-      background:#111110;
-    }
+    #tab-showcase .showcase-img { display:block; border-radius:2px; }
+    #tab-showcase #lb-content .showcase-card .ai-badge { display:none; }
     #tab-showcase .upload-fab button {
       width:50px;
       height:50px;
-      border:1px solid rgba(255,255,255,.15);
-      background:rgba(245,245,242,.96);
-      box-shadow:0 12px 34px rgba(0,0,0,.48);
+      border:1px solid var(--ui-line);
+      background:var(--gallery-paper);
+      box-shadow:0 4px 18px rgba(0,0,0,.1);
     }
     #tab-showcase .upload-page .up-header { padding:24px 18px 16px; }
     #tab-showcase .upload-page .up-body { padding:28px 18px; }
@@ -3383,14 +3433,14 @@ body {
 
 <script data-startup>window.ZysyrStartup.lock(['home-page','app-content']);</script>
 <script src="staff-access-client.js?v=539"></script>
-<script src="employee-reports.js?v=702"></script>
-<script src="customer-design-archive.js?v=702"></script>
-<script defer src="aesthetic-study.js?v=702"></script>
-<script async src="aesthetic-daily.js?v=702"></script>
-<script async src="hair-calculator-dialog.js?v=702"></script>
-<script src="aesthetic-knowledge.v1.js?v=702"></script>
-<script src="hair-vision-training.v1.js?v=702"></script>
-<script src="aesthetic-growth.v2.js?v=702"></script>
+<script src="employee-reports.js?v=707"></script>
+<script src="customer-design-archive.js?v=707"></script>
+<script defer src="aesthetic-study.js?v=707"></script>
+<script async src="aesthetic-daily.js?v=707"></script>
+<script async src="hair-calculator-dialog.js?v=707"></script>
+<script src="aesthetic-knowledge.v1.js?v=707"></script>
+<script src="hair-vision-training.v1.js?v=707"></script>
+<script src="aesthetic-growth.v2.js?v=707"></script>
 <script>
 /* ─────────────────────────────────────────
    DATA STORE
@@ -5771,6 +5821,7 @@ function initApp() {
       content.classList.add('active');
       // 方案、预约和美感训练使用白底
       document.body.classList.toggle('plan-white-mode', tabName === 'plans' || tabName === 'bookings' || tabName === 'aesthetic');
+      document.body.classList.toggle('showcase-light-mode', tabName === 'showcase');
       if (tabName === 'plans') { switchPlan('academy'); }
       if (tabName === 'bookings') {
         renderDateStrip();
@@ -5796,6 +5847,7 @@ function initApp() {
     document.getElementById('home-page').style.display = 'block';
     document.getElementById('app-content').style.display = 'none';
     document.body.classList.remove('plan-white-mode');
+    document.body.classList.remove('showcase-light-mode');
   };
   window.closeHairAnalysisModal = function() {
     document.body.classList.remove('hair-modal-open');
@@ -14093,10 +14145,10 @@ window.renderHairServicePhoto = function(photoType) {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script defer src="data-read-client.js?v=702"></script>
-<script defer src="scoped-read-codec.js?v=702"></script>
-<script defer src="scoped-read-sync.js?v=702"></script>
-<script defer src="studio-navigation.js?v=702"></script>
-<script defer src="app-shell-client.js?v=702"></script>
+<script defer src="data-read-client.js?v=707"></script>
+<script defer src="scoped-read-codec.js?v=707"></script>
+<script defer src="scoped-read-sync.js?v=707"></script>
+<script defer src="studio-navigation.js?v=707"></script>
+<script defer src="app-shell-client.js?v=707"></script>
 </body>
 </html>
