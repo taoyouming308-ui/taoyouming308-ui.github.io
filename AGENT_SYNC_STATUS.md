@@ -1,5 +1,10 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 作品灵感大图精简 (App version: v704)
+
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate.
+- 仅在作品灵感大图隐藏分析卡，不修改作品、分类、原帖链接或业务数据。Chromium 和 WebKit 模拟手机宽度检查标题、返回、再次打开和原帖链接通过；分页、前台读取、版本和缓存检查通过。未发布。
+
 ## 2026-12-18 · 作品灵感分类和历史浏览 (App version: v703)
 
 - Current owner: Codex. Last synchronized base checked: github/main fb308e91 (v702).
