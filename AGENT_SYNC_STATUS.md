@@ -1,5 +1,20 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 作品大图居中 (App version: v706)
+
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate, not published.
+- 仅调整作品大图布局和打开时的滚动位置。WebKit 和 Chromium 模拟 393×852 居中、375×600 滚动及重新打开检查通过。
+
+## 作品灵感灰白底 (App version: v705)
+
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate on top of unpublished v704.
+- 作品页和大图切换为浅色，保留分析卡隐藏。Chromium、WebKit 手机尺寸模拟检查底色、标题、筛选、原帖链接、重新打开和返回首页样式复位通过。未发布。
+
+## 作品灵感大图精简 (App version: v704)
+
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate.
+- 仅在作品灵感大图隐藏分析卡，不修改作品、分类、原帖链接或业务数据。Chromium 和 WebKit 模拟手机宽度检查标题、返回、再次打开和原帖链接通过；分页、前台读取、版本和缓存检查通过。未发布。
+
 ## 2026-12-18 · 作品灵感分类和历史浏览 (App version: v703)
 
 - Current owner: Codex. Last synchronized base checked: github/main fb308e91 (v702).
