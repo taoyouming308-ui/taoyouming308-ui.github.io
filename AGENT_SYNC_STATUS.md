@@ -1,5 +1,10 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 作品大图居中 (App version: v706)
+
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate, not published.
+- 仅调整作品大图布局和打开时的滚动位置。WebKit 和 Chromium 模拟 393×852 居中、375×600 滚动及重新打开检查通过。
+
 ## 作品灵感灰白底 (App version: v705)
 
 - Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate on top of unpublished v704.

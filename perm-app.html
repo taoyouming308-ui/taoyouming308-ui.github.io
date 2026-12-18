@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-version="705" data-read-sync-rollout="default-on">
+<html lang="zh-CN" data-version="706" data-read-sync-rollout="default-on">
 <head>
 <meta charset="UTF-8">
 <link rel="preconnect" href="https://pdssrmpeiuwvxzsgschm.supabase.co" crossorigin>
 <link rel="preload" as="image" fetchpriority="high" href="https://taoyouming308-ui.github.io/img/showcase_45_%E7%9F%AD%E5%8F%91_2026-06-14T09-25-44.jpg">
-<link rel="preload" as="script" href="data-read-client.js?v=705">
-<link rel="preload" as="script" href="scoped-read-codec.js?v=705">
-<link rel="preload" as="script" href="scoped-read-sync.js?v=705">
-<link rel="preload" as="script" href="studio-navigation.js?v=705">
-<link rel="preload" as="script" href="app-shell-client.js?v=705">
-<link rel="preload" as="style" href="perm-academy.css?v=705">
+<link rel="preload" as="script" href="data-read-client.js?v=706">
+<link rel="preload" as="script" href="scoped-read-codec.js?v=706">
+<link rel="preload" as="script" href="scoped-read-sync.js?v=706">
+<link rel="preload" as="script" href="studio-navigation.js?v=706">
+<link rel="preload" as="script" href="app-shell-client.js?v=706">
+<link rel="preload" as="style" href="perm-academy.css?v=706">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f3f2ed">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1074,8 +1074,8 @@ body {
   body.hair-modal-open{background:var(--soft-app-page)!important}
   body.hair-modal-open #hair-analysis-modal{background:var(--soft-app-page)}
 </style>
-<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=705" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
-<link rel="stylesheet" href="customer-design-archive.css?v=705" media="print" onload="this.media='all'">
+<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=706" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
+<link rel="stylesheet" href="customer-design-archive.css?v=706" media="print" onload="this.media='all'">
 </head>
 <body>
 <!-- Visible before any startup dependency; no account or business data is stored here. -->
@@ -1518,10 +1518,14 @@ body {
       .upload-page .up-msg { text-align:center;font-size:14px;padding:20px;color:var(--accent); }
       /* 灯箱 */
       .lightbox { position:fixed; top:0;left:0;width:100%;height:100%;background:var(--gallery-paper);z-index:9999;overflow-y:auto;display:none; }
-      .lightbox.show { display:block; }
+      .lightbox.show { display:flex; flex-direction:column; }
       .lightbox .back-btn { position:fixed; top:max(16px, env(safe-area-inset-top));left:16px;width:48px;height:48px;border:none;background:var(--gallery-paper);color:var(--ui-ink);font-size:28px;cursor:pointer;z-index:10030;border-radius:50%;display:flex;align-items:center;justify-content:center; }
       .lightbox .back-btn:active { background:var(--ui-line); }
-      .lightbox .lb-content { padding:calc(max(16px, env(safe-area-inset-top)) + 52px) 16px 96px; max-width:480px; margin:0 auto; }
+      .lightbox .lb-content {
+        /* 有余量时整组居中，长图从顶部开始滚动。 */
+        flex:none; width:100%; max-width:480px; margin:auto;
+        padding:calc(max(20px, env(safe-area-inset-top, 0px)) + 52px) 16px calc(72px + env(safe-area-inset-bottom, 0px));
+      }
     </style>
 
     <header class="page-intro page-intro-light">
@@ -1627,6 +1631,7 @@ body {
         if (!item.html && item.detail) item.html = item.detail();
         content.innerHTML = item.html;
         lb.classList.add('show');
+        lb.scrollTop = 0;
         document.body.style.overflow = 'hidden';
       };
       window.closeLightbox = function() {
@@ -2428,11 +2433,12 @@ body {
     }
     #tab-showcase .showcase-card {
       padding:0;
+      margin:0;
       border:0;
       border-radius:0;
       background:var(--gallery-paper);
     }
-    #tab-showcase .showcase-img { border-radius:2px; }
+    #tab-showcase .showcase-img { display:block; border-radius:2px; }
     #tab-showcase #lb-content .showcase-card .ai-badge { display:none; }
     #tab-showcase .upload-fab button {
       width:50px;
@@ -3427,14 +3433,14 @@ body {
 
 <script data-startup>window.ZysyrStartup.lock(['home-page','app-content']);</script>
 <script src="staff-access-client.js?v=539"></script>
-<script src="employee-reports.js?v=705"></script>
-<script src="customer-design-archive.js?v=705"></script>
-<script defer src="aesthetic-study.js?v=705"></script>
-<script async src="aesthetic-daily.js?v=705"></script>
-<script async src="hair-calculator-dialog.js?v=705"></script>
-<script src="aesthetic-knowledge.v1.js?v=705"></script>
-<script src="hair-vision-training.v1.js?v=705"></script>
-<script src="aesthetic-growth.v2.js?v=705"></script>
+<script src="employee-reports.js?v=706"></script>
+<script src="customer-design-archive.js?v=706"></script>
+<script defer src="aesthetic-study.js?v=706"></script>
+<script async src="aesthetic-daily.js?v=706"></script>
+<script async src="hair-calculator-dialog.js?v=706"></script>
+<script src="aesthetic-knowledge.v1.js?v=706"></script>
+<script src="hair-vision-training.v1.js?v=706"></script>
+<script src="aesthetic-growth.v2.js?v=706"></script>
 <script>
 /* ─────────────────────────────────────────
    DATA STORE
@@ -14139,10 +14145,10 @@ window.renderHairServicePhoto = function(photoType) {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script defer src="data-read-client.js?v=705"></script>
-<script defer src="scoped-read-codec.js?v=705"></script>
-<script defer src="scoped-read-sync.js?v=705"></script>
-<script defer src="studio-navigation.js?v=705"></script>
-<script defer src="app-shell-client.js?v=705"></script>
+<script defer src="data-read-client.js?v=706"></script>
+<script defer src="scoped-read-codec.js?v=706"></script>
+<script defer src="scoped-read-sync.js?v=706"></script>
+<script defer src="studio-navigation.js?v=706"></script>
+<script defer src="app-shell-client.js?v=706"></script>
 </body>
 </html>
