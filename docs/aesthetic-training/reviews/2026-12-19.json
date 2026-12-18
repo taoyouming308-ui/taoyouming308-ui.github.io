@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-19",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "17e251d065cc44c184a335e670c3759153efd040",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured face, skull, neck or shoulder proportions, zonal diameter or density, scalp oil timing, porosity, wet-to-dry behavior, headset response, home reproducibility, reference compatibility, or that the proposed haircut and styling have been performed and maintained for twelve weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional studio wet-look reference versus product-free daily wear, mixed zonal texture and headset-use case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All sixty-five prepared feed objects remain preserved; one unique stable December 19 ID is appended",
+      "Visible current outline relationships are separated from fictional zonal texture, oil timing, old lightening, occupation, styling budget, headset use, maintenance interval and undisplayed wet-look reference image",
+      "A/B benefits, costs, priorities, live checks, stop conditions and switch signals are explicit; no haircut, product response or twelve-week result is presented as completed",
+      "Generated mobile WebP shows one consistent fictional adult in three current-state views with complete head, haircut baseline, neck and shoulders; it does not show the undisplayed reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual face, skull, neck and shoulder dimensions, diameter, density, porosity, oil timing, shrinkage and product response are not established by the image; case-only settings require live verification",
+      "Wet-to-dry, half-head product, headset and growth checkpoints can guide choice but cannot prove home reproducibility or ten-to-twelve-week stability",
+      "Preparer audit is not independent scientific, trichological or human expert approval",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-19-wet-look-vs-air-dry-structure.webp",
+    "sha256": "906db6a234e5cd1272008f72b72563358df7180c0d186bc3abc073c838c14246",
+    "dimensions": "1774x887",
+    "bytes": 101566,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "b7b5db22d3c0449ce967dbd8f6e60eab150dc2dfb6dd13b2c7d1d527aebb1f03",
+    "caseCanonicalSha256": "62a75728683eaf2a48b2d51c3631c18dc241550fee8f024865e2eb9da11617b7"
+  },
+  "localChecks": {
+    "content": "build/check, test-aesthetic-daily (66 cases), aesthetic-system, study, study-Edge and 11 coach endpoint tests passed; local version, release-integrity, agent-handoff and app smoke checks also passed on the content worktree",
+    "browser": "not runnable locally: the pinned Playwright Chromium executable is absent; exact protected CI daily, study, admin and related browser gates remain mandatory",
+    "sql": "not runnable locally: Docker availability not assumed; exact protected CI PostgreSQL gate remains mandatory",
+    "protectedCI": "fresh exact-head run required; the preceding head remained stuck in the final shared publication gate and is not treated as passed"
+  }
+}
