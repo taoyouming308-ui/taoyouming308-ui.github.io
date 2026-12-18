@@ -1,5 +1,18 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 2026-12-19 · Aesthetic training: wet-look reference versus product-free daily structure (App version: v707 unchanged)
+
+- Current owner: Codex content publisher. Latest protected `github/main` is `17e251d0`/v707; preserve all sixty-five prepared cases through December 18 and append only unique stable ID `aesthetic-2026-12-19`.
+- The new case trains a studio wet-look micro-shag reference against a softly elongated face, longer neck and narrow shoulders, fine low-support/oily top, coarse dense 2A–2B side-back zones, old lightened ends, daily headset use, two-minute/no-product mornings, low-frequency event styling and a ten-to-twelve-week interval. It includes one original AI-generated fictional current-state triptych WebP, five explicit conditions, one core A/B question, six conditional reference answers and five unscored recaps.
+- Scope remains the new aesthetic feed, generated compact current lesson and per-lesson file, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
+- The preceding exact-head protected run passed all listed steps through handoff but has remained stuck in the final shared publication gate; it is not treated as passed or bypassed. This exact new head requires a fresh protected run, normal merge, Pages success and exact live feed/image/App readback before claiming synchronization.
+
+## 2026-12-18 · 发型审美训练 12–18 日内容候选 (App version: v707 unchanged)
+
+- Current owner: Codex. Last synchronized base checked: github/main 17e251d0 (v707). Content-only protected PR; no App code, business data, permissions, database, login or synchronization changes.
+- Preserve and publish the seven unique stable cases `aesthetic-2026-12-12` through `aesthetic-2026-12-18`. The December 18 case separates visible current outline from fictional low bidirectional nape growth, collar use, styling budget and ten-week maintenance, with six conditional answers and five unscored recaps.
+- Original AI-generated fictional images and corresponding feed objects must remain in the same commit. Local content, study, Edge, coach, version, integrity and smoke checks passed; local pinned Chromium is absent, so exact-head protected browser, PostgreSQL and complete shared publication gates remain mandatory. Do not merge or claim App synchronization until all required checks, Pages deployment and exact live feed/image readback succeed.\n\n
+
 ## 停用月报股东确认 (App version: v707)
 
 - Current owner: Codex. Last synchronized base checked: github/main 117774a (v706). Release requires both Pages and operations-api.
