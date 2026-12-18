@@ -1,5 +1,12 @@
 # Monthly shareholder confirmation release
 
+> Retirement (v707): remove the employee reminder and the finance/shareholder
+> controls. Authenticated legacy inboxes return no tasks. Block preview, publication,
+> confirmation and legacy acknowledgement at operations-api; keep scoped history.
+> Do not resolve pending rows, run migrations or change grants. The instructions
+> below describe the historical feature, not steps to run for retirement.
+> Roll back with the pre-release Edge bundle and a higher-version Pages release.
+
 ## Boundary
 
 This workflow attests that a person reviewed a specific monthly report and has no objections. It does not post, edit, lock or generate financial amounts. Finance explicitly previews saved data and publishes; every current authorized shareholder confirms once per immutable version. Changed content requires another finance publication. Existing read receipts remain historical read receipts.

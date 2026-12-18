@@ -56,4 +56,31 @@ assert.equal((await post({operation:'monthly_review_status',store:'Other'})).sta
 granted=false;assert.equal((await post({operation:'monthly_review_status'})).status,403);granted=true;
 active=false;assert.equal((await post({operation:'monthly_review_status'})).status,403);active=true;
 responseCode='MONTHLY_REVIEW_STAFF_DENIED';res=await post({operation:'monthly_review_status'});assert.equal(res.status,403);assert.match((await res.json()).error,/权限/);
-console.log('Monthly review real HTTP + adapter: trusted actor/store, staff allowlist, current grants, preview hash, no financial writes, immutable snapshot, source races, consent and safe errors passed.');
+// Old apps must clear their pending badge without generating receipts or querying pending records.
+responseCode=null;
+const empty={pending:[],count:0,retired:true};
+const previous=writes.length;
+assert.deepEqual(await (await post({operation:'monthly_review_inbox'})).json(),empty);
+assert.equal((await post({operation:'monthly_review_confirm'})).status,410);
+granted=false;
+assert.equal((await post({operation:'monthly_review_inbox'})).status,403);
+granted=true;
+env.actor=finance;
+vm.runInContext('requireSession=async()=>actor',env);
+for(const actor of [finance,shareholder]){
+  env.actor=actor;
+  const send=operation=>post({operation,employee_session_token:undefined});
+  assert.deepEqual(await (await send('monthly_review_inbox')).json(),empty);
+  for(const operation of ['monthly_review_preview','monthly_review_publish','monthly_review_confirm','report_acknowledge']){
+    const retired=await send(operation);
+    assert.equal(retired.status,410,operation);
+    assert.equal((await retired.json()).retired,true);
+  }
+}
+assert.equal(writes.length,previous);
+status={publication:{version:1},receipt:{id:'historical'},assigned:true};
+const archived=await (await post({operation:'monthly_review_status'})).json();
+assert.deepEqual(archived.receipt,status.receipt);
+assert.equal(archived.assigned,false);
+assert.equal(archived.retired,true);
+console.log('Monthly review HTTP: empty authorized inbox, no new submissions or receipts, historical reads and active grants preserved.');

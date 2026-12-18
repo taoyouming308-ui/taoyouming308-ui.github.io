@@ -7764,12 +7764,19 @@ async function handleOperationsApiRequest(
       }),
       signedUrl:(path:string) => signedStorageUrl(REPORT_BUCKET,path),
     }));
-    if (operation.startsWith("monthly_review_") && MONTHLY_REVIEW_OPERATIONS.has(operation)) return json(await monthlyReviewRequest(payload,session,{
-      rpc:monthlyReviewRpc, selectedStore:selectedStoreInfo, overview, hash:sha256,
-      requireFinance:(actor:JsonRecord) => requireFinanceCapability(actor,"report.upload","只有已授权财务可以提交月报"),
-    }));
+    // Old clients poll the inbox. Retire tasks without acknowledging or deleting any historical record.
+    if (operation === "monthly_review_inbox") return json({ pending: [], count: 0, retired: true });
+    if (operation === "report_acknowledge" ||
+        (operation.startsWith("monthly_review_") && MONTHLY_REVIEW_OPERATIONS.has(operation) && operation !== "monthly_review_status")) {
+      return json({ error: "月报确认功能已下线，无需确认", retired: true }, 410);
+    }
+    if (operation === "monthly_review_status") {
+      const history = await monthlyReviewRequest(payload, session, {
+        rpc: monthlyReviewRpc, selectedStore: selectedStoreInfo,
+      });
+      return json({ ...history, finance: false, assigned: false, retired: true });
+    }
     if (operation === "overview") return await scopedReportRead(payload, overview(payload, session));
-    if (operation === "report_acknowledge") return json(await reportAcknowledge(payload, session));
     if (operation === "monthly_summary") return json(await monthlySummary(payload, session));
     if (operation === "monthly_cell_save") return json(await monthlyCellSave(payload, session));
     if (operation === "monthly_text_save") return json(await monthlyTextSave(payload, session));

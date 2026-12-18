@@ -1,5 +1,11 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 停用月报股东确认 (App version: v707)
+
+- Current owner: Codex. Last synchronized base checked: github/main 117774a (v706). Release requires both Pages and operations-api.
+- 停止员工端待办及报表端提交、确认和已阅写入，保留原授权报表查看和历史记录。无迁移、无业务数据回填。旧静态脚本只供旧版本加载，新版本不引用。
+- 模拟接口、手机和桌面浏览器尺寸、权限撤回、隔离库历史保护检查通过。回滚：恢复发布前核对过的函数包，前端按更高版本恢复，不修改历史记录。
+
 ## 作品大图居中 (App version: v706)
 
 - Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate, not published.
