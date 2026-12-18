@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "status": "approved",
+  "reviewedBy": "ChatGPT（本轮AI来源、内容、版权与隐私审校；非独立人工审稿或真人化学安全批准）",
+  "reviewedAt": "2026-12-18T00:32:20.621Z",
+  "approvalReference": "本轮核对PubMed 26383008及J-STAGE DOI 10.5107/sccj.25.232公开原始研究摘要和书目信息，近七日检索、证据边界、模拟案例、原创SVG、无真实顾客资料；精确哈希绑定。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "原始离体研究，2015年10月26日在线，2016年4月刊载；以原生白发截面拉曼光谱比较还原、不同温度松弛和氧化，核对公开摘要；产业研究、非真人临床。 该实验中，较高温松弛促进部分二硫键构象信号下降，较低温松弛出现相应重新连接表现；较高温组后续氧化时表层磺酸基相关信号增加。提示热历史会影响还原后结构及氧化结果。 不能确定真人安全温度、加热时长、实际还原率、产品适用范围或由触感测定键变化。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "原始离体拉曼光谱和冷烫模型研究；核对J-STAGE公开摘要与日期。 特定模型中，还原程度增加同时伴随成卷效率提高和单位截面断裂强度下降；氧化可恢复部分结构信号。 冷烫模型不能直接换算热烫参数，也不能以手拉长度推定二硫键比例或安全终点。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "principle",
+      "verified": true,
+      "basis": "本轮原创静态SVG；无第三方图片、外链或真实顾客资料"
+    },
+    {
+      "id": "technical",
+      "verified": true,
+      "basis": "本轮原创静态SVG；无第三方图片、外链或真实顾客资料"
+    },
+    {
+      "id": "aesthetic",
+      "verified": true,
+      "basis": "本轮原创静态SVG；无第三方图片、外链或真实顾客资料"
+    }
+  ],
+  "contentSha256": "25a3a4bc95b9910d00b5a8c4a0a2dd98605efdd558f2518179d47e1803ce6de4",
+  "assetSha256": {
+    "assets/2026-12-18/figure1.svg": "a454cb09d6c1b9da5d06761e36b98a94a765e1bf37b16f06c00ec1b581a54107",
+    "assets/2026-12-18/figure2.svg": "d540e4e2e5a2b7194d58894514dda70dc5e5b806eb9bc8c1ced57b984c2ce4c9",
+    "assets/2026-12-18/figure3.svg": "8bc03cc762b109a75e5c7c75a31c8215fad7b245fcb375594344345e9a5ed1d3"
+  }
+}
