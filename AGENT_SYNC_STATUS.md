@@ -1,5 +1,10 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 作品灵感灰白底 (App version: v705)
+
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate on top of unpublished v704.
+- 作品页和大图切换为浅色，保留分析卡隐藏。Chromium、WebKit 手机尺寸模拟检查底色、标题、筛选、原帖链接、重新打开和返回首页样式复位通过。未发布。
+
 ## 作品灵感大图精简 (App version: v704)
 
 - Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate.
