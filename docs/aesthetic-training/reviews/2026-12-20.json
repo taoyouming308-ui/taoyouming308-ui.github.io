@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-20",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "17e251d065cc44c184a335e670c3759153efd040",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured face, skull, neck or shoulder proportions, a musculoskeletal diagnosis, fixed shoulder asymmetry, zonal diameter or density, wet-to-dry behavior, headset or bag response, home reproducibility, reference compatibility, or that the proposed haircut has been performed and maintained for ten weeks",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional horizontal collarbone-bob reference versus dynamic shoulder/head posture, zonal shrinkage, bag use and low-ponytail case, six conditional reference answers and five unscored recaps",
+    "checks": [
+      "All sixty-six prepared feed objects remain preserved; one unique stable December 20 ID is appended",
+      "Visible current outline and photographed posture are separated from fictional measurements, zonal texture, work posture, bag use, styling budget, ponytail need, maintenance interval and undisplayed reference image",
+      "A/B benefits, costs, priorities, six-state live checks, stop conditions and switch signals are explicit; no haircut, posture diagnosis or ten-week result is presented as completed",
+      "Generated mobile WebP shows one consistent fictional adult in three current-state views with complete head, haircut baseline, neck and shoulders; it does not show the undisplayed reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual face, skull, neck and shoulder dimensions, posture persistence, diameter, density, growth direction and shrinkage are not established by the image; case-only settings require live verification",
+      "Fixed-camera, wet-to-dry, bag, seated, turning and ponytail checks can guide choice but cannot diagnose posture or prove home reproducibility and long-term stability",
+      "Pain or limited movement requires appropriate professional assessment; the hairstylist does not diagnose",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-20-dynamic-shoulder-baseline.webp",
+    "sha256": "a9ef5d4cfcd812f90712c8a0359cf6558002e7a04af82e0626d2c7a4bea04815",
+    "dimensions": "1754x897",
+    "bytes": 85002,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "e9646b89697b467034c0224953418fbf201eccbd6216679f908e69ffbf89431b",
+    "caseCanonicalSha256": "d43a112afafd5bea28b112b7755bf1b36220ae47647ec43d953b32207adbd14a"
+  },
+  "localChecks": {
+    "content": "build/check, test-aesthetic-daily (67 cases), aesthetic-system, study, study-Edge and 11 coach endpoint tests passed; local version, release-integrity, agent-handoff and app smoke checks also passed on the content worktree",
+    "browser": "not runnable locally: the pinned Playwright Chromium executable is absent; exact protected CI daily, study, admin and related browser gates remain mandatory",
+    "sql": "not runnable locally: Docker availability not assumed; exact protected CI PostgreSQL gate remains mandatory",
+    "protectedCI": "fresh exact-head run required; prior exact-head final shared publication gate failed in four pre-existing customer-history backlog tests raising ResumeInvalid and must not be bypassed"
+  }
+}

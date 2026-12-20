@@ -1,5 +1,12 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 2026-12-20 · Aesthetic training: dynamic shoulder line versus stable haircut baseline (App version: v707 unchanged)
+
+- Current owner: Codex content publisher. Latest protected `github/main` is `17e251d0`/v707; preserve all sixty-six prepared cases through December 19 and append only unique stable ID `aesthetic-2026-12-20`.
+- The new case trains a horizontal collarbone-bob reference against a photographed high-right-shoulder moment, dynamic standing/seated/bag posture, slight zonal shrinkage, low-ponytail use, three-minute/no-iron styling and an eight-to-ten-week interval. It includes one original AI-generated fictional current-state triptych WebP, five explicit conditions, one core A/B question, six conditional reference answers and five unscored recaps.
+- Scope remains the new aesthetic feed, generated compact current lesson and per-lesson file, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
+- The preceding exact-head protected run passed training, browser, finance, sync and handoff checks but failed the final shared gate in four pre-existing customer-history backlog tests raising `ResumeInvalid`. Do not bypass or merge. This exact new head requires a fresh protected run, normal merge, Pages success and exact live feed/image/App readback before claiming synchronization.
+
 ## 2026-12-19 · Aesthetic training: wet-look reference versus product-free daily structure (App version: v707 unchanged)
 
 - Current owner: Codex content publisher. Latest protected `github/main` is `17e251d0`/v707; preserve all sixty-five prepared cases through December 18 and append only unique stable ID `aesthetic-2026-12-19`.
