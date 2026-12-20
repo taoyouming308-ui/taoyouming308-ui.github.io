@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-21",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "17e251d065cc44c184a335e670c3759153efd040",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured face, skull, neck or shoulder proportions, lens parameters, zonal diameter or density, growth direction, wet-to-dry behavior, camera response, home reproducibility, reference compatibility, or that the proposed haircut has been performed and maintained",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional wide-angle selfie-reference versus neutral three-view proportion, fine front support, denser 2A back, low-ponytail, short-video and in-person use case, seven conditional reference answers and five unscored recaps",
+    "checks": [
+      "All sixty-seven prepared feed objects remain preserved; one unique stable December 21 ID is appended",
+      "Visible current outline is separated from fictional lens, reference, zonal texture, work, styling, maintenance and camera-use settings",
+      "A/B benefits, costs, priorities, three-camera/three-view/four-action live checks, stop conditions and switch signals are explicit; no haircut or camera result is presented as completed",
+      "Generated mobile WebP shows one consistent fictional adult in three current-state views with complete head, haircut baseline, neck and shoulders; it does not show the undisplayed selfie reference or a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual anatomy, lens parameters, diameter, density, growth direction, shrinkage and reference compatibility are not established by the image; case-only settings require live verification",
+      "Camera comparison and clip simulation can guide choice but cannot prove all devices, lighting, home styling or long-term grow-out",
+      "Reference-answer B is a conditional default, not a unique correct answer",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-21-selfie-lens-face-frame.webp",
+    "sha256": "8f344d1eb09a26dfe25db2bbfadd1653f3c0c997c8700b3baacab48bfe2c2cc6",
+    "dimensions": "1774x887",
+    "bytes": 104330,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "7e96bad33d636eb56bb4c01aeb56456fce2fb6a121f1fec9ec4e850d7ce8313e",
+    "caseCanonicalSha256": "1d08720fb485830c3344694e53f0509ad03a0b22073e2516e468f358211955ef"
+  },
+  "localChecks": {
+    "content": "build/check, test-aesthetic-daily (68 cases), aesthetic-system, study, study-Edge and 11 coach endpoint tests passed; local version, release-integrity, agent-handoff and app smoke checks also passed on the content worktree",
+    "browser": "not runnable locally: the pinned Playwright Chromium executable is absent; exact protected CI daily, study, admin and related browser gates remain mandatory",
+    "sql": "not runnable locally: Docker availability not assumed; exact protected CI PostgreSQL gate remains mandatory",
+    "protectedCI": "fresh exact-head run required; prior exact-head final shared publication gate failed in four pre-existing customer-history backlog tests raising ResumeInvalid and must not be bypassed"
+  }
+}
