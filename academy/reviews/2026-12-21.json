@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权、隐私复核角色（非独立专家）",
+  "reviewedAt": "2026-12-21T00:57:26Z",
+  "approvalReference": "依据用户日更授权，本轮实际核对两项公开研究的作者、日期、结论和局限；原创SVG及模拟案例，无第三方图片或顾客资料。此为作者自审而非外部审稿。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "texture",
+      "verified": true,
+      "basis": "原始图像研究，145名日本女性，合成图像验证；一位作者任职Milbon，重复性和感知含义未验证。实际阅读摘要、讨论与结论。"
+    },
+    {
+      "id": "friction",
+      "verified": true,
+      "basis": "J-STAGE公开原始离体研究摘要；模型探头、固定纤维及毛束实验，有产业作者。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮自行绘制SVG，无第三方素材和真实顾客。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮自行绘制SVG，无第三方素材和真实顾客。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮自行绘制SVG，无第三方素材和真实顾客。"
+    }
+  ],
+  "contentSha256": "6cb9d213108acb2f3099848d7b30ea7ec08808483e84a0bccd8d00cc55922504",
+  "assetSha256": {
+    "assets/2026-12-21/figure1.svg": "b13c7e6c170be93a88759b8b93b2d8fdbcc9ce7decb6e17c3ae4665eed043567",
+    "assets/2026-12-21/figure2.svg": "e0bd29a50a43551f8021d6cfe7acd290da23047e31db79430fe38aea578ae83e",
+    "assets/2026-12-21/figure3.svg": "0dbffa58a58bbb3a9ae951522491353f09579889825eb8b16b9e27833f999736"
+  }
+}
