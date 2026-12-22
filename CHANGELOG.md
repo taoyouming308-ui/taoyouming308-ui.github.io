@@ -1,3 +1,12 @@
+<!-- academy-reviewed-inputs:b4bc20a15ecb9a492708460c499d97655a1f38ad5bcfc72b3a0b3b6e29e21a28 -->
+## 2026-12-22 · Reviewed academy publication candidate (App version: v707 unchanged)
+
+- Current owner: ChatGPT content publisher. Last synchronized base checked: github/main 6ec6538398545bcb7999d526ce60b72f1aab5381.
+- Dates: 2026-12-22. Original reviewed drafts and local figures are preserved; no new scientific approval is generated.
+- Dated HTML, complete descending catalog and known-course fallback are rendered with the trusted main publisher. Existing lessons and all business code stay unchanged.
+- Cloud baseline backup is a prerequisite. Full pre-push, exact-head protected Validate shared app, normal merge and main/Pages readback are still required. Preparation is not publication.
+- A GITHUB_TOKEN preparation commit alone does not trigger the protected PR checks; the connected publisher must make the final status commit, then verify its exact head.
+
 <!-- academy-reviewed-inputs:1cbe08eaf3c8bdf10f2cb304b7ffb63437a2d886ed328214179c1344449add8a -->
 ## 2026-12-20 · Reviewed academy publication candidate (App version: v707 unchanged)
 

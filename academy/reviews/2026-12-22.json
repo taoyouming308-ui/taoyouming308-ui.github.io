@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权与隐私核验角色（非外部实验室或独立专家）",
+  "reviewedAt": "2026-12-22T01:02:45Z",
+  "approvalReference": "用户已授权每日内容正常发布；本轮实际查阅2022年PMC全文与2019年期刊全文，核对接触角、实验边界及表5、6。自行绘制三图，模拟人物无顾客资料。仅为本轮内容来源、版权、隐私审核，不声称外部专家批准。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "wet2022",
+      "verified": true,
+      "basis": "原始离体研究，公开全文的接触角、AFM、XPS和摩擦测量；特定蒙古人发样与产业研究背景。 已核对公开全文及其限制。"
+    },
+    {
+      "id": "surface2019",
+      "verified": true,
+      "basis": "综述兼实验；公开全文表5与表6，特定选择性去除18-MEA样本，产业研究人员。 已核对公开全文及其限制。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮依据概念自行绘制SVG，无第三方图像或真实人物资料。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮依据概念自行绘制SVG，无第三方图像或真实人物资料。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮依据概念自行绘制SVG，无第三方图像或真实人物资料。"
+    }
+  ],
+  "contentSha256": "8783ed5f407c5c9ad008fed369abfdb5ad21250651ab00165dce48bc9be91139",
+  "assetSha256": {
+    "assets/2026-12-22/figure1.svg": "2f65edf9065c8246a050b86ec1e0435563f553c3510c5f2c58d35649d160da29",
+    "assets/2026-12-22/figure2.svg": "4245d3ea38aff0f2b8eb61f207afe250973f9ef8590f50b0b3f404cf75f57bc3",
+    "assets/2026-12-22/figure3.svg": "1e99ec215bdadd544600e907f3b5864362f33e83def8dacc19d05ea6e519e836"
+  }
+}
