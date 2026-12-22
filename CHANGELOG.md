@@ -1,3 +1,8 @@
+## 2026-12-22 · 员工参考来源页 (App version: v708)
+
+Current owner: Codex. Last synchronized base checked: github/main 6ec6538.
+作品灵感内提供员工来源页入口，按需验证会话。仅服务端配置经核对的 14 项，未配置时拒绝访问。无旧图库、每日 Pin 或轮播写入。上线须通过完整门禁并验证真实员工会话。回退时停用新函数并以更高版本撤下入口。
+
 <!-- academy-reviewed-inputs:1cbe08eaf3c8bdf10f2cb304b7ffb63437a2d886ed328214179c1344449add8a -->
 ## 2026-12-20 · Reviewed academy publication candidate (App version: v707 unchanged)
 

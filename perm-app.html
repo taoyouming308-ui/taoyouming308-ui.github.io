@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-version="707" data-read-sync-rollout="default-on">
+<html lang="zh-CN" data-version="708" data-read-sync-rollout="default-on">
 <head>
 <meta charset="UTF-8">
 <link rel="preconnect" href="https://pdssrmpeiuwvxzsgschm.supabase.co" crossorigin>
 <link rel="preload" as="image" fetchpriority="high" href="https://taoyouming308-ui.github.io/img/showcase_45_%E7%9F%AD%E5%8F%91_2026-06-14T09-25-44.jpg">
-<link rel="preload" as="script" href="data-read-client.js?v=707">
-<link rel="preload" as="script" href="scoped-read-codec.js?v=707">
-<link rel="preload" as="script" href="scoped-read-sync.js?v=707">
-<link rel="preload" as="script" href="studio-navigation.js?v=707">
-<link rel="preload" as="script" href="app-shell-client.js?v=707">
-<link rel="preload" as="style" href="perm-academy.css?v=707">
+<link rel="preload" as="script" href="data-read-client.js?v=708">
+<link rel="preload" as="script" href="scoped-read-codec.js?v=708">
+<link rel="preload" as="script" href="scoped-read-sync.js?v=708">
+<link rel="preload" as="script" href="studio-navigation.js?v=708">
+<link rel="preload" as="script" href="app-shell-client.js?v=708">
+<link rel="preload" as="style" href="perm-academy.css?v=708">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f3f2ed">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1074,8 +1074,8 @@ body {
   body.hair-modal-open{background:var(--soft-app-page)!important}
   body.hair-modal-open #hair-analysis-modal{background:var(--soft-app-page)}
 </style>
-<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=707" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
-<link rel="stylesheet" href="customer-design-archive.css?v=707" media="print" onload="this.media='all'">
+<link id="perm-startup-style" rel="stylesheet" href="perm-academy.css?v=708" media="print" onload="this.dataset.loaded='true';this.media='all'" onerror="this.dataset.failed='true'">
+<link rel="stylesheet" href="customer-design-archive.css?v=708" media="print" onload="this.media='all'">
 </head>
 <body>
 <!-- Visible before any startup dependency; no account or business data is stored here. -->
@@ -1534,6 +1534,7 @@ body {
       <p>从真实作品中找到下一次设计方向。</p>
     </header>
 
+    <details id="staff-inspiration" style="padding:14px 18px"><summary>员工参考 · 12月22日来源页</summary><div aria-live="polite"></div></details>
     <!-- 筛选导航 -->
     <div class="filter-nav" id="filter-nav">
       <button class="filter-btn on" data-filter="all">全部</button>
@@ -1787,6 +1788,7 @@ body {
       _showcaseTimer = setInterval(function(){ if (isForegroundFeature('showcase')) loadShowcase(); }, 30000);
     }
     function stopShowcasePoll() {
+      window.closeStaffInspiration?.();
       if (_showcaseTimer) { clearInterval(_showcaseTimer); _showcaseTimer = null; }
     }
     // 页面可见性变化时暂停/恢复
@@ -3433,14 +3435,15 @@ body {
 
 <script data-startup>window.ZysyrStartup.lock(['home-page','app-content']);</script>
 <script src="staff-access-client.js?v=539"></script>
-<script src="employee-reports.js?v=707"></script>
-<script src="customer-design-archive.js?v=707"></script>
-<script defer src="aesthetic-study.js?v=707"></script>
-<script async src="aesthetic-daily.js?v=707"></script>
-<script async src="hair-calculator-dialog.js?v=707"></script>
-<script src="aesthetic-knowledge.v1.js?v=707"></script>
-<script src="hair-vision-training.v1.js?v=707"></script>
-<script src="aesthetic-growth.v2.js?v=707"></script>
+<script src="employee-reports.js?v=708"></script>
+<script src="staff-inspiration.js?v=708"></script>
+<script src="customer-design-archive.js?v=708"></script>
+<script defer src="aesthetic-study.js?v=708"></script>
+<script async src="aesthetic-daily.js?v=708"></script>
+<script async src="hair-calculator-dialog.js?v=708"></script>
+<script src="aesthetic-knowledge.v1.js?v=708"></script>
+<script src="hair-vision-training.v1.js?v=708"></script>
+<script src="aesthetic-growth.v2.js?v=708"></script>
 <script>
 /* ─────────────────────────────────────────
    DATA STORE
@@ -6922,6 +6925,7 @@ function initApp() {
     });
   }
 
+  window.initStaffInspiration?.(SUPABASE_URL,SUPABASE_KEY,verifiedEmployeeSession);
   EmployeeReports.init({url:SUPABASE_URL,key:SUPABASE_KEY,session:verifiedEmployeeSession});
   // Retire only the old plaintext booking list cache. Preserve sign-in, drafts and other application storage.
   try {
@@ -14145,10 +14149,10 @@ window.renderHairServicePhoto = function(photoType) {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script defer src="data-read-client.js?v=707"></script>
-<script defer src="scoped-read-codec.js?v=707"></script>
-<script defer src="scoped-read-sync.js?v=707"></script>
-<script defer src="studio-navigation.js?v=707"></script>
-<script defer src="app-shell-client.js?v=707"></script>
+<script defer src="data-read-client.js?v=708"></script>
+<script defer src="scoped-read-codec.js?v=708"></script>
+<script defer src="scoped-read-sync.js?v=708"></script>
+<script defer src="studio-navigation.js?v=708"></script>
+<script defer src="app-shell-client.js?v=708"></script>
 </body>
 </html>

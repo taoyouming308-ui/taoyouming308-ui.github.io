@@ -1,10 +1,10 @@
 /** Exact additive migration, disposable PG17, source SELECT-only service role. */
 import assert from 'node:assert/strict';
 import {execFileSync,spawn} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {randomUUID,createHash} from 'node:crypto';
 const container='design-admin-binding-synthetic-'+randomUUID(),db='design_admin_binding_synthetic';
-const docker=process.platform==='darwin'?'/usr/local/bin/docker':'/usr/bin/docker';
+const docker=process.platform==='darwin'||!existsSync('/usr/bin/docker')?'/usr/local/bin/docker':'/usr/bin/docker';
 const run=(args,input)=>execFileSync(docker,args,{input,encoding:'utf8',timeout:30000,stdio:['pipe','pipe','pipe']});
 const q=v=>"'"+String(v).replaceAll("'","''")+"'",hash=v=>createHash('sha256').update(v).digest('hex');
 const sql=(s,role='postgres')=>run(['exec','-i','-e','PGOPTIONS=-c statement_timeout=5000 -c lock_timeout=100',container,'psql','-X','-qAt','-w','-h','127.0.0.1','-U',role,'-d',db,'-v','ON_ERROR_STOP=1'],s).trim();
