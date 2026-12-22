@@ -1,5 +1,12 @@
 <!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
 
+## 2026-12-22 · Aesthetic training: hearing-aid ear zone and functional micro-asymmetry (App version: v708 unchanged)
+
+- Current owner: Codex content publisher. Latest protected `github/main` is `2b9b7045`/v708; preserve all sixty-eight prepared cases through December 21 and append only unique stable ID `aesthetic-2026-12-22`.
+- The new case trains a bilateral exposed-ear Bixie against a right behind-the-ear hearing aid, glasses and occasional mask strap, with fine low-support temples, coarse dense 2A ear-back hair, forward-up growth, three-minute styling and a six-to-eight-week interval. It includes one original AI-generated fictional current-state front/right-profile/back WebP, five explicit conditions, one core A/B question, seven conditional reference answers and five unscored recaps.
+- Scope remains the new aesthetic feed, generated compact current lesson and per-lesson file, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync, medical claim or automation changes.
+- The preceding exact-head protected run passed training, browser, finance, sync and handoff checks but failed the final shared gate in four pre-existing customer-history backlog tests raising `ResumeInvalid`. Do not bypass or merge. This exact new head requires a fresh protected run, normal merge, Pages success and exact live feed/image/App readback before claiming synchronization.
+
 ## 2026-12-21 · Aesthetic training: wide-angle selfie proportion versus real face-frame structure (App version: v707 unchanged)
 
 - Current owner: Codex content publisher. Latest protected `github/main` is `17e251d0`/v707; preserve all sixty-seven prepared cases through December 20 and append only unique stable ID `aesthetic-2026-12-21`.
