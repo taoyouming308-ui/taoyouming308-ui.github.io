@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-20",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权与隐私核验角色（非独立实验室或真人审稿）",
+  "reviewedAt": "2026-12-20T00:28:24Z",
+  "approvalReference": "本轮用户已授权每日内容发布；ChatGPT实际复核SCCS第8页、J-STAGE原始研究及PubMed综述，区分证据和教学推演，原创三图且无顾客数据；不代表外部专家批准。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "sccs",
+      "verified": true,
+      "basis": "官方科学意见第8页3.1.9；收录特定凝胶稳定性资料，非全部成品的现场实验。 已实际核对公开来源，保留限制。"
+    },
+    {
+      "id": "air",
+      "verified": true,
+      "basis": "原始现场测量，采用HPLC等方法；单一东京门店，2012年在线发表。 已实际核对公开来源，保留限制。"
+    },
+    {
+      "id": "kinetics",
+      "verified": true,
+      "basis": "2021年1—2月专业综述，讨论单丝拉伸动力学证据与方法限制。 已实际核对公开来源，保留限制。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本次依据概念自行绘制的SVG，无第三方图像或真实人物资料。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本次依据概念自行绘制的SVG，无第三方图像或真实人物资料。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本次依据概念自行绘制的SVG，无第三方图像或真实人物资料。"
+    }
+  ],
+  "contentSha256": "421343884c5ace0bbc78537e35ee7436294fc43068be4d6628e32bc9a08f7290",
+  "assetSha256": {
+    "assets/2026-12-20/figure1.svg": "a013d4ce1543fb6c4beaf2f6fa79e95e3ce9aa50e5e9c89de810cf912458e712",
+    "assets/2026-12-20/figure2.svg": "c25c932d42f0eead6d2b9202d20de8f722f83d88a4746e7751f56ee59e03b588",
+    "assets/2026-12-20/figure3.svg": "3773d712a87cde201a6be8fd1ecba068bb1c70750c69fb44a4d16c091dbda816"
+  }
+}

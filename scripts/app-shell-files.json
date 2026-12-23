@@ -13,6 +13,7 @@
   "scoped-read-codec.js",
   "scoped-read-sync.js",
   "employee-reports.js",
+  "staff-inspiration.js",
   "frontdesk-business-details.js",
   "frontdesk-manifest.json",
   "frontdesk-minimal.css",

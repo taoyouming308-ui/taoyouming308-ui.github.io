@@ -1,5 +1,4 @@
-<!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
-
+## 2026-12-22 · 员工参考来源页 (App version: v708)
 ## 2026-12-23 · Aesthetic training: uneven natural-gray transition and staged silhouette (App version: v708 unchanged)
 
 - Current owner: Codex content publisher. Latest protected `github/main` is `2b9b7045`/v708; preserve all sixty-nine prepared cases through December 22 and append only unique stable ID `aesthetic-2026-12-23`.
@@ -56,6 +55,64 @@
 - Scope remains the aesthetic feed, generated compact current lesson and per-lesson file, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
 - Local content/protocol/version checks passed. The pinned Chromium executable and Docker are absent locally, so browser and PostgreSQL gates must run in trusted protected CI. Normal merge, Pages success and exact live feed/image/App readback remain mandatory before claiming synchronization; no prior unrelated gate failure may be bypassed.
 
+Current owner: Codex. Last synchronized base checked: github/main 6ec6538.
+作品灵感内提供员工来源页入口，按需验证会话。仅服务端配置经核对的 14 项，未配置时拒绝访问。无旧图库、每日 Pin 或轮播写入。上线须通过完整门禁并验证真实员工会话。回退时停用新函数并以更高版本撤下入口。
+
+<!-- academy-reviewed-inputs:1cbe08eaf3c8bdf10f2cb304b7ffb63437a2d886ed328214179c1344449add8a -->
+## 2026-12-20 · Reviewed academy publication candidate (App version: v707 unchanged)
+
+- Current owner: ChatGPT content publisher. Last synchronized base checked: github/main 17e251d065cc44c184a335e670c3759153efd040.
+- Dates: 2026-12-20. Original reviewed drafts and local figures are preserved; no new scientific approval is generated.
+- Dated HTML, complete descending catalog and known-course fallback are rendered with the trusted main publisher. Existing lessons and all business code stay unchanged.
+- Cloud baseline backup is a prerequisite. Full pre-push, exact-head protected Validate shared app, normal merge and main/Pages readback are still required. Preparation is not publication.
+- A GITHUB_TOKEN preparation commit alone does not trigger the protected PR checks; the connected publisher must make the final status commit, then verify its exact head.
+
+<!-- academy-reviewed-inputs:9878ceaaa388f108bb838c949f2b402a9b62261df3c5149a57bf018118e3255a -->
+
+## 停用月报股东确认 (App version: v707)
+
+- Current owner: Codex. Last synchronized base checked: github/main 117774a (v706). Release requires both Pages and operations-api.
+- 停止员工端待办及报表端提交、确认和已阅写入，保留原授权报表查看和历史记录。无迁移、无业务数据回填。旧静态脚本只供旧版本加载，新版本不引用。
+- 模拟接口、手机和桌面浏览器尺寸、权限撤回、隔离库历史保护检查通过。回滚：恢复发布前核对过的函数包，前端按更高版本恢复，不修改历史记录。
+
+## 作品大图居中 (App version: v706)
+
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate, not published.
+- 仅调整作品大图布局和打开时的滚动位置。WebKit 和 Chromium 模拟 393×852 居中、375×600 滚动及重新打开检查通过。
+
+## 作品灵感灰白底 (App version: v705)
+
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate on top of unpublished v704.
+- 作品页和大图切换为浅色，保留分析卡隐藏。Chromium、WebKit 手机尺寸模拟检查底色、标题、筛选、原帖链接、重新打开和返回首页样式复位通过。未发布。
+
+## 作品灵感大图精简 (App version: v704)
+
+- Current owner: Codex. Last synchronized base checked: github/main fa945c6 (v703). Local candidate.
+- 仅在作品灵感大图隐藏分析卡，不修改作品、分类、原帖链接或业务数据。Chromium 和 WebKit 模拟手机宽度检查标题、返回、再次打开和原帖链接通过；分页、前台读取、版本和缓存检查通过。未发布。
+
+## 2026-12-18 · 作品灵感分类和历史浏览 (App version: v703)
+
+- Current owner: Codex. Last synchronized base checked: github/main fb308e91 (v702).
+- 使用作品灵感原有分类与双列展示。读取已通过的作品，每批 100 张，按编号从新到旧浏览。保留首页轮播及普通员工提审流程。
+- 外部参考在详情中标明 Pinterest 原帖。每日索引只用于同日限量、跨日去重，无图片文件、无客户信息。已应用的独立增量迁移不重复执行。未更改原图库表和权限。
+
+## 2026-12-16 · 预约只读巡检 (App version: v702)
+
+- Current owner 为 Codex。Last synchronized base checked 为 github/main c774a173。
+- 在已有健康巡检中读取预约任务的状态和日期记录，校验本轮写入覆盖范围、时间、失败及冷却。相同预约提示去重，保留巡检失败返回值和其他任务的告警。
+- 仅发布 check_mgj_sync_health.py。四端一致性保持未核实，自动恢复关闭。合并后只替换巡检脚本，按原调度自然运行后检查报告，不安装整套运行文件。
+
+## 2026-12-16 · Finance voucher reading (App version: v702)
+
+- Current owner: Codex. Last synchronized base checked: github/main 31206ae7 (v701). Review branch only. No Pages or Edge deployment.
+- Initialize the archive reader only inside the authorized Word path. Keep unrelated account and staff session startup independent of voucher dependencies.
+- Bind the original per-cell monthly trace handlers only after non-amount cells lose their trace attributes. Keep the v472 workbench guard intact.
+- Reserve a stable viewing area for multi-photo lists. Check jumping to the final card before preceding photos finish. Zoom must retain full resolution.
+- Preserve the existing report scope, temporary link expiry, page order, library confirmation and accounting paths. Viewport reads use at most two mobile slots. The optional source panel can arrive after startup.
+- Edge keeps one verified archive up to 12 MiB for at most 30 seconds per worker. Authorize every call, including cache hits. Never cache a signed URL or an extracted photo in the worker.
+- ZYSYR_VOUCHER_PREVIEWS is off by default. Only enable after storage transformation entitlement, private signed delivery and cost review. Older Edge remains compatible. See docs/finance-release-runbook.md.
+- Run node scripts/test-voucher-reading.mjs and node scripts/test-voucher-images-mobile.cjs, verify popup and on-page fallback, then retest on physical older iOS. No store reads, uploads or accounting writes are part of this review.
+
 ## 2026-12-15 · Finance report reading and voucher photos (App version: v701)
 
 - Current owner: Codex. Last synchronized base checked: github/main 71252e3e (v700). Candidate for review.
@@ -79,13 +136,6 @@
 - The customer ledger reads both sources for an inclusive date range, keeping the existing store and phone filters. A single date retains day reads. Ranges use live responses and reject missing or mismatched bounds. No changes to data, permissions, report classification or edits.
 - Run the frontdesk API regression, scoped read tests, Chromium and WebKit preview and shared release checks. Before Pages activation, verify the compatible frontdesk-api with the existing deployed dependencies. Its live salon-report-catalog differs from main. Preserve that dependency unchanged for this release.
 - Verify the protected head and public assets before reporting publication. Keep manual refresh and use a higher version for rollback.
-
-## 2026-12-14 · Aesthetic training: mixed texture, light wolf cut and workday low tie (App version: v699 unchanged)
-
-- Current owner: Codex content publisher. Rebased the existing focused candidate onto protected `github/main` `a3e8a558`/v699; preserve all sixty prepared cases through December 13 and append only unique stable ID `aesthetic-2026-12-14`.
-- The new case trains a high-layer light wolf-cut reference against a broad-head/narrow-shoulder visual relationship, fine straight low-support surface, coarse irregular S-bend underlayer, five-day work low tie, three-minute/no-iron styling and a ten-to-twelve-week interval. It includes one original AI-generated fictional current-state triptych WebP, five explicit conditions, one core A/B question, six conditional reference answers and five unscored recaps.
-- Scope remains the aesthetic feed, compact current-lesson index, matching fictional image, transparent review record and public change/handoff notes only. No App/runtime/version, retired academy feed, calculator, customer, finance, database/backend, login/permissions, business sync or automation changes.
-- Existing focused PR #215 is being revalidated on v699 because the preceding exact-head run stopped at four customer-history `ResumeInvalid` errors. Do not bypass or merge unless the new exact-head protected run is fully successful. Pages and exact live feed/image/App readback remain mandatory before claiming synchronization.
 
 ## 2026-12-13 · Employee performance round three (App version: v698)
 
@@ -111,20 +161,6 @@
 - Center the wordmark, keep the existing carousel unobstructed, group shortcuts in one navigation area and retain the complete brand text in the drawer. The offline demo and review captures stay local.
 - Reuse the home menu actions for direct access and expose the existing booking analysis action as a button. Keep eligibility, explicit creation, permissions, analysis fields and persistence intact. Scope prefill to the opened form and ignore stale booking results when navigating away. A local custom element indexes eight parts of the mounted form and restores the previous scroll position. Other entry points only carry the shared version update.
 - Local Chromium and WebKit tests use synthetic data for same-day repeat bookings, navigation and delayed results. No live customer or backend changes. Verify the protected merge and read back both the employee page and the versioned navigation script from Pages. Keep the user-controlled update prompt.
-
-## 2026-12-13 · Aesthetic training: slick-back reference, mature hairline boundary and no-product routine (App version: v699 unchanged)
-
-- Current owner: Codex content publisher. Rebased the focused content candidate onto protected `github/main` `c581e0e7`/v698 after v696–v698 advanced the App; start version/integrity/handoff gates and the December 13 recovery archive completed before edits. Preserve all fifty-nine prepared cases through December 12 and append only unique stable ID `aesthetic-2026-12-13`.
-- Scope is content-only: one original AI-generated fictional current-state four-view WebP, five explicit condition groups, one A/B direction question, six conditional reference-answer sections and five unscored recap fields. The case separates visible face/hairline/outline relationships from fictional three-year stability, zonal texture, presentation routine, no-product constraint and maintenance interval; it makes no hair-loss diagnosis.
-- Default reasoning favors partial forehead exposure with diagonal mixed direction and low-to-mid side support over copying a fully slicked-back, high-short-sided reference. It documents A's reference similarity, B's natural-variation cost, wet/dry and customer-priority switch conditions, two-minute dry/hat recovery/eight-to-ten-week stop signals, and medical-referral boundaries for reported recent change. No haircut, hairline assessment, home reproducibility or long-term result is claimed as performed or proven; no user score is invented.
-- Restricted files remain untouched: no App/runtime/version, retired academy feed or entry, calculator, customer, finance, database/backend, login/permissions, business synchronization, scheduler or automation changes. Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory before reporting synchronization; the earlier unrelated customer-history `ResumeInvalid` failure is rechecked only through the latest-main protected gate and is not bypassed or repaired in this content task.
-
-## 2026-12-12 · Aesthetic training: visual head size, broad uniform shoulders and close-fitting bob (App version: v699 unchanged)
-
-- Current owner: Codex content publisher. Fresh focused worktree from protected `github/main` `0b8a4d6a`/v695; start version/integrity/handoff gates and the December 12 recovery archive completed before edits. Preserve all fifty-eight published cases through December 5 and append only unique stable ID `aesthetic-2026-12-12`.
-- Scope is content-only: one original AI-generated fictional current-state four-view WebP, five explicit condition groups, one A/B proportion question, six conditional reference-answer sections and five unscored recap fields. The case separates visible relative head-neck-shoulder silhouette from fictional zonal texture, structured uniform, ear-tuck routine and maintenance conditions.
-- Default reasoning favors a compact bob with controlled temple-to-occipital support over copying a fully flattened chin-length reference. It documents A's immediate reference similarity, B's proportion/maintenance tradeoff, uniform-on switch conditions and natural-fall/ear-tuck/three-minute-dry stop signals. No haircut, uniform trial, home reproducibility or twelve-week result is claimed as performed or proven; no user score is invented.
-- Restricted files remain untouched: no App/runtime/version, retired academy feed or entry, calculator, customer, finance, database/backend, login/permissions, business synchronization, scheduler or automation changes. Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback are mandatory before reporting synchronization.
 
 ## 2026-12-11 · Dot hair-analysis direct entry candidate (App version: v695)
 
