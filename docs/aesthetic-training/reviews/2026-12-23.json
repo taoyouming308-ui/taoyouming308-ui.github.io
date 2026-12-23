@@ -1,0 +1,43 @@
+{
+  "batch": "aesthetic-2026-12-23",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "2b9b7045522a75b1093eccf790b4c301dc096dd7",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "evidenceStrength": "Original conditional design reasoning, not proof of measured face, skull, neck or shoulder proportions, true gray distribution, zonal diameter or density, growth direction, dye residue, wet-to-dry behavior, home reproducibility, or that the proposed haircut has been performed and maintained",
+  "contentReview": {
+    "reviewer": "Codex preparer; not independent human expert certification",
+    "scope": "One fictional uneven natural-gray grow-out versus uniformly silver Bixie reference case, with fine temple support, dense darker back, no bleach or future dye, seven conditional reference answers and five unscored recaps",
+    "checks": [
+      "All sixty-nine prepared feed objects remain preserved; one unique stable December 23 ID is appended",
+      "Visible current outline and visible color distribution are separated from fictional zonal texture, gray percentages, dye history, styling and maintenance settings",
+      "A/B benefits, costs, priorities, live checks, stop conditions and switch signals are explicit; no haircut, color transition or maintenance result is presented as completed",
+      "Generated mobile WebP shows one consistent fictional adult in current-state front, true-right-profile and back views with complete head, haircut baseline, neck and shoulders; it does not show a design result",
+      "No user answer is invented; all five recap fields are unscored and state that personal performance cannot yet be evaluated"
+    ],
+    "limits": [
+      "Actual anatomy, gray distribution, diameter, density, growth direction, dye residue, shrinkage and reference compatibility are not established by the image; case-only settings require live verification",
+      "Clip simulation and staged trims can guide choice but cannot guarantee a uniform silver result without bleach or future color",
+      "Reference-answer B is a conditional default, not a unique correct answer",
+      "Exact-head protected CI, normal merge, Pages success and exact live feed/image/App readback remain mandatory"
+    ]
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-23-uneven-gray-transition.webp",
+    "sha256": "104695f2c6ed9f2b240106fb667abad833370fb81d2ded9d99f38cb0013d2d29",
+    "dimensions": "1774x887",
+    "bytes": 156960,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "b1eae66e37abb97ead3ddc42045fe5159625ebf564f0c8bdb129ff3680664107",
+    "caseCanonicalSha256": "2f9e28edd70a9b04af2c674033007c8116ce2afa8dccb3a8f0072e74851e96f7"
+  },
+  "localChecks": {
+    "content": "build/check, test-aesthetic-daily (70 cases), aesthetic-system, study, study-Edge and 11 coach endpoint tests passed; local version, release-integrity, agent-handoff and app smoke checks also passed on the content worktree",
+    "browser": "not runnable locally: the pinned Playwright Chromium executable is absent; exact protected CI daily, study, admin and related browser gates remain mandatory",
+    "sql": "not runnable locally: Docker availability not assumed; exact protected CI PostgreSQL gate remains mandatory",
+    "protectedCI": "fresh exact-head run required; prior exact-head final shared publication gate failed in four pre-existing customer-history backlog tests raising ResumeInvalid and must not be bypassed"
+  }
+}
