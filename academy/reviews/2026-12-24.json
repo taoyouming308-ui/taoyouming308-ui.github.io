@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权与隐私自审（非独立专家审稿）",
+  "reviewedAt": "2026-12-24T00:47:00Z",
+  "approvalReference": "用户已授权日更内容；本轮核对期刊资料、PubMed摘要及微CT实验方法，限制明确；三图原创，模拟案例，无顾客信息。仅为真实自审，不代表外部批准。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "ct",
+      "verified": true,
+      "basis": "原始离体微CT研究；2025年2月刊载，低、中、高卷曲各选三根短样段进行三维观察，样本有限。核对期刊资料、公开摘要及实验方法。"
+    },
+    {
+      "id": "review",
+      "verified": true,
+      "basis": "2014年8月刊载的专业综述，部分成因模型为理论假说；已核对公开摘要。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮根据几何和人物设计自行绘制SVG，不使用第三方图像或顾客资料。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮根据几何和人物设计自行绘制SVG，不使用第三方图像或顾客资料。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮根据几何和人物设计自行绘制SVG，不使用第三方图像或顾客资料。"
+    }
+  ],
+  "contentSha256": "becf897dcd6420e385629a576f3b563467a7cf155951439d7a9c235a21de301d",
+  "assetSha256": {
+    "assets/2026-12-24/figure1.svg": "ea5bac36cd4c6babfbb4b52f8dca7a388e0aa59177bd10f59ea0ec90610b6d53",
+    "assets/2026-12-24/figure2.svg": "dedc5bda78cdd714f90f04610287107be7719d2cd08383a74495c43a06a2ba0e",
+    "assets/2026-12-24/figure3.svg": "3fb2dec820aa83db984a271a0774759fdaaac7d7e67a17bdcefb6194ca6e1cdd"
+  }
+}
