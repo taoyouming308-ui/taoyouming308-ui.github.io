@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权与隐私核验角色（非独立专家）",
+  "reviewedAt": "2026-12-23T00:22:00Z",
+  "approvalReference": "用户授权每日内容正常受保护发布。本轮实际核对J-STAGE、PubMed和Wiley公开摘要，未声称外部专家审批，原创SVG及模拟案例无真实顾客资料。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "protein",
+      "verified": true,
+      "basis": "J-STAGE标注1987-12-10发表（卷期标1988），原始离体研究；测量溶出蛋白、断裂与成卷，产业研究；核对公开摘要。 已核对公开摘要并保留限制。"
+    },
+    {
+      "id": "repeat",
+      "verified": true,
+      "basis": "2008年5—6月原始离体研究；比较数字热烫、传统卷绕及两种配方，测蛋白、机械及SEM；核对公开摘要。 已核对公开摘要并保留限制。"
+    },
+    {
+      "id": "sulfur",
+      "verified": true,
+      "basis": "1989年10月原始离体研究，氨基酸分析及含硫物料平衡，核对Wiley公开摘要。 已核对公开摘要并保留限制。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，未使用第三方图像或真实人物资料"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，未使用第三方图像或真实人物资料"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，未使用第三方图像或真实人物资料"
+    }
+  ],
+  "contentSha256": "2ce5965d66d89a0dbf190bf15f34ff375ef0a6425e0bda81023983166097fb4c",
+  "assetSha256": {
+    "assets/2026-12-23/figure1.svg": "8a9e27a08aed953936d3c8411280ad9bd2ef5afe291d11b7e5ab79ca35e77d3c",
+    "assets/2026-12-23/figure2.svg": "4e209edc0b1f181ea21dc194ee12caf8d005df5b37fe0a1b1fc3648d994bca9f",
+    "assets/2026-12-23/figure3.svg": "5d88ce20837d391018eb653717b2300a02e97cdd4e94541e803d7dca71f890b1"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "state": "preparation_verified_pending_protected_checks",
+  "published": false,
+  "dates": [
+    "2026-12-23"
+  ],
+  "baseSha": "2b9b7045522a75b1093eccf790b4c301dc096dd7",
+  "inputHeadSha": "24f667d71b87f7cea18f1f2579ff50447ce69396",
+  "preparedHeadSha": "5f6fdfef896815b239ce129ced642174f53705d1",
+  "preparationRun": 51207818036,
+  "preparationArtifact": 17611341868,
+  "preparationArtifactSha256": "2b6c6dae7f0c4a0d8d88aa4ea833ab86ec31e14619afa697e2d31032bb079458",
+  "backupArtifact": 17610806138,
+  "preparationBackupZipSha256": "5aadce15f4dd02d46760270afc89a87aad76264f5dc95d1f2811d8a3a4540987",
+  "preparationBackupArchiveSha256": "0bdba631ba734772b79dcf51dc6135304ec8bc28c84778b0de3a49d6f29638a3",
+  "baselinePreflightRun": 51207160390,
+  "baselineBackupArtifact": 17610128595,
+  "baselineBackupZipSha256": "69e430fd1c64d4fc73ef48d488323bcec972c459783c464cb8b3f52e9daf851b",
+  "baselineBackupArchiveSha256": "38d66d1bcb5deaf8fe6ee1a061d10b7791d6a098f5c45f510e4e10ffa0aefbdc",
+  "contentBindingSha256": "fee038264755d2b1d0425ca376f8563678c08c9dbc38cdf3383bb070ec04dcb3",
+  "reviewedAt": "2026-12-23T00:22:00Z",
+  "verifiedAt": "2026-12-24T00:45:00Z",
+  "verification": {
+    "cloudPrepJob": "success; run 51207818036",
+    "fullPrePush": "success in prepare-content-branch",
+    "generatedHtmlMatchesPreparedArtifactSha256": true,
+    "localSvgMatchesReviewedContentHash": true,
+    "lessonRenderedFigures": 3,
+    "mainBaselineUnmoved": true,
+    "branchFastForwarded": true,
+    "sourceAndRightsReviewExists": true,
+    "canonicalReviewDraftSha256Matches": true,
+    "catalogItems": 37,
+    "allPreviouslyPublished36CatalogEntriesPreserved": true,
+    "staticFallbackIncludesAllEntries": true,
+    "preparedChangesOnlyDatedAcademyAndRequiredHandoff": true,
+    "notPublication": true,
+    "readbackMethod": "Downloaded and independently hashed three artifact ZIPs, both inner archives, and eight remote UTF-8 files at exact prepared head; verified canonical draft and binding, HTML against artifact, SVG against review, existing 36 entries and all 37 fallback links, 11-file compare scope and successful backup and prep steps. Final checks pending."
+  },
+  "fileSha256": {
+    "academy/2026-12-23.html": "31606dce89bd063ccb2c2d2019980a215b1790c82625236029d9a0abca155564",
+    "academy/catalog.json": "213b2434f4f0542efb222adb24009a0fe0d0ea2f365f4eb3899b4c02099bc6b4",
+    "academy/index.html": "c8048b6c7e30a47418cf0e6ee0609f150ac98399118459b5af69bddcff99144f",
+    "academy/drafts/2026-12-23.json": "823f037ef597dc4e53c896e943e0d7dd73821147c207b46d9621fd542da7e619",
+    "academy/reviews/2026-12-23.json": "a96b23c6388b055b8e84c350e8bdf8ee00a9d63938f32a75ac1713528f8ef7c3",
+    "academy/assets/2026-12-23/figure1.svg": "8a9e27a08aed953936d3c8411280ad9bd2ef5afe291d11b7e5ab79ca35e77d3c",
+    "academy/assets/2026-12-23/figure2.svg": "4e209edc0b1f181ea21dc194ee12caf8d005df5b37fe0a1b1fc3648d994bca9f",
+    "academy/assets/2026-12-23/figure3.svg": "5d88ce20837d391018eb653717b2300a02e97cdd4e94541e803d7dca71f890b1"
+  },
+  "remaining": [
+    "Exact final-head backup-main and Validate shared app success",
+    "Recheck main and expected head; mark ready and normally merge",
+    "Verify actual Pages files against merged main SHA256"
+  ]
+}
