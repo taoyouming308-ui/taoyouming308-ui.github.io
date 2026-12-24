@@ -1,0 +1,24 @@
+{
+  "batch": "aesthetic-2026-12-24",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "2b9b7045522a75b1093eccf790b4c301dc096dd7",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "contentReview": {
+    "reviewer": "Codex preparer; not independently certified",
+    "scope": "One fictional collarbone lob case with a daily low-ponytail length constraint, six reference answers and five unscored self-checks",
+    "limits": "The image shows current loose hair only; actual anatomy, density, texture, dry return, haircut performance and ponytail retention are not established. Conditional alternatives depend on live testing and customer preference."
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-24-low-ponytail-face-frame.webp",
+    "sha256": "a5b443e36b8684778ad705cb3c210aa4f791366d059aab2657632117f1979627",
+    "dimensions": "1774x887",
+    "bytes": 146950,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "32a573d04923e014250ecd8edfc62b409a360819bd9f72e44f4a39fd67368961",
+    "caseCanonicalSha256": "45dc4986df338c5161ba6bde822409a9474377b3f5c71a6afb9fc9b2cd64114c"
+  }
+}

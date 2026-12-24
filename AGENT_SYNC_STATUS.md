@@ -1,3 +1,9 @@
+## 2026-12-24 · Aesthetic training: low ponytail and face-frame length (App version: v708 unchanged)
+
+- Current owner: Codex. Latest protected main checked at `2b9b7045`; candidate extends PR #215 and preserves the existing 70 feed objects. Daily backup created before content edits.
+- Stable `aesthetic-2026-12-24` compares the visible collarbone outline with fictional work constraints, zonal texture and an undisplayed cheekbone-layer reference. One original AI current-state WebP, six conditional answers and five unscored self-checks. No actual tie-up, haircut, anatomy measurements or results asserted.
+- Only content, generated lessons, image and audit/handoff notes. Exact-head protected CI, normal merge, Pages success and live feed/image verification are mandatory. No change to business sync or its failing tests.
+
 ## 2026-12-22 · 员工参考来源页 (App version: v708)
 ## 2026-12-23 · Aesthetic training: uneven natural-gray transition and staged silhouette (App version: v708 unchanged)
 
