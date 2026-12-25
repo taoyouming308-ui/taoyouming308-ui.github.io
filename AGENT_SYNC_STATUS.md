@@ -1,3 +1,9 @@
+## 2026-12-25 · Aesthetic training: grown-out clipper step (App version: v708 unchanged)
+
+- Current owner: Codex. Latest protected main checked at `eefc3502`; clean isolated content branch and daily backup. All 71 earlier feed objects preserved.
+- One fictional current-state AI triptych, six conditional design answers and five unscored self-checks on checking a clipper step before adding occipital volume. No actual skull measurements or finished cut asserted.
+- Only content, generated lessons, image and records. Exact-head protected CI, normal merge, Pages deployment and live readback remain mandatory. No app or business code changed.
+
 ## 2026-12-24 · Aesthetic training: low ponytail and face-frame length (App version: v708 unchanged)
 
 - Current owner: Codex. Latest protected main checked at `2b9b7045`; candidate extends PR #215 and preserves the existing 70 feed objects. Daily backup created before content edits.
