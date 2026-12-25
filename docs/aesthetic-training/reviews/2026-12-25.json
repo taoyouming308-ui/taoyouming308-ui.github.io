@@ -1,0 +1,24 @@
+{
+  "batch": "aesthetic-2026-12-25",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "eefc3502cb9a66b7252a9c977fbb4211bc399dea",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "contentReview": {
+    "reviewer": "Codex preparer; not independently certified",
+    "scope": "One fictional clipper-step case; six conditional reference answers and five unscored self-checks.",
+    "limits": "The image shows only current outer contour; skull form, diameter, density, direction, behavior and outcome are not established."
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-25-grown-out-clipper-step.webp",
+    "sha256": "b133b57af29ad5297c4dd4a7d4d9d521a5f1705013b348977ea6547b706daa88",
+    "dimensions": "2172x724",
+    "bytes": 144396,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  },
+  "hashes": {
+    "feedRawSha256": "4db4c0ed0b586afbb0e4b93c47cdad9626fd58243b3400d938718a0ef798b5a5",
+    "caseCanonicalSha256": "b15c69e61e78315e825534b3e12bbcfaa8485ef4c855c8dbc60422c3172855dd"
+  }
+}
