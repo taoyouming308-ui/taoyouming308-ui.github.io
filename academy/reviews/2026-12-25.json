@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-25",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权与隐私自审（非独立专家）",
+  "reviewedAt": "2026-12-25T00:47:05.718Z",
+  "approvalReference": "用户授权日更；本轮核对2011年原始全文及2019年期刊摘要，标明研究局限；三图原创，模拟人物，无顾客资料。真实作者自审，非外部批准或新增科学验证。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "lee",
+      "verified": true,
+      "basis": "原始离体实验，公开全文及方法结果已核对；重复30次洗干并以SEM/TEM观察。"
+    },
+    {
+      "id": "lima",
+      "verified": true,
+      "basis": "原始离体夹板和热分析、光谱及显微研究；核对期刊公开摘要，小样本且实验条件特定。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮依据材料学与设计逻辑自绘SVG，不使用第三方图像或真实顾客资料。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮依据材料学与设计逻辑自绘SVG，不使用第三方图像或真实顾客资料。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮依据材料学与设计逻辑自绘SVG，不使用第三方图像或真实顾客资料。"
+    }
+  ],
+  "contentSha256": "62623c44ce487a3799de1757e4f3a13da433fc53fe7cd0eef0ee9ae74096f688",
+  "assetSha256": {
+    "assets/2026-12-25/figure1.svg": "4673545b93ba2367975aef644eba5415975c07a627da8adddfa1946bcf2546d0",
+    "assets/2026-12-25/figure2.svg": "2d4cd7312dbcbd968681ee7a820ba891aead6d1d3362d6e332a62bddae33fc12",
+    "assets/2026-12-25/figure3.svg": "3869ebd3fe1253f1d9536de1aa228441203cb3b10a99a27d078fcc2edf640fc4"
+  }
+}
