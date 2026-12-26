@@ -1,3 +1,12 @@
+<!-- academy-reviewed-inputs:b46d70e3117188a1d99343d244864db2c497f9b0d294e9d37ba3cbcfe3df7d32 -->
+## 2026-12-26 · Reviewed academy publication candidate (App version: v708 unchanged)
+
+- Current owner: ChatGPT content publisher. Last synchronized base checked: github/main 7aff982fe755200e704bb5a6de1edb9f34b4a722.
+- Dates: 2026-12-26. Original reviewed drafts and local figures are preserved; no new scientific approval is generated.
+- Dated HTML, complete descending catalog and known-course fallback are rendered with the trusted main publisher. Existing lessons and all business code stay unchanged.
+- Cloud baseline backup is a prerequisite. Full pre-push, exact-head protected Validate shared app, normal merge and main/Pages readback are still required. Preparation is not publication.
+- A GITHUB_TOKEN preparation commit alone does not trigger the protected PR checks; the connected publisher must make the final status commit, then verify its exact head.
+
 ## 2026-12-25 · Aesthetic training: grown-out clipper step (App version: v708 unchanged)
 
 - Current owner: Codex. Latest protected main checked at `eefc3502`; clean isolated content branch and daily backup. All 71 earlier feed objects preserved.

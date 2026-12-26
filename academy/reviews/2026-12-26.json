@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权与隐私核验角色（非独立专家）",
+  "reviewedAt": "2026-12-26T00:25:25.577Z",
+  "approvalReference": "用户授权日更发布；本轮实际核对PubMed两项公开摘要、区分研究与数学推演、原创SVG及虚构案例；非外部专家审批。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "swift",
+      "verified": true,
+      "basis": "1995年12月理论力学研究，以简化均匀各向同性模型及已发表截面数据估计弯曲刚度。 已核对公开摘要及限制。"
+    },
+    {
+      "id": "tohmyoh",
+      "verified": true,
+      "basis": "2022年6月28日在线发表、9月刊载；单丝弯曲、拉伸、纳米压痕及模型联合研究。 已核对公开摘要及限制。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮自主绘制SVG，无第三方图片或真实人物资料。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮自主绘制SVG，无第三方图片或真实人物资料。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮自主绘制SVG，无第三方图片或真实人物资料。"
+    }
+  ],
+  "contentSha256": "8ec9fd6fece6899c25f50807057414d1412c57f1fccc33d5a973c1fa938e50db",
+  "assetSha256": {
+    "assets/2026-12-26/figure1.svg": "6908618b82baf968a19ac2ea92fbda84c41ee2a451dd57b404ede4342d3e4df2",
+    "assets/2026-12-26/figure2.svg": "e29f1a2956a7db7f62757a1e45785075ba395f79ddca37c03ec069262aea57df",
+    "assets/2026-12-26/figure3.svg": "258fc85e807d6576d699e2c0740bd3e88cf98c0b3b8f71b6ce16405886ea7ff7"
+  }
+}
