@@ -1,3 +1,8 @@
+## 2026-12-27 · Booking HTTPS retries (App version: v708 unchanged)
+
+- Current owner Codex. Last synchronized base checked `48760f47`. Keep the same signed body, timestamp and request identifiers across retries. Use fresh HTTPS POST requests to isolate mutable proxy state. Refuse redirects.
+- Synthetic proxy mutation and redirect tests failed before the fix and passed after it. Deploy the worker and coordinator pin together under the existing locks after protected CI and merge.
+
 ## 2026-12-26 · Booking receipt recovery (App version: v708 unchanged)
 
 - Current owner Codex. Last synchronized base checked `7aff982f`. Runtime worker only. No web shell, database, customer worker, source schedule or credentials changed.

@@ -15,7 +15,7 @@ class Transport(unittest.TestCase):
   self.base={'protocol':2,'shop_id':'1009951','date':'2026-11-19'}
   self.lease='35026998-3652-4230-afc7-2bba0361b58a'
  def call(self,payload,receipt):
-  with patch.object(b.urllib.request,'urlopen',return_value=Response(receipt)):
+  with patch.object(b.urllib.request.OpenerDirector,'open',return_value=Response(receipt)):
    return b.signed_protocol_request(payload,Key())
  def test_begin_receipts(self):
   good=dict(self.base,operation="begin",lease_id=self.lease,generation=1,expires_at=(datetime.now(timezone.utc)+timedelta(seconds=120)).isoformat())
@@ -44,7 +44,10 @@ class Transport(unittest.TestCase):
    seen.append(req)
    if len(seen)==1:raise TimeoutError('simulated')
    return Response(good)
-  with patch.object(b.urllib.request,'urlopen',side_effect=fake),patch.object(b.time,'sleep'):
+  with patch.object(b.urllib.request.OpenerDirector,'open',side_effect=fake),patch.object(b.time,'sleep'):
    b.signed_protocol_request(payload,Key())
-  self.assertIs(seen[0],seen[1]);self.assertEqual(json.loads(seen[0].data)['request_id'],self.lease)
+  self.assertIsNot(seen[0],seen[1])
+  self.assertEqual(seen[0].data,seen[1].data)
+  self.assertTrue(seen[0].headers==seen[1].headers)
+  self.assertEqual(json.loads(seen[0].data)['request_id'],self.lease)
 if __name__=='__main__':unittest.main()

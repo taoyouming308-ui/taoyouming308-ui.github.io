@@ -1,3 +1,7 @@
+## 2026-12-27 · Signed transport follow-up
+
+Retry the identical signed bytes in a fresh Request. urllib can mutate proxy and tunnel state on the previous object. Never follow an HTTP redirect with a signed request. Keep the existing proxy configuration. The same coordinated two-file cutover and rollback procedure applies. Check the full scheduled sweep.
+
 ## 2026-12-26 · Booking V2 receipt recovery
 
 Deploy the reviewed `scripts/sync_mgj_bookings.py` and `scripts/mgj_source_turns.py` together after merge. At an idle boundary hold the existing customer, session, booking and daily-consumption locks. Verify the installed mgj_private_customer.py matches the tracked dependency. Check both previous hashes, back up both files privately and verify the new pair. Never use an older customer-only installer for this cutover. Restore both originals under the same locks if verification fails. Do not change runtime data or run a manual sync.
