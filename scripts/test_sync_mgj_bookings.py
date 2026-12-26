@@ -35,13 +35,13 @@ class BookingNormalizationTests(unittest.TestCase):
         raw = {
             "id": "88",
             "status": 3,
-            "custName": "顾客",
-            "memmobile": "13800000000",
-            "barberName": "发型师",
+            "custName": "fixture_customer",
+            "memmobile": "  fixture_contact  ",
+            "barberName": "fixture_barber",
             "barberId": 99,
             "categoryName": "烫发",
             "comment": "备注",
-            "reservationTime": 1782700200000,
+            "reservationTime": SYNC.reservation_timestamp("2026-06-29"),
         }
         result = SYNC.normalize_reservation(
             raw,
@@ -50,15 +50,16 @@ class BookingNormalizationTests(unittest.TestCase):
             "2026-06-29",
         )
         self.assertEqual(result["id"], 88)
-        self.assertEqual(result["customer_phone"], "13800000000")
-        self.assertEqual(result["barber_name"], "发型师")
+        self.assertEqual(result["customer_name"], "fixture_customer")
+        self.assertEqual(result["customer_phone"], "fixture_contact")
+        self.assertEqual(result["barber_name"], "fixture_barber")
         self.assertEqual(result["barber_id"], "99")
         self.assertEqual(result["service_name"], "烫发")
         self.assertEqual(result["status"], 3)
 
 
 class SignedRequestTests(unittest.TestCase):
-    @mock.patch.object(SYNC.urllib.request, "urlopen")
+    @mock.patch.object(SYNC.urllib.request.OpenerDirector, "open")
     def test_request_is_signed_and_reports_pair_result(self, urlopen):
         signing_key = Ed25519PrivateKey.generate()
         result = {"shop_id": "1009951", "date": "2026-09-25", "upserted": 1, "deleted": 2, "protocol": 2, "operation": "commit", "lease_id": "test"}
@@ -74,7 +75,7 @@ class SignedRequestTests(unittest.TestCase):
         )
         self.assertEqual(json.loads(request.data)["bookings"], bookings)
 
-    @mock.patch.object(SYNC.urllib.request, "urlopen")
+    @mock.patch.object(SYNC.urllib.request.OpenerDirector, "open")
     def test_http_error_is_not_reported_as_success(self, urlopen):
         error = urllib.error.HTTPError(SYNC.SYNC_FUNCTION, 401, "Unauthorized", {}, io.BytesIO())
         urlopen.side_effect = error
@@ -83,7 +84,7 @@ class SignedRequestTests(unittest.TestCase):
         self.assertEqual(urlopen.call_count, 1)
         error.close()
 
-    @mock.patch.object(SYNC.urllib.request, "urlopen")
+    @mock.patch.object(SYNC.urllib.request.OpenerDirector, "open")
     def test_mismatched_response_is_rejected(self, urlopen):
         result = {"shop_id": "1837032", "date": "2026-09-25", "upserted": 0, "deleted": 0}
         urlopen.return_value.__enter__.return_value.read.return_value = json.dumps(result).encode()

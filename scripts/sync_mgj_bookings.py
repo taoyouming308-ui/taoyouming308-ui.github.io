@@ -339,29 +339,26 @@ def signed_protocol_request(payload, signing_key, timeout=15):
     signature = base64.urlsafe_b64encode(
         signing_key.sign(timestamp.encode("ascii") + b"." + body)
     ).rstrip(b"=").decode("ascii")
-    request = urllib.request.Request(
-        SYNC_FUNCTION,
-        data=body,
-        headers={
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_KEY,
-            "X-Booking-Sync-Ts": timestamp,
-            "X-Booking-Sync-Signature": signature,
-        },
-    )
+    headers = {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY,
+        "X-Booking-Sync-Ts": timestamp,
+        "X-Booking-Sync-Signature": signature,
+    }
 
     def perform():
         remaining = remaining_run_seconds()
         if remaining is not None and remaining < 1:
             raise TimeoutError("预约同步运行时间已到本轮上限")
         effective_timeout = timeout if remaining is None else max(1, min(timeout, int(remaining)))
-        try:
-            with urllib.request.urlopen(
-                request, timeout=effective_timeout, context=ssl.create_default_context()
-            ) as response:
-                result = json.loads(response.read().decode("utf-8"))
-        except urllib.error.HTTPError:
-            raise
+        # ProxyHandler mutates Request in place. Preserve signed bytes and
+        # identifiers, but start each attempt with a pristine HTTPS transport.
+        request = urllib.request.Request(SYNC_FUNCTION, data=body, headers=headers, method="POST")
+        opener = urllib.request.build_opener(
+            NoSourceRedirect(), urllib.request.HTTPSHandler(context=ssl.create_default_context())
+        )
+        with opener.open(request, timeout=effective_timeout) as response:
+            result = json.loads(response.read().decode("utf-8"))
         if not isinstance(result, dict) or result.get("shop_id") != shop_id or result.get("date") != date_text:
             raise RuntimeError("预约写入接口返回异常")
         if type(result.get("protocol")) is not int or result["protocol"] != 2:

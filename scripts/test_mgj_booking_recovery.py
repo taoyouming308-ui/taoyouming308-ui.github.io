@@ -11,12 +11,57 @@ from scripts import sync_mgj_bookings as SYNC
 SCRIPT_PATH = Path(SYNC.__file__)
 
 
+class BookingTransportTests(unittest.TestCase):
+    def test_three_signed_posts_keep_tls_and_the_same_bytes_through_a_proxy(self):
+        # Intercept HTTP before a socket exists. Reapplying ProxyHandler to a
+        # used Request can change its route and even the transport class.
+        attempts = []
+        def intercept(conn, method, target, body=None, headers=None, **kwargs):
+            attempts.append((isinstance(conn, http.client.HTTPSConnection),
+                             method, target, body, headers.get("X-Booking-Sync-Ts"),
+                             headers.get("X-Booking-Sync-Signature")))
+            raise http.client.IncompleteRead(b"")
+        proxy = {"https": "http://proxy.invalid:8080", "http": "http://proxy.invalid:8080"}
+        key = mock.Mock()
+        key.sign.return_value = b"mock"
+        payload = dict(protocol=2, operation="begin", request_id=str(uuid.UUID(int=1)),
+                       shop_id="fixture", date="2026-12-27")
+        with mock.patch.object(SYNC.urllib.request, "getproxies", return_value=proxy), \
+             mock.patch.object(SYNC.urllib.request, "proxy_bypass", return_value=False), \
+             mock.patch.object(SYNC, "SYNC_FUNCTION", "https://offline.invalid/booking"), \
+             mock.patch.object(http.client.HTTPConnection, "request", new=intercept), \
+             mock.patch.object(SYNC.time, "sleep"), \
+             mock.patch.object(SYNC.socket, "create_connection", side_effect=AssertionError("network")):
+            with self.assertRaises(http.client.IncompleteRead):
+                SYNC.signed_protocol_request(payload, key)
+        self.assertEqual(len(attempts), 3)
+        self.assertEqual(attempts[0][:3], (True, "POST", "/booking"))
+        self.assertEqual(json.loads(attempts[0][3]), payload)
+        self.assertTrue(all(attempts[0][4:]))
+        self.assertEqual(attempts, [attempts[0]] * 3)
+        key.sign.assert_called_once()
+
+    def test_no_redirect_of_signed_posts(self):
+        with mock.patch.object(SYNC.urllib.request, "getproxies", return_value={}), \
+             mock.patch.object(SYNC.urllib.request.HTTPSHandler, "https_open") as send, \
+             mock.patch.object(SYNC.socket, "create_connection", side_effect=AssertionError("network")):
+            response = mock.Mock(code=302, msg="redirect")
+            response.info.return_value = {"location": "https://other.invalid/"}
+            send.side_effect = [response, AssertionError("redirect followed")]
+            key = mock.Mock()
+            key.sign.return_value = b"mock"
+            with self.assertRaisesRegex(ValueError, "redirect_rejected"):
+                SYNC.signed_protocol_request(dict(protocol=2, operation="begin",
+                    shop_id="fixture", date="2026-12-27", request_id=str(uuid.UUID(int=1))), key)
+            send.assert_called_once()
+
+
 class BookingResponseLossTests(unittest.TestCase):
     day = "2026-12-26"
     lease = str(uuid.UUID(int=1))
 
     def setUp(self):
-        mocked = mock.patch.object(SYNC.urllib.request, "urlopen")
+        mocked = mock.patch.object(SYNC.urllib.request.OpenerDirector, "open")
         self.open = mocked.start()
         self.addCleanup(mocked.stop)
         sleep = mock.patch.object(SYNC.time, "sleep")
@@ -52,7 +97,10 @@ class BookingResponseLossTests(unittest.TestCase):
                 self.assertEqual(SYNC.signed_protocol_request(payload, self.key), receipt)
                 self.key.sign.assert_called_once()
                 first, second = self.open.call_args_list
-                self.assertIs(first.args[0], second.args[0])
+                self.assertIsNot(first.args[0], second.args[0])
+                self.assertEqual(first.args[0].data, second.args[0].data)
+                self.assertTrue(first.args[0].headers == second.args[0].headers)
+                self.assertEqual(first.args[0].full_url, second.args[0].full_url)
                 self.assertEqual(json.loads(first.args[0].data), payload)
 
     def test_lost_reply_is_bounded_and_never_becomes_success(self):
