@@ -1,3 +1,8 @@
+## 2026-12-26 · Booking V2 receipt recovery
+
+Deploy the reviewed `scripts/sync_mgj_bookings.py` and `scripts/mgj_source_turns.py` together after merge. At an idle boundary hold the existing customer, session, booking and daily-consumption locks. Verify the installed mgj_private_customer.py matches the tracked dependency. Check both previous hashes, back up both files privately and verify the new pair. Never use an older customer-only installer for this cutover. Restore both originals under the same locks if verification fails. Do not change runtime data or run a manual sync.
+Run the isolated recovery suite with `python3 -m unittest scripts.test_mgj_booking_recovery`. Only the same signed request may be retried on a short begin/commit reply. Keep the 90s scheduled budget, two retry limit and complete-source requirement. A nonempty `pending_dates` means a prior store/day is still awaiting receipts. A successful rotation for a different date is insufficient.
+
 ## 2026-12-10 · Verified walk-in identity release procedure
 
 User authorized release of the new-customer filing repair. Deploy the additive walk-in RPC migration, then the signed customer Edge before the customer runtime. App version stays v693; no browser shell changes. The worker enables one bounded, same-store, exact-phone plus exact-name lookup before potentially long history work when at least 20 seconds remain; appointment source-turn priority is unchanged. No new schedule or frequency; preserve the current :03/:33 customer cron and disabled Hermes duplicate.

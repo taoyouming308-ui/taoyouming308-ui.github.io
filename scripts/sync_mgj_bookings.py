@@ -3,6 +3,7 @@
 
 import base64
 import fcntl
+import http.client
 import http.cookiejar
 import json
 import os
@@ -25,6 +26,11 @@ try:
 except ModuleNotFoundError:
     from scripts import mgj_source_turns as source_turns
 
+try:
+    from mgj_private_customer import PUBLIC_API_KEY as SUPABASE_KEY
+except ModuleNotFoundError:
+    from scripts.mgj_private_customer import PUBLIC_API_KEY as SUPABASE_KEY
+
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -38,7 +44,6 @@ RUN_LOCK_PATH = "/tmp/sync_mgj_bookings.lock"
 SESSION_LOCK_PATH = "/tmp/sync_mgj_all.lock"
 DEFAULT_SERVER = "vip12.meiguanjia.net"
 SUPABASE_URL = "https://pdssrmpeiuwvxzsgschm.supabase.co"
-SUPABASE_KEY = "sb_publishable_MDx4d2QzQpTojF8yLRHIqw_uKQW7A7t"
 SIGNING_KEY_PATH = os.path.expanduser("~/.hermes/mgj-booking-sync-ed25519.pem")
 SYNC_FUNCTION = f"{SUPABASE_URL}/functions/v1/mgj-booking-sync"
 SHOPS = [
@@ -149,12 +154,13 @@ def is_transient_network_error(exc):
     )
 
 
-def with_network_retries(operation, delays=NETWORK_RETRY_DELAYS):
+def with_network_retries(operation, delays=NETWORK_RETRY_DELAYS, *, retry_short_reply=False):
     for attempt in range(len(delays) + 1):
         try:
             return operation()
         except Exception as exc:
-            if attempt >= len(delays) or not is_transient_network_error(exc):
+            lost_reply = retry_short_reply and isinstance(exc, http.client.IncompleteRead)
+            if attempt >= len(delays) or not (lost_reply or is_transient_network_error(exc)):
                 raise
             delay = delays[attempt]
             remaining = remaining_run_seconds()
@@ -384,7 +390,11 @@ def signed_protocol_request(payload, signing_key, timeout=15):
                 raise RuntimeError("预约清理回执无效")
         return result
 
-    return with_network_retries(perform)
+    # A short reply can follow a committed transaction. Only replay the very
+    # same signed V2 request. Never reacquire a lease or reread the source here.
+    return with_network_retries(
+        perform, retry_short_reply=payload.get("operation") in ("begin", "commit")
+    )
 
 
 def reservation_date_keys(days=8):
@@ -558,6 +568,7 @@ def sync_bookings(dates=None, cadence=None):
         status = "partial"
     else:
         status = "degraded"
+    pending_dates = []
     expected_pairs = len(SHOPS) * len(dates)
     if cadence is not None:
         history = cadence.setdefault("dates", {})
@@ -569,7 +580,14 @@ def sync_bookings(dates=None, cadence=None):
                 previous["retry_after"] = time.time() + 120
         cadence["dates"] = {d: v for d, v in history.items() if d in reservation_date_keys()}
         atomic_write_json(CADENCE_PATH, cadence)
+        # retry_after stays nonzero until both shops have verified receipts.
+        # A successful rotation for a different date cannot clear this debt.
+        pending_dates = sorted(day for day, row in cadence["dates"].items()
+                               if row.get("retry_after", 0) > 0)
+        if pending_dates and status == "healthy":
+            status = "partial"
     summary = {
+        "pending_dates": pending_dates,
         "pairs_ok": len(successful_pairs),
         "pairs_written": written_pairs,
         "pairs_failed": expected_pairs - len(successful_pairs),
@@ -583,13 +601,16 @@ def sync_bookings(dates=None, cadence=None):
     write_status(
         status,
         **summary,
-        errors=(fetch_errors + write_errors)[:10],
+        errors=(fetch_errors + write_errors or (["pending_dates"] if pending_dates else []))[:10],
     )
     print(
         "预约同步: "
         f"读取日期{summary['pairs_ok']}/{expected_pairs} 写入日期{written_pairs}/{expected_pairs} "
         f"读取{summary['fetched']} 写入{summary['upserted']} 删除{summary['deleted']}"
     )
+    if pending_dates and not (fetch_errors or write_errors):
+        print(f"等待两店完整回执的日期数: {len(pending_dates)}", file=sys.stderr)
+        return 1
     if fetch_errors or write_errors:
         for error in (fetch_errors + write_errors)[:10]:
             print(f"ERROR: {error}", file=sys.stderr)
