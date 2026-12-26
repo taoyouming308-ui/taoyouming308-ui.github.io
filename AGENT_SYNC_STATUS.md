@@ -1,3 +1,9 @@
+## 2026-12-26 · Booking receipt recovery (App version: v708 unchanged)
+
+- Current owner Codex. Last synchronized base checked `7aff982f`. Runtime worker only. No web shell, database, customer worker, source schedule or credentials changed.
+- Bound short-reply recovery to identical signed begin/commit requests and the existing retry/deadline limits. Retain pending dates until both stores acknowledge them. The helper pins the matching worker. Reuse the existing public gateway constant from mgj_private_customer without duplicating its value.
+- Local offline checks passed. Require protected CI and normal merge before paired code-only cutover. Verify natural scheduled receipts by store/date. Never replay an old snapshot.
+
 ## 2026-12-25 · Aesthetic training: grown-out clipper step (App version: v708 unchanged)
 
 - Current owner: Codex. Latest protected main checked at `eefc3502`; clean isolated content branch and daily backup. All 71 earlier feed objects preserved.
