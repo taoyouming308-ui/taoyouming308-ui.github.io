@@ -1,3 +1,9 @@
+## 2026-12-26 · Aesthetic training: ear-level curve and residual perm (v708 unchanged)
+
+- Current owner: Codex. Based on protected main `7aff982f`, isolated content branch and daily backup. Preserve all 72 earlier entries.
+- Fictional current-state AI triptych, six conditional reference answers and five unscored self-checks. No real customer, treatment outcome or chemical suitability established.
+- Only aesthetic content, generated lessons, image and records. Exact-head protected CI, normal merge, Pages deployment and live feed/image verification remain mandatory; no app or business code changed.
+
 ## 2026-12-25 · Aesthetic training: grown-out clipper step (App version: v708 unchanged)
 
 - Current owner: Codex. Latest protected main checked at `eefc3502`; clean isolated content branch and daily backup. All 71 earlier feed objects preserved.
