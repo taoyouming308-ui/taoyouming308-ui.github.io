@@ -1,0 +1,20 @@
+{
+  "batch": "aesthetic-2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "7aff982fe755200e704bb5a6de1edb9f34b4a722",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "contentReview": {
+    "reviewer": "Codex preparer; not independently certified",
+    "scope": "Fictional fringe and local root direction case, six design answers and five unscored self-checks",
+    "limits": "Visual current-state illustration only; no measured anatomy, actual root behavior or outcome established."
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-27-fringe-root-split.webp",
+    "sha256": "655c36dc17223290be3069ba16145f9c2f9b1f0665b7e069bf3df8a8780f77c7",
+    "dimensions": "1920x819",
+    "bytes": 135512,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  }
+}

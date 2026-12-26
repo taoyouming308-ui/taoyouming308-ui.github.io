@@ -1,3 +1,8 @@
+## 2026-12-27 · Aesthetic training: fringe root split (v708 unchanged)
+
+- Current owner: Codex. Protected main `7aff982f`, isolated content branch with pre-edit backup, 72 published entries unchanged. December 26 remains separately tracked in PR #241.
+- Fictional current-state AI triptych; six reference answers and five unscored self-checks. Only training content, generated lessons, illustration and records; exact-head protected CI, normal merge and live Pages verification required before claiming synchronization.
+
 ## 2026-12-25 · Aesthetic training: grown-out clipper step (App version: v708 unchanged)
 
 - Current owner: Codex. Latest protected main checked at `eefc3502`; clean isolated content branch and daily backup. All 71 earlier feed objects preserved.
