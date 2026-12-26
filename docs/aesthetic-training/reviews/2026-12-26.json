@@ -1,0 +1,20 @@
+{
+  "batch": "aesthetic-2026-12-26",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "7aff982fe755200e704bb5a6de1edb9f34b4a722",
+  "reviewStatus": "preparer_checked_pending_normal_pr",
+  "publicationStatus": "candidate_not_yet_deployed",
+  "scientificValidation": false,
+  "contentReview": {
+    "reviewer": "Codex preparer; not independently certified",
+    "scope": "Fictional ear-level curve and residual-perm distribution; six reference answers and five unscored self-checks",
+    "limits": "Current silhouette only; damage, treatment history and suitability for further chemical processing are not inferred from the image."
+  },
+  "imageReview": {
+    "file": "img/aesthetic-training/2026-12-26-ear-level-curve.webp",
+    "sha256": "35577a244ba692bf8e9ae85f653953806306db6787c6cd8a289471dc5dc06f5b",
+    "dimensions": "2172x724",
+    "bytes": 152176,
+    "rights": "Original AI-generated fictional teaching image; no real customer or business data"
+  }
+}
