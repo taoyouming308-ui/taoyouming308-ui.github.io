@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "status": "approved",
+  "reviewedBy": "ChatGPT 本轮内容作者兼来源、版权与隐私自审执行者（非独立专家审稿）",
+  "reviewedAt": "2026-12-27T00:55:28Z",
+  "approvalReference": "用户既有每日内容发布授权；本轮自审已核对公开摘要、发表信息、产业关联及适用限制；原创SVG、模拟案例，不宣称独立科学审核。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "原始实验；公开摘要与出版元数据；GHD全额资助及实施，作者存在产业关联；全文未成功打开。 已按公开摘要范围限制结论。"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "2018年3—4月原始离体研究；PubMed摘要核对，采用微束小角X射线散射。 已按公开摘要范围限制结论。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "fig1",
+      "verified": true,
+      "basis": "本轮原创SVG几何绘制，无第三方图片及真实顾客数据"
+    },
+    {
+      "id": "fig2",
+      "verified": true,
+      "basis": "本轮原创SVG几何绘制，无第三方图片及真实顾客数据"
+    },
+    {
+      "id": "fig3",
+      "verified": true,
+      "basis": "本轮原创SVG几何绘制，无第三方图片及真实顾客数据"
+    }
+  ],
+  "contentSha256": "fbf5fd93487877fb6f68f2749a5a10fd26460bf791dc5f55462395251a8ce1ff",
+  "assetSha256": {
+    "assets/2026-12-27/figure1.svg": "2f23ecfd211db9cf7968472fb18886de4df0ec60b5908cc944c83de98147c8af",
+    "assets/2026-12-27/figure2.svg": "c8abb5266bf829a23f958fbc6830289d6ccd12d1505968b68c1f62b992d13827",
+    "assets/2026-12-27/figure3.svg": "79f10ad31127ccbde42a66fcb0248b4ba1a504e7c7c287e88329ea3517157295"
+  }
+}
