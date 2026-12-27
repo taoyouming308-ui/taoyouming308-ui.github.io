@@ -1,3 +1,8 @@
+## 2026-12-27 · Aesthetic training: fringe root split (v708 unchanged)
+
+- Current owner: Codex. Published main checked at `201f1f48`; revalidated PR #243 using the original case and illustration. Preserve all 72 published entries and the independent candidate in PR #241.
+- Only training content, generated lesson, illustration and records. Preserve upstream work. Exact-head protected CI, normal merge and live Pages feed/image verification are required before reporting synchronization.
+
 ## 2026-12-27 · Booking receipt transport and shared lease (App version: v708 unchanged)
 
 - Current owner Codex. Last synchronized base checked `ac462968`. The booking worker uses verified HTTPS directly to its existing signed endpoint. Only transport loss can select the configured local fallback. Requests stay signed once, with the same body and identifiers.
