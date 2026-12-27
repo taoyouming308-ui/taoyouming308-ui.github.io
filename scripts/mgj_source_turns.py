@@ -18,7 +18,7 @@ ROOT = Path.home() / '.hermes' / 'mgj_source_turns'
 BOOKING_PATH = Path(__file__).with_name('sync_mgj_bookings.py')
 # Frozen after the canonical booking adapter is reviewed. An unknown/old booking
 # binary must not make customers assume that request-level cooperation exists.
-EXPECTED_BOOKING_SHA256 = 'dae2f2f4dac8b428fa6e9e27af369b11ccc9d68cee95d801dd2e909702fbcb66'
+EXPECTED_BOOKING_SHA256 = 'e58681838338c8652137d12a8cd1ea1a1360b2595f11d5eb82d596c29138ecdc'
 POLL_SECONDS = 0.05
 BOOKING_MAX_WAIT_SECONDS = 12.0
 
