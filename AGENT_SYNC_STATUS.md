@@ -1,3 +1,9 @@
+## 2026-12-27 · Booking receipt transport and shared lease (App version: v708 unchanged)
+
+- Current owner Codex. Last synchronized base checked `ac462968`. The booking worker uses verified HTTPS directly to its existing signed endpoint. Only transport loss can select the configured local fallback. Requests stay signed once, with the same body and identifiers.
+- A potentially active V2 lease blocks new starts across dates and stores for the server lease duration. Keep the existing source throttle, validation, 90-second budget and two retries.
+- Seven offline regression cases failed on the previous behavior. The updated appointment suite passed. Deploy both pinned files together only after the protected merge. Check the next scheduled receipt without manual replay.
+
 ## 2026-12-27 · Booking HTTPS retries (App version: v708 unchanged)
 
 - Current owner Codex. Last synchronized base checked `48760f47`. Keep the same signed body, timestamp and request identifiers across retries. Use fresh HTTPS POST requests to isolate mutable proxy state. Refuse redirects.

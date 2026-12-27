@@ -1,3 +1,9 @@
+## 2026-12-27 · Booking transport and lease recovery
+
+The signed booking URL, TLS verification and redirect refusal are unchanged. Try direct HTTPS first. Only after a transport failure can the next attempt use the existing local HTTPS proxy, if configured. A further transport failure returns to direct. Never switch routes to evade an HTTP rejection or certificate error. Keep one request identity, the two-retry limit and the existing scheduled budget.
+
+The server protects both shops with one 120-second lease. After an unconfirmed begin, commit or abort, honor the shared cooldown before starting another date. Preserve any longer source cooldown and the pending dates. Verify automatic recovery using the scheduled worker and aggregate receipts. Keep the previous pair for rollback under the same locks as deployment. No change to the scheduler, system proxy, customer worker or cloud schema.
+
 ## 2026-12-27 · Signed transport follow-up
 
 Retry the identical signed bytes in a fresh Request. urllib can mutate proxy and tunnel state on the previous object. Never follow an HTTP redirect with a signed request. Keep the existing proxy configuration. The same coordinated two-file cutover and rollback procedure applies. Check the full scheduled sweep.
