@@ -3,6 +3,7 @@
 
 import base64
 import fcntl
+import http.client
 import http.cookiejar
 import json
 import os
@@ -25,6 +26,11 @@ try:
 except ModuleNotFoundError:
     from scripts import mgj_source_turns as source_turns
 
+try:
+    from mgj_private_customer import PUBLIC_API_KEY as SUPABASE_KEY
+except ModuleNotFoundError:
+    from scripts.mgj_private_customer import PUBLIC_API_KEY as SUPABASE_KEY
+
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -38,7 +44,6 @@ RUN_LOCK_PATH = "/tmp/sync_mgj_bookings.lock"
 SESSION_LOCK_PATH = "/tmp/sync_mgj_all.lock"
 DEFAULT_SERVER = "vip12.meiguanjia.net"
 SUPABASE_URL = "https://pdssrmpeiuwvxzsgschm.supabase.co"
-SUPABASE_KEY = "sb_publishable_MDx4d2QzQpTojF8yLRHIqw_uKQW7A7t"
 SIGNING_KEY_PATH = os.path.expanduser("~/.hermes/mgj-booking-sync-ed25519.pem")
 SYNC_FUNCTION = f"{SUPABASE_URL}/functions/v1/mgj-booking-sync"
 SHOPS = [
@@ -51,6 +56,9 @@ USER_AGENT = (
     "AppleWebKit/537.36 Chrome/148.0.0.0 Safari/537.36"
 )
 NETWORK_RETRY_DELAYS = (1, 3)
+# mgj_booking_begin_v2 grants only one outstanding lease across all stores.
+LEASE_SECONDS = 120
+BOOKING_LOCAL_PROXY = "http://127.0.0.1:7897"
 RUN_BUDGET_SECONDS = 105
 RUN_DEADLINE = None
 
@@ -149,12 +157,13 @@ def is_transient_network_error(exc):
     )
 
 
-def with_network_retries(operation, delays=NETWORK_RETRY_DELAYS):
+def with_network_retries(operation, delays=NETWORK_RETRY_DELAYS, *, retry_short_reply=False):
     for attempt in range(len(delays) + 1):
         try:
             return operation()
         except Exception as exc:
-            if attempt >= len(delays) or not is_transient_network_error(exc):
+            lost_reply = retry_short_reply and isinstance(exc, http.client.IncompleteRead)
+            if attempt >= len(delays) or not (lost_reply or is_transient_network_error(exc)):
                 raise
             delay = delays[attempt]
             remaining = remaining_run_seconds()
@@ -333,28 +342,49 @@ def signed_protocol_request(payload, signing_key, timeout=15):
     signature = base64.urlsafe_b64encode(
         signing_key.sign(timestamp.encode("ascii") + b"." + body)
     ).rstrip(b"=").decode("ascii")
-    request = urllib.request.Request(
-        SYNC_FUNCTION,
-        data=body,
-        headers={
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_KEY,
-            "X-Booking-Sync-Ts": timestamp,
-            "X-Booking-Sync-Signature": signature,
-        },
-    )
+    headers = {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY,
+        "X-Booking-Sync-Ts": timestamp,
+        "X-Booking-Sync-Signature": signature,
+    }
+
+    # Only the signed booking endpoint uses this route. Keep the system
+    # settings untouched. A transport failure may use the existing loopback
+    # proxy on the next attempt, never an unrelated environment proxy.
+    proxies = {}
 
     def perform():
+        nonlocal proxies
         remaining = remaining_run_seconds()
         if remaining is not None and remaining < 1:
             raise TimeoutError("预约同步运行时间已到本轮上限")
         effective_timeout = timeout if remaining is None else max(1, min(timeout, int(remaining)))
+        # ProxyHandler mutates Request in place. Preserve signed bytes and
+        # identifiers, but start each attempt with a pristine HTTPS transport.
+        request = urllib.request.Request(SYNC_FUNCTION, data=body, headers=headers, method="POST")
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler(proxies), NoSourceRedirect(),
+            urllib.request.HTTPSHandler(context=ssl.create_default_context())
+        )
         try:
-            with urllib.request.urlopen(
-                request, timeout=effective_timeout, context=ssl.create_default_context()
-            ) as response:
+            with opener.open(request, timeout=effective_timeout) as response:
                 result = json.loads(response.read().decode("utf-8"))
-        except urllib.error.HTTPError:
+        except urllib.error.HTTPError as exc:
+            # A server rejection or throttle is not a lost connection.
+            print(f"{now_iso()} booking HTTP {payload['operation']} {exc.code}", file=sys.stderr)
+            raise
+        except (OSError, http.client.IncompleteRead) as exc:
+            cause = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+            if isinstance(cause, ssl.SSLCertVerificationError):
+                raise cause
+            route = "proxy" if proxies else "direct"
+            print(f"{now_iso()} booking transport {payload['operation']} {route} {type(cause).__name__}",
+                  file=sys.stderr)
+            if not proxies and urllib.request.getproxies().get("https", "").rstrip("/") == BOOKING_LOCAL_PROXY:
+                proxies = {"https": BOOKING_LOCAL_PROXY}
+            else:
+                proxies = {}
             raise
         if not isinstance(result, dict) or result.get("shop_id") != shop_id or result.get("date") != date_text:
             raise RuntimeError("预约写入接口返回异常")
@@ -384,7 +414,11 @@ def signed_protocol_request(payload, signing_key, timeout=15):
                 raise RuntimeError("预约清理回执无效")
         return result
 
-    return with_network_retries(perform)
+    # A short reply can follow a committed transaction. Only replay the very
+    # same signed V2 request. Never reacquire a lease or reread the source here.
+    return with_network_retries(
+        perform, retry_short_reply=payload.get("operation") in ("begin", "commit")
+    )
 
 
 def reservation_date_keys(days=8):
@@ -500,6 +534,7 @@ def sync_bookings(dates=None, cadence=None):
     upserted = deleted = written_pairs = fetched_count = 0
     signing_key = load_signing_key()
     stop = False
+    lease_unconfirmed = False
     for date_text in dates:
         for shop in SHOPS:
             if not run_budget_available(8):
@@ -508,6 +543,7 @@ def sync_bookings(dates=None, cadence=None):
                 break
             pair = (shop["shopId"], date_text)
             base = {"protocol": 2, "shop_id": shop["shopId"], "date": date_text}
+            lease_unconfirmed = True
             try:
                 lease = signed_protocol_request(dict(base, operation="begin", request_id=str(uuid.uuid4())), signing_key)
             except Exception as exc:
@@ -525,7 +561,8 @@ def sync_bookings(dates=None, cadence=None):
                 if cadence is not None and isinstance(exc, urllib.error.HTTPError) and exc.code in (401, 403, 429):
                     cadence["cooldown_until"] = time.time() + 300
                 try:
-                    signed_protocol_request(dict(base, operation="abort", lease_id=lease["lease_id"]), signing_key)
+                    aborted = signed_protocol_request(dict(base, operation="abort", lease_id=lease["lease_id"]), signing_key)
+                    lease_unconfirmed = aborted.get("aborted") is not True
                 except Exception:
                     pass
                 stop = True
@@ -543,6 +580,7 @@ def sync_bookings(dates=None, cadence=None):
                 deleted += result["deleted"]
                 written_pairs += 1
                 written_keys.add(pair)
+                lease_unconfirmed = False
             except Exception as exc:
                 # A commit timeout can mean committed. Same-body retry above
                 # is idempotent; never release/re-begin to replay a stale read.
@@ -558,18 +596,31 @@ def sync_bookings(dates=None, cadence=None):
         status = "partial"
     else:
         status = "degraded"
+    pending_dates = []
     expected_pairs = len(SHOPS) * len(dates)
     if cadence is not None:
+        # A lost reply can leave the shared server lease active. Waiting only
+        # for this date lets the next tick collide on a different date.
+        retry_at = time.time() + LEASE_SECONDS
+        if lease_unconfirmed:
+            cadence["cooldown_until"] = max(cadence.get("cooldown_until", 0), retry_at)
         history = cadence.setdefault("dates", {})
         for day in dates:
             previous = history.setdefault(day, {})
             if all((shop["shopId"], day) in written_keys for shop in SHOPS):
                 previous.update(success_at=time.time(), retry_after=0)
             else:
-                previous["retry_after"] = time.time() + 120
+                previous["retry_after"] = retry_at
         cadence["dates"] = {d: v for d, v in history.items() if d in reservation_date_keys()}
         atomic_write_json(CADENCE_PATH, cadence)
+        # retry_after stays nonzero until both shops have verified receipts.
+        # A successful rotation for a different date cannot clear this debt.
+        pending_dates = sorted(day for day, row in cadence["dates"].items()
+                               if row.get("retry_after", 0) > 0)
+        if pending_dates and status == "healthy":
+            status = "partial"
     summary = {
+        "pending_dates": pending_dates,
         "pairs_ok": len(successful_pairs),
         "pairs_written": written_pairs,
         "pairs_failed": expected_pairs - len(successful_pairs),
@@ -583,13 +634,16 @@ def sync_bookings(dates=None, cadence=None):
     write_status(
         status,
         **summary,
-        errors=(fetch_errors + write_errors)[:10],
+        errors=(fetch_errors + write_errors or (["pending_dates"] if pending_dates else []))[:10],
     )
     print(
         "预约同步: "
         f"读取日期{summary['pairs_ok']}/{expected_pairs} 写入日期{written_pairs}/{expected_pairs} "
         f"读取{summary['fetched']} 写入{summary['upserted']} 删除{summary['deleted']}"
     )
+    if pending_dates and not (fetch_errors or write_errors):
+        print(f"等待两店完整回执的日期数: {len(pending_dates)}", file=sys.stderr)
+        return 1
     if fetch_errors or write_errors:
         for error in (fetch_errors + write_errors)[:10]:
             print(f"ERROR: {error}", file=sys.stderr)

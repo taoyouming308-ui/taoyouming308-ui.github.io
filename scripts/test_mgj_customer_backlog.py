@@ -2,6 +2,8 @@
 import copy
 from datetime import datetime, timedelta
 import importlib.util
+import os
+import time
 from pathlib import Path
 import tempfile
 import unittest
@@ -17,6 +19,15 @@ SCOPE = {"host": s.SERVER, "customer_id": "fixture", "card_id": "1", "store_id":
 
 class BacklogTests(unittest.TestCase):
     def setUp(self):
+        # This integration fixture runs the Mac worker, which reads local time,
+        # alongside the resume store, which validates the Shanghai business day.
+        # Scope the timezone to this test and restore it even on setup failure.
+        zone = mock.patch.dict(os.environ, {"TZ": "Asia/Shanghai"})
+        zone.start()
+        self.addCleanup(time.tzset)
+        self.addCleanup(zone.stop)
+        time.tzset()
+        self.assertEqual(datetime.now().astimezone().utcoffset(), timedelta(hours=8))
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         self.today = datetime.now().date().isoformat()

@@ -42,7 +42,7 @@ class BookingTurnTests(unittest.TestCase):
                         mock.patch.object(s.time, 'sleep', side_effect=self.sleep),
                         mock.patch.object(s.source_turns, 'booking_request', side_effect=self.guard),
                         mock.patch.object(s, 'source_urlopen', side_effect=AssertionError('unmocked source forbidden')),
-                        mock.patch.object(s.urllib.request, 'urlopen', side_effect=AssertionError('unmocked cloud forbidden'))]
+                        mock.patch.object(s.urllib.request.OpenerDirector, 'open', side_effect=AssertionError('unmocked cloud forbidden'))]
         for patch in self.patches:
             patch.start()
             self.addCleanup(patch.stop)
@@ -184,7 +184,7 @@ class BookingTurnTests(unittest.TestCase):
                        'lease_id': 'b9d51143-5e01-473e-a9d5-e43c00c5b90a', 'bookings': []}
             result = {**payload, 'generation': 1, 'upserted': 0, 'deleted': 0,
                       'expires_at': (datetime.now(timezone.utc) + timedelta(seconds=120)).isoformat()}
-            with self.subTest(operation=operation), mock.patch.object(s.urllib.request, 'urlopen', return_value=self.response(result, guarded=False)) as cloud:
+            with self.subTest(operation=operation), mock.patch.object(s.urllib.request.OpenerDirector, 'open', return_value=self.response(result, guarded=False)) as cloud:
                 self.assertEqual(s.signed_protocol_request(payload, key), result)
                 request = cloud.call_args.args[0]
                 stamp, signature = request.get_header('X-booking-sync-ts'), request.get_header('X-booking-sync-signature')
@@ -194,7 +194,7 @@ class BookingTurnTests(unittest.TestCase):
     def test_cloud_retry_sleep_never_announces_source_intent(self):
         payload = {'protocol': 2, 'operation': 'abort', 'shop_id': '1009951', 'date': '2026-11-20', 'lease_id': 'fixture-lease'}
         response = self.response(payload, guarded=False)
-        with mock.patch.object(s.urllib.request, 'urlopen', side_effect=[TimeoutError('synthetic cloud timeout'), response]) as cloud:
+        with mock.patch.object(s.urllib.request.OpenerDirector, 'open', side_effect=[TimeoutError('synthetic cloud timeout'), response]) as cloud:
             self.assertEqual(s.signed_protocol_request(payload, Ed25519PrivateKey.generate()), payload)
         self.assertEqual(cloud.call_count, 2)
         self.assertEqual(self.turns, [])

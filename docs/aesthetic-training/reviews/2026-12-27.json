@@ -1,7 +1,7 @@
 {
   "batch": "aesthetic-2026-12-27",
   "timezone": "Asia/Shanghai",
-  "baseCommit": "7aff982fe755200e704bb5a6de1edb9f34b4a722",
+  "baseCommit": "201f1f487d7fa1bf16d85f005e18cc902cc097db",
   "reviewStatus": "preparer_checked_pending_normal_pr",
   "publicationStatus": "candidate_not_yet_deployed",
   "scientificValidation": false,

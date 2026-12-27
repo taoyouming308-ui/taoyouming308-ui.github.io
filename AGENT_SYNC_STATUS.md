@@ -1,7 +1,24 @@
 ## 2026-12-27 · Aesthetic training: fringe root split (v708 unchanged)
 
-- Current owner: Codex. Protected main `7aff982f`, isolated content branch with pre-edit backup, 72 published entries unchanged. December 26 remains separately tracked in PR #241.
-- Fictional current-state AI triptych; six reference answers and five unscored self-checks. Only training content, generated lessons, illustration and records; exact-head protected CI, normal merge and live Pages verification required before claiming synchronization.
+- Current owner: Codex. Published main checked at `201f1f48`; revalidated PR #243 using the original case and illustration. Preserve all 72 published entries and the independent candidate in PR #241.
+- Only training content, generated lesson, illustration and records. Preserve upstream work. Exact-head protected CI, normal merge and live Pages feed/image verification are required before reporting synchronization.
+
+## 2026-12-27 · Booking receipt transport and shared lease (App version: v708 unchanged)
+
+- Current owner Codex. Last synchronized base checked `ac462968`. The booking worker uses verified HTTPS directly to its existing signed endpoint. Only transport loss can select the configured local fallback. Requests stay signed once, with the same body and identifiers.
+- A potentially active V2 lease blocks new starts across dates and stores for the server lease duration. Keep the existing source throttle, validation, 90-second budget and two retries.
+- Seven offline regression cases failed on the previous behavior. The updated appointment suite passed. Deploy both pinned files together only after the protected merge. Check the next scheduled receipt without manual replay.
+
+## 2026-12-27 · Booking HTTPS retries (App version: v708 unchanged)
+
+- Current owner Codex. Last synchronized base checked `48760f47`. Keep the same signed body, timestamp and request identifiers across retries. Use fresh HTTPS POST requests to isolate mutable proxy state. Refuse redirects.
+- Synthetic proxy mutation and redirect tests failed before the fix and passed after it. Deploy the worker and coordinator pin together under the existing locks after protected CI and merge.
+
+## 2026-12-26 · Booking receipt recovery (App version: v708 unchanged)
+
+- Current owner Codex. Last synchronized base checked `7aff982f`. Runtime worker only. No web shell, database, customer worker, source schedule or credentials changed.
+- Bound short-reply recovery to identical signed begin/commit requests and the existing retry/deadline limits. Retain pending dates until both stores acknowledge them. The helper pins the matching worker. Reuse the existing public gateway constant from mgj_private_customer without duplicating its value.
+- Local offline checks passed. Require protected CI and normal merge before paired code-only cutover. Verify natural scheduled receipts by store/date. Never replay an old snapshot.
 
 ## 2026-12-25 · Aesthetic training: grown-out clipper step (App version: v708 unchanged)
 
