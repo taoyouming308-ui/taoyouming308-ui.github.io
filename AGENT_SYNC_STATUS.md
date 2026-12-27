@@ -1,3 +1,12 @@
+<!-- academy-reviewed-inputs:41bfc0be91dd77f9865d82f89b20e3e4f0b4044105196b44504f0212e3e556d7 -->
+## 2026-12-27 · Reviewed academy publication candidate (App version: v708 unchanged)
+
+- Current owner: ChatGPT content publisher. Last synchronized base checked: github/main ac46296886f61bb2d7d2c43fa8a4fbc338ac7395.
+- Dates: 2026-12-27. Original reviewed drafts and local figures are preserved; no new scientific approval is generated.
+- Dated HTML, complete descending catalog and known-course fallback are rendered with the trusted main publisher. Existing lessons and all business code stay unchanged.
+- Cloud baseline backup is a prerequisite. Full pre-push, exact-head protected Validate shared app, normal merge and main/Pages readback are still required. Preparation is not publication.
+- A GITHUB_TOKEN preparation commit alone does not trigger the protected PR checks; the connected publisher must make the final status commit, then verify its exact head.
+
 ## 2026-12-27 · Booking HTTPS retries (App version: v708 unchanged)
 
 - Current owner Codex. Last synchronized base checked `48760f47`. Keep the same signed body, timestamp and request identifiers across retries. Use fresh HTTPS POST requests to isolate mutable proxy state. Refuse redirects.
