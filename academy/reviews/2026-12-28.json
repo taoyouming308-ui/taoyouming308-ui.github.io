@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权与隐私自审角色（非独立实验室或真人审稿）",
+  "reviewedAt": "2026-12-28T00:41:47.629Z",
+  "approvalReference": "用户授权每日内容发布；本轮实际复核Wiley 2022年公开摘要、PMC 2021年原文及PubMed发表信息，区分科研、教学推演及工艺边界，自绘三图无顾客资料；不代表外部专家批准。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "hysteresis",
+      "verified": true,
+      "basis": "原始离体研究；核对Wiley公开摘要、日期及产业作者信息（KAO），测量原生、烫、漂发的吸脱湿等温线和膨胀，机制解释含模型假设。"
+    },
+    {
+      "id": "shape",
+      "verified": true,
+      "basis": "原始离体研究；核对PMC正文及PubMed，2021-06-30在线发表、9月7日卷期。商业混合发束及水中曲线实验，模型存在适用边界。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮自行绘制SVG，不使用第三方图像或真实顾客资料。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮自行绘制SVG，不使用第三方图像或真实顾客资料。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮自行绘制SVG，不使用第三方图像或真实顾客资料。"
+    }
+  ],
+  "contentSha256": "8ae9459e193d7b485493067cf4433c12b9cbe8478c8b28863dfc9da23ff023d8",
+  "assetSha256": {
+    "assets/2026-12-28/figure1.svg": "bbe7831aa2b9be2da9492a6239f7d5093cdb46daa995aff62429059bf207e944",
+    "assets/2026-12-28/figure2.svg": "ad8c09c78015b9b444fffce6081d42eb443a12c103716bcf55a8c463dffa3470",
+    "assets/2026-12-28/figure3.svg": "b822b2b683dab8224a71df4a6adbc3cd919a1acf58e391b91157bf6d0941a150"
+  }
+}
