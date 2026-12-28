@@ -1,3 +1,12 @@
+<!-- academy-reviewed-inputs:3fe7a8bd94aed5c82bbbfa6500e4b4280671b85ec8bfc5e845f0ecdab1472522 -->
+## 2026-12-28 · Reviewed academy publication candidate (App version: v708 unchanged)
+
+- Current owner: ChatGPT content publisher. Last synchronized base checked: github/main c3c7933b029175b86b65ebecb3be4e935195dfed.
+- Dates: 2026-12-28. Original reviewed drafts and local figures are preserved; no new scientific approval is generated.
+- Dated HTML, complete descending catalog and known-course fallback are rendered with the trusted main publisher. Existing lessons and all business code stay unchanged.
+- Cloud baseline backup is a prerequisite. Full pre-push, exact-head protected Validate shared app, normal merge and main/Pages readback are still required. Preparation is not publication.
+- A GITHUB_TOKEN preparation commit alone does not trigger the protected PR checks; the connected publisher must make the final status commit, then verify its exact head.
+
 ## 2026-12-27 · Aesthetic training: fringe root split (v708 unchanged)
 
 - Current owner: Codex. Published main checked at `201f1f48`; revalidated PR #243 using the original case and illustration. Preserve all 72 published entries and the independent candidate in PR #241.
