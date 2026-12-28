@@ -64,7 +64,7 @@ def diagnostic_fields(exc):
 
 TZ = ZoneInfo('Asia/Shanghai')
 START = date(2026, 1, 1)
-END = date(2026, 12, 31)
+END = date(2027, 12, 31)
 STATE = Path.home() / '.hermes/mgj_business_detail_2026_state.json'
 LOCK = Path.home() / '.hermes/mgj_business_detail_2026.lock'
 LIVE_INTERVAL_SECONDS = 900

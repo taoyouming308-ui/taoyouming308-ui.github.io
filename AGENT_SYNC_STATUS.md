@@ -1,3 +1,8 @@
+## 2026-12-28 · MGJ business detail 2027 date extension (App version: v708 unchanged)
+
+- Current owner: Dot review candidate, latest protected main c3c7933b. Preserve the separate booking retry/lease work and all active development. Seven existing functions, two CHECK upper bounds and exactly two canonical runtime files extend only through 2027-12-31; all 2026 history/permissions/identity/ledger/cadence rules stay unchanged.
+- Release requires exact-head protected CI, normal merge, verified backup and actual closed-store/no competing writer. The narrow two-file cutover holds existing detail and consumption locks, checks the other four dependencies and original cron, waits for independent exact DB verification, and verifies runtime readback. No manual source replay, schedule change or business data repair. Test the first natural batches and Jan 1 for each store; until then not business-accepted.
+
 ## 2026-12-27 · Aesthetic training: fringe root split (v708 unchanged)
 
 - Current owner: Codex. Published main checked at `201f1f48`; revalidated PR #243 using the original case and illustration. Preserve all 72 published entries and the independent candidate in PR #241.
