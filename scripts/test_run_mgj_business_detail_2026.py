@@ -121,14 +121,28 @@ class ScheduleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             installer.cron_candidate((prefix+legacy).replace('17 *','18 *'),runner,'/private/log')
 
-    def test_2026_scope_does_not_query_2027(self):
-        now=datetime(2027,1,2,12,0,tzinfo=task.TZ)
-        value=task.run_slot('1009951',mode='live',now=now,runner=self.call)
+    def test_2026_2027_scope_crosses_year_and_rejects_2028(self):
+        # Original opposite boundary assertion was already executed unchanged in baseline.
+        # New policy allows both shops on Dec31 & Jan1; retain no-query future year cutoff.
+        for shop in ('1009951','1837032'):
+            for when,epoch in ((datetime(2026,12,31,12,0,tzinfo=task.TZ),100000),
+                               (datetime(2027,1,1,12,0,tzinfo=task.TZ),200000)):
+                result=task.run_slot(shop,mode='live',now=when,epoch=epoch,
+                    state_path=self.state,lock_path=self.lock,runner=self.call,
+                    source_ready=lambda:True,backoff_reader=lambda:{},cash_runner=self.cash)
+                self.assertEqual(result['status'],'accepted')
+                self.assertEqual(result['date'],when.date().isoformat())
+        self.assertEqual({(s,d) for s,d,_ in self.calls},
+            {(s,d) for s in ('1009951','1837032') for d in ('2026-12-31','2027-01-01')})
+        state=task.read_state(self.state)
+        self.assertEqual(set(state['pairs']),{s+':'+d for s in ('1009951','1837032') for d in ('2026-12-31','2027-01-01')})
+        now=datetime(2028,1,2,12,0,tzinfo=task.TZ)
+        value=task.run_slot('1009951',mode='live',now=now,runner=lambda *a,**k:self.fail('future year called source'))
         self.assertEqual(value['status'],'year_scope_complete')
-        self.assertEqual(self.calls,[])
         target=task.target_date('1009951',task.empty_state(),datetime(2027,1,2,6,0,tzinfo=task.TZ),'history')
-        self.assertEqual(target,('2026-12-31',True))
-        self.assertEqual(task.progress(task.empty_state(),now.date())['past_store_days'],730)
+        self.assertEqual(target,('2027-01-01',True))
+        self.assertEqual(task.progress(task.empty_state(),datetime(2027,1,2,tzinfo=task.TZ).date())['past_store_days'],732)
+        self.assertEqual(task.progress(task.empty_state(),now.date())['past_store_days'],1460)
 
     def test_legacy_finalized_detail_gets_cash_without_requerying_bills(self):
         state=task.empty_state()

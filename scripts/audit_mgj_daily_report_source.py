@@ -76,7 +76,7 @@ def validate_day(day, today=None):
         parsed = date.fromisoformat(str(day))
     except (TypeError, ValueError):
         raise AuditError("invalid_date") from None
-    if parsed.isoformat() != day or parsed.year != 2026:
+    if parsed.isoformat() != day or parsed.year not in (2026, 2027):
         raise AuditError("invalid_date")
     today = today or datetime.now(TZ).date()
     if parsed > today:

@@ -43,6 +43,14 @@ class AuditSourceTests(unittest.TestCase):
             row[index] = str(value)
         return row
 
+    def test_cross_year_scope_retains_future_and_invalid_date_rejection(self):
+        today = date(2027, 1, 2)
+        for day in ("2026-12-31", "2027-01-01"):
+            self.assertEqual(audit.validate_day(day, today), day)
+        for day in ("2025-12-31", "2027-01-03", "2028-01-01", "2027-02-30"):
+            with self.assertRaises(audit.AuditError):
+                audit.validate_day(day, today)
+
     def test_sanitizer_keeps_allowlisted_fields_only(self):
         content = {
             "id": "9001", "shopid": "1009951", "consumetime": 1790500000000,
