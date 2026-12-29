@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权与隐私自审角色（非独立实验室或外部专家）",
+  "reviewedAt": "2026-12-29T00:21:21.498Z",
+  "approvalReference": "用户授权每日课程发布；本轮核对ACS公开正文检索、PubMed日期作者与J-STAGE摘要，原创三图、不含顾客资料；未进行外部专家审稿或实验。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "qin",
+      "verified": true,
+      "basis": "原始离体研究，核对ACS公开正文检索及PubMed元数据；江南大学与企业合作，特定中国原生发样本，采用卷圈密度指标与结构仪器检测。"
+    },
+    {
+      "id": "ogawa",
+      "verified": true,
+      "basis": "2008年第64卷第6期原始离体研究；7月31日上线，核对J-STAGE摘要、作者及方法。Milbon与毛纤维研究机构合作。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，无第三方图像、论文原图或真实顾客资料。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，无第三方图像、论文原图或真实顾客资料。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，无第三方图像、论文原图或真实顾客资料。"
+    }
+  ],
+  "contentSha256": "a669513807f23adb1bd40675eae1de8fc115be6755fe2d8c537c45f48b2f2715",
+  "assetSha256": {
+    "assets/2026-12-29/figure1.svg": "5416f31c36873b9ee59da400c997ce63a9e696b5a10983f0b6fe9486ef498ff6",
+    "assets/2026-12-29/figure2.svg": "7120b2d34adb61a36e92c011d27d5c1236f858d0f48cb7942dc23ff0bc0f033a",
+    "assets/2026-12-29/figure3.svg": "46034a40ac6303d6d3c55fccd772b473a102c924b63b514350b0329e02f5d427"
+  }
+}
