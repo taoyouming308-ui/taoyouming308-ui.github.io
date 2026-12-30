@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权与隐私自审角色（非独立实验室或外部专家）",
+  "reviewedAt": "2026-12-30T00:22:45.640Z",
+  "approvalReference": "用户授权每日课程生成及正常发布；本轮核对Wiley正文、PubMed题名作者日期及摘要，三张原创图、模拟案例无真实顾客信息；自审证据边界，不是外部专家或实验审批。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "ramos",
+      "verified": true,
+      "basis": "原始离体研究；核对Wiley开放正文及PubMed元数据，2026年5月14日首发、12月卷期；多项理化与力学测量，样本和加速照射条件有限、产业合作。"
+    },
+    {
+      "id": "nogueira",
+      "verified": true,
+      "basis": "原始离体研究；核对PubMed摘要、作者和日期；不同波段与发色样本的对照。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮原创SVG；无第三方图像、论文原图或真实顾客资料。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮原创SVG；无第三方图像、论文原图或真实顾客资料。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮原创SVG；无第三方图像、论文原图或真实顾客资料。"
+    }
+  ],
+  "contentSha256": "5745fcd633d074f50382d8fa2c7f7e1afffddbcf63f414ebb29ed1a674b8f8bd",
+  "assetSha256": {
+    "assets/2026-12-30/figure1.svg": "4c319429e1bda197d546c29c78c3adf67bb61228edce32171bb97cd1ddfade96",
+    "assets/2026-12-30/figure2.svg": "58db507102e8829adcadceeeaf04a7c96d105b5cec85f1c1eb9b61b4c03dedf5",
+    "assets/2026-12-30/figure3.svg": "f8851b796b225fad4e71d96574c889dea7ff619af9b670083424d1f58fa64f03"
+  }
+}

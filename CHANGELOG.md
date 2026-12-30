@@ -1,3 +1,12 @@
+<!-- academy-reviewed-inputs:3d8eaad4f815c203a5f09654a9d2659862f0345184ff467123e19ae87b39f64c -->
+## 2026-12-30 · Reviewed academy publication candidate (App version: v708 unchanged)
+
+- Current owner: ChatGPT content publisher. Last synchronized base checked: github/main fedf0a525113853116df695156a33a138d19a604.
+- Dates: 2026-12-30. Original reviewed drafts and local figures are preserved; no new scientific approval is generated.
+- Dated HTML, complete descending catalog and known-course fallback are rendered with the trusted main publisher. Existing lessons and all business code stay unchanged.
+- Cloud baseline backup is a prerequisite. Full pre-push, exact-head protected Validate shared app, normal merge and main/Pages readback are still required. Preparation is not publication.
+- A GITHUB_TOKEN preparation commit alone does not trigger the protected PR checks; the connected publisher must make the final status commit, then verify its exact head.
+
 ## 2026-12-28 · 营业明细与报表跨年日期范围（候选，网页 v708 不变）
 
 - 仅扩大七个现有函数、两个日期检查与两个本机同步脚本的日期上界至 2027-12-31。原日期下界、权限、两店隔离、账本、历史状态、幂等与人工修改保护不变。
