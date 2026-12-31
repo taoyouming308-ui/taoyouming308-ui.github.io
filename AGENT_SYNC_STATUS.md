@@ -1,3 +1,8 @@
+## 2026-12-31 · Existing customer history reconciliation (App version: v708 unchanged)
+
+- Current owner: Codex. Last synchronized base checked: github/main 4e0e53009. Isolated signed customer Edge and service-only reconciliation function. No UI, appointment schedule, account totals, transaction, or accounting writes.
+- Code rollout requires protected exact-head CI and normal merge, signed Edge preimage check, scoped additive function then Edge, and live readback. The one-off repair is not part of deploy and must not be replayed. Retain exceptions for review; the separate business-detail date extension still needs independent runtime verification.
+
 <!-- academy-reviewed-inputs:253d7d6b43d0bf8121d83d97ccdbc0a86584d41060f53af1c2783d35cd265c31 -->
 ## 2026-12-29 · Reviewed academy publication candidate (App version: v708 unchanged)
 

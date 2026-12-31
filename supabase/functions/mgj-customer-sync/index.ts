@@ -6,6 +6,7 @@ const SHOPS = ["自由手艺人", "向里造型"];
 const PROFILE_FIELDS = ["phone", "name", "shop_name", "barber_name", "total_visits", "total_consumption", "last_visit_date", "card_packages", "service_history", "notes", "last_updated"];
 const PROFILE_SELECT = "id," + PROFILE_FIELDS.join(",");
 type Row = Record<string, unknown>;
+declare const EdgeRuntime: { waitUntil(promise: Promise<unknown>): void };
 function json(value: unknown, status = 200) {
   return new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
@@ -68,6 +69,73 @@ function validateProfile(value: unknown): Row {
   }
   return row;
 }
+// Never couple an already committed snapshot's receipt to a second transaction.
+// The next successful current-day snapshot retries the rolling check.
+function checkArchive(shop: string, day: string) {
+  const defer = () => console.warn("mgj_profile_history_deferred");
+  try {
+    EdgeRuntime.waitUntil((async () => {
+      const body = JSON.stringify({p_shop: shop, p_day: day});
+      const receipt = object(await (await rest("rpc/mgj_reconcile_profile_history", { method: "POST", body })).json());
+      for (const key of ["scanned", "added", "profiles"]) integer(receipt[key], 0, Number.MAX_SAFE_INTEGER);
+    })().catch(defer));
+  } catch {
+    defer();
+  }
+}
+
+const text = (field: unknown) => String(field ?? "").trim();
+const billStamp = (item: Row) => (text(item.date) + " " + text(item.time)).trim();
+// A full customer refresh may have read its history before the daily check,
+// or omitted older rows from its bounded window. Protect only reconciled bills.
+function protectArchive(previous: Row, row: Row) {
+  if (!Array.isArray(previous.service_history)) return;
+  const history = row.service_history as Row[];
+  let latest = "";
+  for (const saved of previous.service_history) {
+    if (saved?.archive_source !== "mgj_project_v1") continue;
+    const sid = text(saved.source_id || saved.id);
+    const bill = text(saved.bill_no);
+    const shop = text(saved.shop);
+    if (!sid || !bill || !SHOPS.includes(shop)) throw new Error("profile_changed");
+    if (billStamp(saved) > latest) latest = billStamp(saved);
+    const merged: Row = {...saved};
+    let first = -1;
+    for (let i = 0; i < history.length; i++) {
+      const item = history[i];
+      const number = text(item.bill_no) || (text(item.id) === bill ? bill : "");
+      const store = text(item.shop || item.shop_name);
+      // Legacy clients use bill_no as id when the actual source ID is absent.
+      const ids = [text(item.source_id), text(item.id)].filter(v => v && v !== number);
+      if (!ids.includes(sid) && !(number === bill && (store || row.shop_name) === shop)) continue;
+      if (ids.some(v => v !== sid) || (number && number !== bill) || (store && store !== shop) ||
+          (item.date && item.date !== saved.date) ||
+          (item.amount != null && Number(item.amount) !== Number(saved.amount))) {
+        throw new Error("profile_changed");
+      }
+      for (const [key, value] of Object.entries(item)) {
+        if (["id","source_id","archive_source","bill_no","shop","date","time","amount","__proto__"].includes(key)) continue;
+        if (value == null || value === "" || (Array.isArray(value) && !value.length)) continue;
+        if (first < 0 || item.archive_source !== "mgj_project_v1" || !merged[key]) merged[key] = value;
+      }
+      if (first < 0) first = i;
+      else history.splice(i--, 1);
+    }
+    if (first >= 0) history[first] = merged;
+    else {
+      const pos = history.findIndex(other => billStamp(other) < billStamp(merged));
+      history.splice(pos < 0 ? history.length : pos, 0, merged);
+    }
+  }
+  if (history.length > 1000) throw new Error("profile_changed");
+  if (latest) {
+    const iso = /^\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?$/;
+    const previousVisit = text(previous.last_visit_date);
+    const nextVisit = text(row.last_visit_date);
+    if (iso.test(previousVisit) && previousVisit > latest) latest = previousVisit;
+    if (!nextVisit || (iso.test(nextVisit) && nextVisit < latest)) row.last_visit_date = latest;
+  }
+}
 async function handle(p: Row) {
   switch (p.operation) {
     case "walkin_candidate": {
@@ -118,6 +186,7 @@ async function handle(p: Row) {
       }
       const result = await (await rest("rpc/write_mgj_daily_consumption", { method: "POST", body: JSON.stringify({ p_shop: p.shop, p_date: day, p_services: p.services, p_fetched_at: p.fetched_at }) })).json();
       if (result.written !== 1 || result.count !== count) throw new Error("profile_changed");
+      if (!historical && day === today) checkArchive(p.shop, today);
       return result;
     }
     case "booking_phones": {
@@ -146,14 +215,30 @@ async function handle(p: Row) {
       const key = phone(p.phone), row = validateProfile(p.profile);
       if (row.phone !== key || typeof p.create !== "boolean") throw new Error("invalid_profile_identity");
       // Exact phone writes only; never update another store's existing master.
-      const existing = await (await rest(`customer_profiles?select=shop_name&phone=eq.${encodeURIComponent(key)}&limit=2`)).json();
+      const existing = await (await rest(`customer_profiles?select=shop_name,last_updated,last_visit_date,service_history&phone=eq.${encodeURIComponent(key)}&limit=2`)).json();
       if (!Array.isArray(existing) || existing.length > 1 || existing.some((r: Row) => r.shop_name && !SHOPS.includes(String(r.shop_name)))) throw new Error("invalid_profile_scope");
       if (p.create && existing.length) throw new Error("profile_changed");
       if (!p.create && existing.length !== 1) throw new Error("profile_changed");
+      let version = "";
+      if (!p.create) {
+        const stamp = existing[0].last_updated;
+        if (stamp !== null && (typeof stamp !== "string" || !Number.isFinite(Date.parse(stamp)))) throw new Error("database_unavailable");
+        // Keep the exact DB precision in the CAS (including microseconds).
+        version = stamp === null ? "is.null" : "eq." + encodeURIComponent(stamp);
+        protectArchive(existing[0], row);
+        if (stamp !== null) {
+          const incoming = Date.parse(String(row.last_updated));
+          if (!Number.isFinite(incoming) || incoming < Date.parse(stamp)) throw new Error("profile_changed");
+          // The worker dates writes to whole seconds. A successful CAS must
+          // advance its token even for two payloads signed in the same second.
+          if (incoming === Date.parse(stamp)) row.last_updated = new Date(incoming + 1).toISOString();
+        }
+      }
       const r = p.create
         ? await rest("customer_profiles", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(row) })
-        : await rest(`customer_profiles?phone=eq.${encodeURIComponent(key)}&${profileScope}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(row) });
+        : await rest(`customer_profiles?phone=eq.${encodeURIComponent(key)}&${profileScope}&last_updated=${version}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(row) });
       const written = await r.json();
+      if (!p.create && Array.isArray(written) && written.length === 0) throw new Error("profile_changed");
       if (!Array.isArray(written) || written.length !== 1 || written[0].phone !== key) throw new Error("database_unavailable");
       return { written: 1 };
     }

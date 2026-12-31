@@ -1,3 +1,9 @@
+## 2026-12-31 · Signed existing-profile reconciliation
+
+Use only the scoped additive mgj_reconcile_profile_history migration, then the unchanged-auth mgj-customer-sync deployment after exact-head CI and normal merge. No Hermes file, timer, budget, accounting or appointment changes. The signed current-day receipt starts a separate bounded same-store check (seven days, at most fifty existing profiles); the next successful receipt retries deferred work. Count-only RPC; payment and project totals must agree, no writes to the two inputs. Gaps, identity conflicts, missing profiles and older exceptions require separate review, not unrestricted backfill. Verify the existing detail reader's date scope separately across year boundaries.
+
+Verify invoker/ACL, deployed source and subsequent natural receipts. On failure restore the previous signed Edge source with identical JWT mode as a new deployment; leave the dormant function and all user records intact. Do not replay historical writes, clear queues, or deploy the unrelated date extension as part of this change.
+
 ## 2026-12-28 · 2027 business-detail date boundary (review candidate; not deployed)
 
 Canonical source only: exact two scripts `run_mgj_business_detail_2026.py` and `audit_mgj_daily_report_source.py`, migration `20261228021148_mgj_business_cross_year_2027.sql` (seven function upper bounds and two existing CHECK upper bounds). Preserve 2026 start, filenames, per-store/date identity, old state, permissions, cron and all other files. This scoped cutover supersedes the broad six-file installer solely for this date extension, not for any other installation.
