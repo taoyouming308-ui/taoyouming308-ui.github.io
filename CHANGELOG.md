@@ -1,3 +1,8 @@
+## 2026-12-31 · Existing customer history reconciliation (App version: v708 unchanged)
+
+- After a successful signed current-day consumption receipt, check the same store's recent project bills against verified detail snapshots. Append only missing, uniquely attributable history. No profile creation or cumulative amount increments.
+- Keep signed receipts independent from reconciliation failures, and protect repaired source IDs and bill numbers from stale whole-profile writes. Add synthetic signature and PostgreSQL regression coverage.
+
 <!-- academy-reviewed-inputs:253d7d6b43d0bf8121d83d97ccdbc0a86584d41060f53af1c2783d35cd265c31 -->
 ## 2026-12-29 · Reviewed academy publication candidate (App version: v708 unchanged)
 
