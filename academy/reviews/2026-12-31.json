@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-31",
+  "status": "approved",
+  "reviewedBy": "ChatGPT课程作者及公开来源、版权、隐私自审角色（非独立专家）",
+  "reviewedAt": "2026-12-31T00:45:42.575Z",
+  "approvalReference": "用户授权每日内容发布；本轮实际核对PubMed和期刊摘要、原创三图、虚构案例；未进行外部专家审稿或实验。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "yu",
+      "verified": true,
+      "basis": "原始研究；PubMed摘要与在线日期核实，动态机械分析和应力松弛测试，涉及人发与马毛。"
+    },
+    {
+      "id": "zuidema",
+      "verified": true,
+      "basis": "原始研究；PubMed及期刊摘要核实，2003年7月刊，弯曲松弛及湿度模型。"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "figure1",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，不含第三方图、论文原图或真实顾客资料。"
+    },
+    {
+      "id": "figure2",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，不含第三方图、论文原图或真实顾客资料。"
+    },
+    {
+      "id": "figure3",
+      "verified": true,
+      "basis": "本轮独立绘制SVG，不含第三方图、论文原图或真实顾客资料。"
+    }
+  ],
+  "contentSha256": "73ef8f009eba165d7bde93cb5fa8b3fbadcf1481c7ce5d9e511dbeb9e7c6704c",
+  "assetSha256": {
+    "assets/2026-12-31/figure1.svg": "93dc2ecc48508ed0f4e86b0cfd629a98284007158806cd648eb3eadce53d3c66",
+    "assets/2026-12-31/figure2.svg": "5c1e39ced31889346e4949fc91bb2e4f12e4d327194bb296b7061153a9b1d627",
+    "assets/2026-12-31/figure3.svg": "1da709c124d5989b3ca6bde76f969073e4bc468b87b2ea799e802511a9b41c93"
+  }
+}
