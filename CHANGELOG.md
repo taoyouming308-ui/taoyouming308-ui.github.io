@@ -1,3 +1,8 @@
+## 2027-01-02 · Isolated browser compatibility checks (App version: v708 unchanged)
+
+- Run `node scripts/compat/run.cjs` with locked Chromium and WebKit on phone, tablet and desktop viewports. Optional filters: `--app stylist|frontdesk|finance --engine chromium|webkit --device phone|tablet|desktop`. Uses fresh synthetic contexts only, not hardware or production acceptance.
+- Reuse shared validation; run the complete finance suite once via the existing hook. Save step logs and synthetic failure images for one day in Actions; raw failure traces stay local.
+
 ## 2026-12-31 · Existing customer history reconciliation (App version: v708 unchanged)
 
 - After a successful signed current-day consumption receipt, check the same store's recent project bills against verified detail snapshots. Append only missing, uniquely attributable history. No profile creation or cumulative amount increments.
