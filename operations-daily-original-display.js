@@ -163,7 +163,8 @@
     viewer.querySelector('[data-turn-right]').onclick=function(){controls.turn(90);scale();};
     viewer.querySelector('[data-auto-straighten]').onclick=function(){controls.auto();scale();};
     var save=viewer.querySelector('[data-save-orientation]');save.hidden=!controls.canSave;
-    save.onclick=async function(){save.disabled=true;try{await controls.save();}finally{save.disabled=false;}};
+    save.disabled=false;
+    save.onclick=async function submit(){save.disabled=true;try{await controls.save();}finally{if(save.onclick===submit)save.disabled=false;}};
     image.src = url; scale(); viewer.showModal();
   }
 
@@ -225,7 +226,7 @@
       var saved=item.display_rotation_degrees, angle=[0,90,180,270].includes(Number(saved))&&saved!==null&&saved!==undefined?Number(saved):null;
       var canSave=Boolean(global.state&&global.state.user&&global.state.user.can_import_photo_reports&&!global.state.user.personal_scope);
       var saveButton=tools.querySelector('[data-save]'),status=tools.querySelector('[data-status]');saveButton.hidden=!canSave;
-      var frameWidth;
+      var frameWidth,saving=false;
       function autoAngle(){return img.naturalHeight>img.naturalWidth?90:0;}
       function currentAngle(){return angle===null?autoAngle():angle;}
       function layout(){
@@ -239,7 +240,7 @@
         img.style.height=Math.round(img.naturalHeight*factor)+'px';
         img.style.transform='translate(-50%,-50%) rotate('+degrees+'deg)';
       }
-      function update(){layout();saveButton.disabled=saved!==null&&Number(saved)===currentAngle();status.textContent='当前显示 '+currentAngle()+'°；'+(canSave?'调整后请保存方向。':'只读查看。');}
+      function update(){layout();saveButton.disabled=saving||saved!==null&&Number(saved)===currentAngle();status.textContent='当前显示 '+currentAngle()+'°；'+(saving?'正在保存图片方向…':canSave?'调整后请保存方向。':'只读查看。');}
       function showImageError(){
         button.classList.add('hidden');
         tools.classList.add('hidden');
@@ -260,10 +261,20 @@
       function turn(delta){angle=(currentAngle()+delta+360)%360;update();}
       function auto(){angle=autoAngle();update();}
       async function save(){
-        if(!canSave||!global.state||global.state.imports.sheet!==sheet||!global.api||!global.currentStore)return;
-        saveButton.disabled=true;status.textContent='正在保存图片方向…';
-        try{await global.api('daily_original_archive_orientation_save',{store:global.currentStore(),request_id:item.request_id,degrees:currentAngle(),reason:'人工调整日报原图显示方向'},true);saved=currentAngle();item.display_rotation_degrees=saved;update();status.textContent='方向已保存，刷新后仍保持。';}
-        catch(error){status.textContent='保存失败：'+error.message;saveButton.disabled=false;}
+        function current(){
+          return button.isConnected&&global.state&&global.state.imports.sheet===sheet&&global.state.user===user
+            &&global.state.session===session&&global.currentStore()===store&&document.getElementById('month').value===month;
+        }
+        if(saving||!canSave||!global.api||!global.currentStore||!current())return;
+        var degrees=currentAngle();
+        saving=true;update();
+        try{
+          await global.api('daily_original_archive_orientation_save',{store:store,request_id:item.request_id,degrees:degrees,reason:'人工调整日报原图显示方向'},true);
+          if(!current())return;
+          saved=degrees;item.display_rotation_degrees=saved;saving=false;update();
+          status.textContent=degrees===currentAngle()?'方向已保存，刷新后仍保持。':'已保存 '+degrees+'°，当前方向尚未保存。';
+        }catch(error){if(current()){status.textContent='保存失败：'+error.message;saveButton.disabled=false;}}
+        finally{saving=false;}
       }
       tools.querySelector('[data-left]').onclick=function(){turn(-90);};
       tools.querySelector('[data-right]').onclick=function(){turn(90);};

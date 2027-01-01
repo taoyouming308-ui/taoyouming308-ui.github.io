@@ -5962,14 +5962,14 @@ async function voidDailySheetAttachment(payload: JsonRecord, session: JsonRecord
 async function dailyElectronicSources(payload: JsonRecord, session: JsonRecord): Promise<JsonRecord> {
   requireFinanceCapability(session, "daily_report.write", "仅财务账号可以查看待核对电子来源");
   const store = await selectedStoreInfo(session, payload);
-  const start = cleanText(payload.start_date, 10), end = cleanText(payload.end_date, 10);
-  const exactDate = (value: string) => /^2026-\d{2}-\d{2}$/.test(value)
+  const start = cleanText(payload.start_date, 11), end = cleanText(payload.end_date, 11);
+  const exactDate = (value: string) => /^202[67]-\d{2}-\d{2}$/.test(value)
     && Number.isFinite(Date.parse(value + "T00:00:00Z"))
     && new Date(value + "T00:00:00Z").toISOString().slice(0, 10) === value;
   const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
   if (!exactDate(start) || !exactDate(end) || end < start || end > today
     || Date.parse(end) - Date.parse(start) > 30 * 86400000) {
-    throw new Error("请选择2026年内不超过31天且不晚于今天的日期范围");
+    throw new Error("请选择2026 至 2027 年内不超过31天且不晚于今天的日期范围");
   }
   // Company and store IDs come from the validated session scope, never caller-supplied IDs.
   const candidateId = uuidValue(payload.candidate_id, "电子来源版本编号无效", true);
@@ -5999,8 +5999,9 @@ async function dailyBusinessDetails(payload: JsonRecord, session: JsonRecord): P
   const allowedStoreIds: Record<string,string> = {"自由手艺人":"ea7e281f-a254-4664-bb03-cf1acf48d79d","向里造型":"8d057980-ff8f-4b2c-9c7f-4dd23a568f35"};
   if (cleanText(store.company_id,40)!=="02463a53-dfdb-4291-b04d-dd1d85f9d998"
       || allowedStoreIds[cleanText(store.name,100)]!==cleanText(store.id,40)) throw new Error("当前门店没有接入收银明细");
-  const day = cleanText(payload.date,10);
-  if (!/^2026-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day+"T00:00:00Z"))
+  const day = cleanText(payload.date,11);
+  if (!/^202[67]-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day+"T00:00:00Z"))
+      || day > new Date(Date.now()+8*3600000).toISOString().slice(0,10)
       || new Date(day+"T00:00:00Z").toISOString().slice(0,10)!==day) throw new Error("日期格式错误");
   const response = await rest("rpc/mgj_read_business_details",{method:"POST",signal:AbortSignal.timeout(20000),
     body:JSON.stringify({p_shop:cleanText(store.name,100),p_day:day})});

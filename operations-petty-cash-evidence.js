@@ -439,14 +439,60 @@
       + '</span><span>已对应 ' + Number(stats.confirmed || 0) + '</span>'+(expenseWorkspace()?'<span>AI已匹配 '+Number(stats.auto_matched||0)+'</span><span>识别失败 '+Number(stats.failed||0)+'</span>':'');
     var monthlyEvidenceCount=new Set((data.items||[]).filter(function(item){return (item.monthly_cell_evidence||[]).length;}).map(function(item){return item.source_voucher_id||item.id;})).size;
     if(monthlyEvidenceCount)summary.innerHTML+='<span>月报佐证 '+monthlyEvidenceCount+' 份（非逐笔确认）</span>';
-    var confirmExact = document.getElementById('petty-batch-confirm-exact');
-    if (confirmExact) {confirmExact.disabled = !Number(stats.ready || 0) || batchUploadBusy;if(expenseWorkspace())confirmExact.textContent='匹配已有明确项';}
+    updateBatchAvailability(data);
     renderBatchItems(data);
     if(expenseWorkspace()&&typeof window.ZysyrExpenseVoucherWorkspace.renderPettyDetails==='function')window.ZysyrExpenseVoucherWorkspace.renderPettyDetails(data);
     var recover=document.getElementById('expense-voucher-retry-failed');
     var reanalyze=document.getElementById('expense-voucher-reanalyze');
-    if(reanalyze){reanalyze.disabled=batchUploadBusy||!(data.items||[]).some(function(i){return !i.confirmed_target_id&&!i.expense_association&&!i.latest_review&&!['queued','processing'].includes(i.task_status);});reanalyze.onclick=async function(){if(batchUploadBusy)return;if(Object.keys(batchDirtyFields).some(function(id){return Object.keys(batchDirtyFields[id]||{}).length;})){status.textContent='请先处理当前人工填写，避免重新识别覆盖正在核对的内容';return;}if(!window.confirm('使用当前 API 设置重新识别本月尚未对应的图片？保留原图和全部旧识别记录，已对应或人工核对的凭证保持原样。不确认导入、不入账。'))return;var key=currentBatchKey();batchUploadBusy=true;reanalyze.disabled=true;try{var result=await window.ZysyrExpenseVoucherWorkspace.reanalyze(data,{store:currentStore(),month:document.getElementById('month').value});if(key!==currentBatchKey())return;status.textContent=result.queued?'已提交重新识别 '+result.queued+' 张，旧记录保留':'未对应图片已使用当前模型；需要再试时可点单张重新识别';await loadBatchStatus();}catch(e){status.textContent='重新识别未确认：'+e.message+'；请刷新核验，不要重复点击';}finally{batchUploadBusy=false;}};}
-    if(recover){recover.disabled=!Number(stats.failed||0)||batchUploadBusy;recover.textContent='恢复失败识别（'+Number(stats.failed||0)+' 张）';recover.onclick=async function(){if(batchUploadBusy)return;batchUploadBusy=true;recover.disabled=true;try{var key=currentBatchKey(),result=await window.ZysyrExpenseVoucherWorkspace.retryFailures(data,{store:currentStore(),month:document.getElementById('month').value});if(key!==currentBatchKey())return;status.textContent='已恢复 '+result.queued+' 张未成功的识别，已确认的凭证保持原样';await loadBatchStatus();}catch(e){status.textContent='恢复未确认：'+e.message+'，请先刷新核验';}finally{batchUploadBusy=false;}};}
+    if(reanalyze)reanalyze.onclick=async function(){
+      if(batchUploadBusy)return;
+      if((data.items||[]).some(hasPendingBatchEdits)){status.textContent='请先处理当前人工填写，避免重新识别覆盖正在核对的内容';return;}
+      if(!window.confirm('使用当前 API 设置重新识别本月尚未对应的图片？保留原图和全部旧识别记录，已对应或人工核对的凭证保持原样。不确认导入、不入账。'))return;
+      var key=currentBatchKey();
+      setBatchBusy(true);
+      try{
+        var result=await window.ZysyrExpenseVoucherWorkspace.reanalyze(data,{store:currentStore(),month:document.getElementById('month').value});
+        if(key!==currentBatchKey())return;
+        status.textContent=result.queued?'已提交重新识别 '+result.queued+' 张，旧记录保留':'未对应图片已使用当前模型；需要再试时可点单张重新识别';
+        await loadBatchStatus();
+      }catch(e){if(key===currentBatchKey())status.textContent='重新识别未确认：'+e.message+'；请刷新核验，不要重复点击';}
+      finally{setBatchBusy(false);}
+    };
+    if(recover)recover.onclick=async function(){
+      if(batchUploadBusy)return;
+      var key=currentBatchKey();
+      setBatchBusy(true);
+      try{
+        var result=await window.ZysyrExpenseVoucherWorkspace.retryFailures(data,{store:currentStore(),month:document.getElementById('month').value});
+        if(key!==currentBatchKey())return;
+        status.textContent='已恢复 '+result.queued+' 张未成功的识别，已确认的凭证保持原样';
+        await loadBatchStatus();
+      }catch(e){if(key===currentBatchKey())status.textContent='恢复未确认：'+e.message+'，请先刷新核验';}
+      finally{setBatchBusy(false);}
+    };
+  }
+
+  function hasPendingBatchEdits(item) {
+    var fields=Object.keys(batchDirtyFields[item.id]||{});
+    // A verified attachment saves only the target; never clear an edited amount or date.
+    if(fields.length===1&&fields[0]==='target'&&monthlyEvidenceLinks(item).some(function(link){
+      return batchDrafts[item.id]?.target===batchTargetValue('monthly_cell',link.target_id);
+    }))return false;
+    return fields.length>0;
+  }
+  function setBatchBusy(busy) {
+    batchUploadBusy=busy;
+    // Refresh just the toolbar. Rebuilding cards here would lose focus and erase error messages.
+    if(batchStatusData&&batchStatusKey===currentBatchKey())updateBatchAvailability(batchStatusData);
+  }
+  function updateBatchAvailability(data) {
+    var stats=data.summary||{};
+    var confirmExact = document.getElementById('petty-batch-confirm-exact');
+    if (confirmExact) {confirmExact.disabled = !Number(stats.ready || 0) || batchUploadBusy;if(expenseWorkspace())confirmExact.textContent='匹配已有明确项';}
+    var recover=document.getElementById('expense-voucher-retry-failed');
+    var reanalyze=document.getElementById('expense-voucher-reanalyze');
+    if(reanalyze)reanalyze.disabled=batchUploadBusy||!(data.items||[]).some(function(i){return !i.confirmed_target_id&&!i.expense_association&&!i.latest_review&&!['queued','processing'].includes(i.task_status);});
+    if(recover){recover.disabled=!Number(stats.failed||0)||batchUploadBusy;recover.textContent='恢复失败识别（'+Number(stats.failed||0)+' 张）';}
   }
 
   function scheduleBatchPoll(data) {
@@ -616,6 +662,7 @@
 
   async function confirmBatchItem(item, quiet) {
     var draft = batchItemDraft(item.id);
+    var submitKey = currentBatchKey(), submittedEdits = batchDirtyFields[item.id];
     if(draft&&draft.target_kind==='monthly_cell'){
       var monthlyTarget=(batchStatusData.targets||[]).find(function(row){return row.target_kind==='monthly_cell'&&row.id===draft.target_id;});
       if(!monthlyEvidenceReady()){if(!quiet)toast(monthlyEvidenceUpdateMessage());return false;}
@@ -663,11 +710,15 @@
         batch_id: item.batch_id, voucher_id: item.id, target_kind: draft.target_kind, target_id: draft.target_id,
         corrected_fields: draft.corrected_fields, field_confidences: item.field_confidences || {},
         reason: '备用金月度批量凭证人工核对：' + item.original_filename + ' → ' + target.transaction_date + ' ' + target.summary });
-      delete batchDrafts[item.id];
+      if(submitKey!==currentBatchKey())return false;
+      if(submittedEdits===batchDirtyFields[item.id]){
+        delete batchDrafts[item.id];
+        delete batchDirtyFields[item.id];
+      }
       if (!quiet) toast('本张凭证已确认并逐笔对应；备用金金额没有改变');
       return true;
     } catch (error) {
-      if (!quiet) toast('确认失败：' + error.message);
+      if (!quiet && submitKey===currentBatchKey()) toast('确认失败：' + error.message);
       if (button) { button.disabled = false; button.textContent = '确认本张并对应'; }
       return false;
     }
@@ -677,11 +728,11 @@
     if (!batchStatusData || batchUploadBusy) return;
     rememberBatchDrafts();
     if(expenseWorkspace()){
-      var key=currentBatchKey();batchUploadBusy=true;
+      var key=currentBatchKey();setBatchBusy(true);
       try{var count=await window.ZysyrExpenseVoucherWorkspace.autoMatch(automaticWorkspaceData(batchStatusData),{store:currentStore(),month:document.getElementById('month').value},function(){return key===currentBatchKey();},function(id){return Object.keys(batchDirtyFields[id]||{}).length>0;},true);
         if(key===currentBatchKey()){toast('已匹配 '+count+' 项开支凭证，未入账');await loadBatchStatus();}
       }catch(e){if(key===currentBatchKey())toast('匹配结果未确认：'+e.message+'，请刷新核验');}
-      finally{batchUploadBusy=false;}return;
+      finally{setBatchBusy(false);}return;
     }
     var items = (batchStatusData.items || []).filter(function (item) { return !item.confirmed_target_id && item.match && item.match.unique_exact; });
     if (!items.length) { toast('当前没有可批量确认的唯一匹配项'); return; }
@@ -696,7 +747,7 @@
       await loadPettyCashReport();
       await loadBatchStatus();
     } finally {
-      batchUploadBusy = false;
+      setBatchBusy(false);
       if (button) button.textContent = '确认全部明确匹配';
     }
   }
@@ -704,11 +755,11 @@
   function bindBatchItemActions() {
     document.querySelectorAll('[data-voucher-reanalyze]').forEach(function(button){button.onclick=async function(){
       var item=(batchStatusData.items||[]).find(function(i){return i.id===button.dataset.voucherReanalyze;});if(!item||batchUploadBusy)return;
-      if(Object.keys(batchDirtyFields[item.id]||{}).length){toast('请先处理这张图片当前人工填写的内容');return;}
-      var key=currentBatchKey();button.disabled=true;batchUploadBusy=true;
+      if(hasPendingBatchEdits(item)){toast('请先处理这张图片当前人工填写的内容');return;}
+      var key=currentBatchKey();button.disabled=true;setBatchBusy(true);
       try{var result=await api('expense_voucher_reanalyze',{store:currentStore(),month:document.getElementById('month').value,mode:'single',voucher_ids:[item.source_voucher_id||item.id]});if(key!==currentBatchKey())return;toast(result.queued?'已重新识别；原图与原确认保留':'已有识别任务或状态已变化，请刷新核验');await loadBatchStatus();}
       catch(error){if(key===currentBatchKey())toast('重新识别未确认：'+error.message+'，请刷新核验');}
-      finally{batchUploadBusy=false;if(key===currentBatchKey())button.disabled=false;}
+      finally{setBatchBusy(false);if(key===currentBatchKey())button.disabled=false;}
     };});
     document.querySelectorAll('[data-expense-match-change]').forEach(function(button){button.onclick=async function(){
       var reason=window.prompt('更改对应原因（保留原图和历史）：','修正凭证对应的开支');if(!reason)return;
@@ -733,7 +784,8 @@
         var id = field.closest('[data-petty-batch-item]').dataset.pettyBatchItem;
         var key = field.hasAttribute('data-batch-period')?'period_month':field.hasAttribute('data-batch-date') ? 'document_date' : field.hasAttribute('data-batch-amount') ? 'amount'
           : field.hasAttribute('data-batch-counterparty') ? 'counterparty' : field.hasAttribute('data-batch-number') ? 'document_number' : 'target';
-        (batchDirtyFields[id] || (batchDirtyFields[id] = {}))[key] = true;
+        // A newer edit must survive a response to an earlier confirmation.
+        batchDirtyFields[id] = Object.assign({}, batchDirtyFields[id], { [key]: true });
         rememberBatchDrafts();
         if(expenseWorkspace()&&key==='target'&&field.value.indexOf('monthly_source:')===0&&!batchDrafts[id].document_date&&batchDrafts[id].evidence_kind!=='monthly_summary'){
           field.closest('[data-petty-batch-item]').dataset.expenseEvidenceKind='monthly_summary';
