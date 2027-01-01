@@ -1,3 +1,8 @@
+## 2027-01-02 · Three-app browser checks (App version: v708 unchanged)
+
+- Current owner: Codex. Last synchronized base checked: github/main a7a30253e. Test-only branch: isolated fixture matrix for stylist, frontdesk and finance on both locked engines. No application, ledger, sync, timer or deployment changes.
+- Review the matrix step and the existing full gate in the PR. Revert this test change as a unit to roll back. Do not merge unrelated release candidates or publish from this task.
+
 ## 2026-12-31 · Existing customer history reconciliation (App version: v708 unchanged)
 
 - Current owner: Codex. Last synchronized base checked: github/main 4e0e53009. Isolated signed customer Edge and service-only reconciliation function. No UI, appointment schedule, account totals, transaction, or accounting writes.

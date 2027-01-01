@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# Only superseded PR heads are redundant. Do not cancel main validation.
+concurrency:
+  group: validate-shared-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   validate:
     runs-on: ubuntu-24.04
@@ -61,7 +66,20 @@ jobs:
       - name: Install pinned browser-test tooling
         run: |
           npm ci
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
+      - name: Exercise all three isolated apps on Chromium and WebKit
+        id: compatibility
+        run: node scripts/compat/run.cjs
+      - name: Keep sanitized step logs and synthetic failure screenshots
+        if: always() && steps.compatibility.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolated-app-compatibility
+          path: |
+            ${{ runner.temp }}/three-app-compat-*/results.json
+            ${{ runner.temp }}/three-app-compat-*/*.png
+          if-no-files-found: error
+          retention-days: 1
       - name: Validate release integrity
         run: node scripts/check-release-integrity.js
       - name: Validate synchronized versions
@@ -117,8 +135,7 @@ jobs:
           node scripts/test-frontdesk-consumption.js
       - name: Validate shared finance test manifest
         run: node scripts/test-zysyr-validation-manifest.js
-      - name: Protect complete finance regression suite
-        run: node scripts/run-zysyr-finance-tests.js
+      # The complete shared gate below runs the full finance suite exactly once.
       - name: Protect shared app UI system
         run: node scripts/test-app-ui-system.js
       - name: Protect aesthetic training and knowledge governance
