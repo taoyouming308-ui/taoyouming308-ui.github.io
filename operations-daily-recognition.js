@@ -9,12 +9,13 @@
     tools.className = 'compact-actions daily-rotation-tools'; tools.innerHTML = '<button type="button" class="ghost" data-turn="-90">向左转</button><button type="button" class="ghost" data-auto-straighten>自动摆正</button><button type="button" class="ghost" data-turn="90">向右转</button><button type="button" class="primary" data-save-orientation hidden>保存方向</button><span class="help" data-orientation-status></span>';
     stage.parentElement.insertBefore(tools,stage); stage.insertBefore(frame,img); frame.appendChild(img);
     frame.className='daily-rotation-frame'; var angle=0,zoom=1,autoDirection=true,savedAngle=null,dirty=false,context=null,contextUrl='';
-    var saveButton=tools.querySelector('[data-save-orientation]'),saveStatus=tools.querySelector('[data-orientation-status]');
+    var saveButton=tools.querySelector('[data-save-orientation]'),saveStatus=tools.querySelector('[data-orientation-status]'),saving=null;
     function normalized(value){return ((value%360)+360)%360;}
     function automaticAngle(){return img.naturalHeight>img.naturalWidth?90:0;}
     function updateSaveState(){
       var allowed=context&&context.canSave&&context.attachmentId;
-      saveButton.hidden=!allowed;saveButton.disabled=!dirty;
+      saveButton.hidden=!allowed;saveButton.disabled=!dirty||!!saving;
+      if(saving){saveButton.textContent='正在保存…';saveStatus.textContent='正在保存这张图片的方向';return;}
       saveButton.textContent=dirty?'保存方向':'方向已保存';
       saveStatus.textContent=allowed?(dirty?'旋转后请保存':'退出后仍保持当前方向'):'';
     }
@@ -34,19 +35,26 @@
     tools.querySelectorAll('[data-turn]').forEach(function(button){button.onclick=function(){autoDirection=false;angle=normalized(angle+Number(button.dataset.turn));markChanged();fit(true);};});
     tools.querySelector('[data-auto-straighten]').onclick=function(){autoDirection=true;zoom=1;fit(true);autoDirection=false;markChanged();};
     saveButton.onclick=async function(){
-      if(!context||!context.canSave||!context.attachmentId||!dirty)return;
-      saveButton.disabled=true;saveButton.textContent='正在保存…';saveStatus.textContent='正在保存这张图片的方向';
+      if(!context||!context.canSave||!context.attachmentId||!dirty||saving)return;
+      var target=context,sheet=state.imports.sheet,user=state.user,session=state.session,store=currentStore(),degrees=normalized(angle);
+      function current(){
+        return context===target&&sheet===state.imports.sheet&&user===state.user&&session===state.session&&store===currentStore()
+          &&img.isConnected&&(img.getAttribute('src')||'')===contextUrl;
+      }
+      saving=target;updateSaveState();
       try{
-        if(!isLocalPreview())await api('daily_attachment_orientation_save',{store:currentStore(),draft_id:context.draftId,attachment_id:context.attachmentId,degrees:normalized(angle),reason:'财务调整日报原图显示方向'});
-        savedAngle=normalized(angle);dirty=false;
-        var sheet=state.imports.sheet,item=(sheet&&sheet.attachments||[]).find(function(row){return row.id===context.attachmentId;});
+        if(!isLocalPreview())await api('daily_attachment_orientation_save',{store:store,draft_id:target.draftId,attachment_id:target.attachmentId,degrees:degrees,reason:'财务调整日报原图显示方向'});
+        if(!current())return;
+        savedAngle=degrees;
+        var item=(sheet&&sheet.attachments||[]).find(function(row){return row.id===target.attachmentId;});
         if(item){item.display_rotation_degrees=savedAngle;item.display_orientation={degrees:savedAngle};}
-        updateSaveState();toast('图片方向已保存，退出或刷新后仍会保持');
-      }catch(error){dirty=true;updateSaveState();saveStatus.textContent='保存失败：'+error.message;toast(error.message);}
+        saving=null;markChanged();toast(dirty?'已保存 '+degrees+'°，当前方向尚未保存':'图片方向已保存，退出或刷新后仍会保持');
+      }catch(error){if(!current())return;saving=null;dirty=true;updateSaveState();saveStatus.textContent='保存失败：'+error.message;toast(error.message);}
+      finally{if(saving===target)saving=null;}
     };
     img.__setRotationZoom=function(value){zoom=Math.max(.6,Math.min(2.4,Number(value)||1));fit(true);};
     img.__setOrientationContext=function(value){
-      context=value||null;contextUrl=img.getAttribute('src')||'';zoom=1;dirty=false;
+      context=value||null;saving=null;contextUrl=img.getAttribute('src')||'';zoom=1;dirty=false;
       savedAngle=context&&context.savedDegrees!==null&&context.savedDegrees!==undefined?normalized(Number(context.savedDegrees)):null;
       if(savedAngle===null){autoDirection=true;angle=0;}else{autoDirection=false;angle=savedAngle;}
       updateSaveState();if(img.complete)fit(true);
@@ -147,16 +155,22 @@
   var batch=document.createElement('button');batch.type='button';batch.className='secondary';batch.id='daily-recognize-month';batch.textContent='Codex识别本月原图';monthBar.appendChild(batch);
   var batchStatus=document.createElement('span');batchStatus.id='daily-recognize-month-status';batchStatus.className='help';monthBar.appendChild(batchStatus);
   var jobPanel=document.createElement('section');jobPanel.id='daily-recognition-job';jobPanel.className='daily-recognition-job hidden';monthBar.after(jobPanel);
-  var currentJob=null,jobKey='',runToken=0,restoreTimer=0;
+  var currentJob=null,jobScope=null,runToken=0,restoreTimer=0;
   // Recognition is a finance workflow, not part of a shareholder report read.
   function canRunBatch(){return !(window.StaffReportView&&window.StaffReportView.enabled)&&Boolean(state.dailyReportMonth&&state.dailyReportMonth.permissions&&state.dailyReportMonth.permissions.write);}
   function selectedMonth(){return document.getElementById('daily-month').value||currentMonthInput();}
-  function currentJobKey(){return currentStore()+'|'+selectedMonth();}
+  function stillOnJob(scope){
+    return scope&&scope===jobScope&&canRunBatch()&&state.view==='daily-report'&&state.user===scope.user&&state.session===scope.session
+      &&currentStore()===scope.store&&selectedMonth()===scope.month&&document.getElementById('month').value===scope.month
+      &&!document.documentElement.classList.contains('report-scope-invalid');
+  }
   function jobStatusText(value){return {pending:'准备中',running:'识别中',paused:'已暂停',completed:'已完成',completed_with_errors:'部分失败'}[value]||value||'未开始';}
   async function retryRecognitionItem(job,item,control){
-    if(!canRunBatch())return;
+    if(!stillOnJob(jobScope)||batchBusy||!currentJob||currentJob.job!==job)return;
     if(control){control.disabled=true;control.textContent='正在重新识别…';}
-    try{var result=await api('daily_recognition_item_retry',{store:currentStore(),month:selectedMonth(),job_id:job.id,item_id:item.id});batchStatus.textContent=item.report_date+' 已加入单日重新识别；财务手工修改会保留';renderJob(result);runJob(result);}catch(error){toast(error.message);if(control){control.disabled=false;control.textContent='重新识别';}}
+    var scope=jobScope;
+    await runJob(scope,function(){return api('daily_recognition_item_retry',{store:scope.store,month:scope.month,job_id:job.id,item_id:item.id});},job.id);
+    if(control&&control.isConnected&&stillOnJob(scope)){control.disabled=false;control.textContent='重新识别';}
   }
   function renderJob(data){
     currentJob=data&&data.job?data:null;
@@ -178,7 +192,13 @@
       else if(job.status==='completed_with_errors')actions='<button type="button" class="secondary" data-job-action="retry_failed">重试失败日期</button>';
     }
     jobPanel.classList.remove('hidden');jobPanel.innerHTML='<div class="finance-record-head"><div><strong>本月日报识别进度：'+esc(jobStatusText(job.status))+'</strong><div class="help">已处理 '+done+'/'+total+' 天 · 成功 '+esc(job.success_count)+' 天 · 失败 '+esc(job.failed_count)+' 天 · 剩余 '+remaining+' 天'+(job.current_report_date?' · 当前 '+esc(job.current_report_date):'')+'</div></div><div class="compact-actions">'+actions+'</div></div><progress max="'+Math.max(total,1)+'" value="'+done+'"></progress><div class="daily-recognition-items">'+list+'</div><div id="daily-recognition-failure-detail" class="daily-recognition-failure-detail hidden"></div><div class="help">成功和失败日期都可单独重新识别；财务手工修改不会被覆盖。绿色日期可进入当天日报核对，红色日期可查看失败原因。退出本页后进度仍会保存；所有机器结果只是待核对草稿，不会自动入账。</div>';
-    jobPanel.querySelectorAll('[data-job-action]').forEach(function(control){control.onclick=async function(){control.disabled=true;try{var result=await api('daily_recognition_job_control',{store:currentStore(),month:selectedMonth(),job_id:job.id,action:control.dataset.jobAction});renderJob(result);if(control.dataset.jobAction!=='pause')runJob(result);}catch(error){toast(error.message)}finally{control.disabled=false;}};});
+    jobPanel.querySelectorAll('[data-job-action]').forEach(function(control){control.onclick=async function(){
+      var scope=jobScope,action=control.dataset.jobAction;
+      if(!stillOnJob(scope)||currentJob!==data||batchBusy&&action!=='pause')return;
+      control.disabled=true;
+      await runJob(scope,function(){return api('daily_recognition_job_control',{store:scope.store,month:scope.month,job_id:job.id,action:action});},job.id,action==='pause');
+      if(control.isConnected&&stillOnJob(scope))control.disabled=false;
+    };});
     jobPanel.querySelectorAll('[data-recognition-review]').forEach(function(control){control.onclick=function(){var item=items.find(function(row){return row.id===control.dataset.recognitionReview;});if(item)openDailyReportDay(item.report_date,item.draft_id,'',false);};});
     jobPanel.querySelectorAll('[data-recognition-failure]').forEach(function(control){control.onclick=function(){
       var item=items.find(function(row){return row.id===control.dataset.recognitionFailure;}),detail=jobPanel.querySelector('#daily-recognition-failure-detail');if(!item||!detail)return;
@@ -187,34 +207,81 @@
     };});
     jobPanel.querySelectorAll('[data-recognition-rerun]').forEach(function(control){control.onclick=function(){var item=items.find(function(row){return row.id===control.dataset.recognitionRerun;});if(item)retryRecognitionItem(job,item,control);};});
   }
-  function stillOnJob(key){return canRunBatch()&&state.view==='daily-report'&&currentJobKey()===key;}
-  async function runJob(data){
-    if(!canRunBatch()||batchBusy||!data||!data.job||!['running','pending'].includes(data.job.status))return;
-    var key=currentJobKey(),token=++runToken;batchBusy=true;batch.disabled=true;
+  // A request can finish after switching accounts, stores or months. Only its
+  // originating calendar may consume the result or ask for the next item.
+  async function runJob(scope,first,jobId,pause){
+    if(!stillOnJob(scope)||batchBusy&&!pause)return;
+    clearTimeout(restoreTimer);
+    var token=++runToken,idleChecks=0;
+    function current(){return token===runToken&&stillOnJob(scope);}
+    function accept(result){
+      if(!result||result.month!==scope.month||jobId&&result.job?.id!==jobId
+        ||result.job&&(!result.job.id||result.job.period_month!==scope.month+'-01'))throw Error('识别任务范围不一致');
+      renderJob(result);
+    }
+    batchBusy=true;batch.disabled=true;
     try{
-      while(stillOnJob(key)&&token===runToken&&currentJob&&currentJob.job&&['running','pending'].includes(currentJob.job.status)){
-        var result=await api('daily_recognition_job_next',{store:currentStore(),month:selectedMonth(),job_id:currentJob.job.id});
-        if(token!==runToken)break;renderJob(result);
-        if(result.item_result){batchStatus.textContent=result.item_result.report_date+(result.item_result.succeeded?' 已保存待核对候选 '+result.item_result.candidate_count+' 项':' 识别失败：'+result.item_result.error);}
-        if(!result.item_result&&Number(result.remaining_count||0)>0)await new Promise(function(resolve){setTimeout(resolve,4000);});
+      var result=await first();
+      if(!current())return;
+      accept(result);
+      if(scope.unverified){
+        scope.unverified=false;batch.textContent='Codex识别本月原图';
+        batchStatus.textContent=result.job?'识别进度：'+jobStatusText(result.job.status):'本月暂无识别任务';
       }
-      if(stillOnJob(key)&&currentJob&&currentJob.job&&!['running','pending'].includes(currentJob.job.status)){await loadDailyReportOverview({background:true});batchStatus.textContent=currentJob.job.status==='completed'?'本月识别完成，请财务逐日核对并最终确认':'本月识别完成，但有失败日期，请查看并重试';}
-    }catch(error){batchStatus.textContent=error.message;toast(error.message);}
-    finally{batchBusy=false;batch.disabled=false;if(state.view==='daily-report'&&currentJob&&currentJob.job&&['running','pending'].includes(currentJob.job.status))setTimeout(function(){runJob(currentJob);},0);}
+      if(pause||!result.job||!['running','pending'].includes(result.job.status)||!result.permissions?.write)return;
+      jobId=result.job.id;
+      while(current()&&['running','pending'].includes(result.job.status)){
+        result=await api('daily_recognition_job_next',{store:scope.store,month:scope.month,job_id:jobId});
+        if(!current())return;
+        accept(result);
+        if(!result.permissions?.write)return;
+        if(result.item_result){batchStatus.textContent=result.item_result.report_date+(result.item_result.succeeded?' 已保存待核对候选 '+result.item_result.candidate_count+' 项':' 识别失败：'+result.item_result.error);}
+        if(result.item_result&&!result.item_result.transient)idleChecks=0;
+        else if(['running','pending'].includes(result.job.status)){
+          if(!(Number(result.remaining_count)>0)||++idleChecks>=3)throw Error('识别服务暂忙');
+          await new Promise(function(resolve){setTimeout(resolve,4000);});
+        }
+      }
+      if(current()&&['completed','completed_with_errors'].includes(result.job.status)){
+        await loadDailyReportOverview({background:true});
+        if(current())batchStatus.textContent=result.job.status==='completed'?'本月识别完成，请财务逐日核对并最终确认':'本月识别完成，但有失败日期，请查看并重试';
+      }
+    }catch(error){
+      // The server may have claimed an item even when its response was lost.
+      // Never replay a write here: restore via a fresh progress read instead.
+      if(current()){
+        scope.unverified=true;batch.textContent='核实并继续识别';
+        batchStatus.textContent='进度待核实，请点「核实并继续识别」。'+error.message;
+        toast(batchStatus.textContent);
+      }
+    }finally{if(token===runToken){batchBusy=false;batch.disabled=false;}}
   }
-  async function restoreJob(){
-    if(isLocalPreview()||state.view!=='daily-report'||!canRunBatch())return;
-    var key=currentJobKey();jobKey=key;
-    try{var result=await api('daily_recognition_job_read',{store:currentStore(),month:selectedMonth()});if(jobKey!==key)return;renderJob(result);if(result.job&&['running','pending'].includes(result.job.status))runJob(result);}catch(error){batchStatus.textContent='进度读取失败：'+error.message;}
+  function restoreJob(scope){
+    if(isLocalPreview())return;
+    return runJob(scope,function(){return api('daily_recognition_job_read',{store:scope.store,month:scope.month});});
   }
   batch.onclick=async function(){
-    if(!canRunBatch()||batchBusy||isLocalPreview())return;
+    var scope=jobScope;
+    if(!stillOnJob(scope)||batchBusy||isLocalPreview())return;
+    if(scope.unverified)return restoreJob(scope);
     var month=state.dailyReportMonth||{},targets=(month.days||[]).filter(function(day){return day.status==='draft'&&day.draft_id&&Number(day.approved_original_count||0)>0;});
     if(!targets.length){toast('本月没有可识别的日报原图');return;}
     if(!window.confirm('将按日期识别 '+targets.length+' 天原图，姓名、数字和备注只保存为待核对草稿，不会自动入账。继续吗？'))return;
-    batch.disabled=true;
-    try{var result=await api('daily_recognition_job_start',{store:currentStore(),month:selectedMonth()});renderJob(result);runJob(result);}catch(error){batchStatus.textContent=error.message;toast(error.message);batch.disabled=false;}
+    await runJob(scope,function(){return api('daily_recognition_job_start',{store:scope.store,month:scope.month});});
   };
   var calendarBase=renderDailyReportCalendar;
-  renderDailyReportCalendar=function(data){calendarBase(data);var r=data.recognition||{};batch.hidden=!(data.permissions&&data.permissions.write);batchStatus.textContent=r.eligible_days==null?'':'识别草稿 '+r.recognized_days+'/'+r.eligible_days+' 天，待识别 '+r.pending_days+' 天';clearTimeout(restoreTimer);restoreTimer=setTimeout(restoreJob,50);};
+  renderDailyReportCalendar=function(data){
+    calendarBase(data);
+    var r=data.recognition||{};
+    batch.hidden=!(data.permissions&&data.permissions.write);
+    clearTimeout(restoreTimer);
+    if(!stillOnJob(jobScope)){
+      runToken++;batchBusy=false;batch.disabled=false;batch.textContent='Codex识别本月原图';renderJob(null);
+      jobScope={user:state.user,session:state.session,store:currentStore(),month:data.month};
+    }
+    if(batchBusy||jobScope.unverified)return;
+    batchStatus.textContent=r.eligible_days==null?'':'识别草稿 '+r.recognized_days+'/'+r.eligible_days+' 天，待识别 '+r.pending_days+' 天';
+    var scope=jobScope;
+    if(!batch.hidden)restoreTimer=setTimeout(function(){return restoreJob(scope);},50);
+  };
 })();

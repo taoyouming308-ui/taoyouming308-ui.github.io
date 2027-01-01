@@ -176,6 +176,12 @@
     { "runtime": "node", "script": "test-daily-cash-human-review-browser.js" },
     { "runtime": "node", "script": "test-daily-history-owner-api.js" },
     { "runtime": "node", "script": "test-daily-history-owner-db.js" },
-    { "runtime": "node", "script": "test-daily-history-collapse-browser.js" }
+    { "runtime": "node", "script": "test-daily-history-collapse-browser.js" },
+    { "runtime": "node", "script": "test-finance-year-boundary.cjs" },
+    { "runtime": "node", "script": "test-finance-scope-browser.js" },
+    { "runtime": "node", "script": "test-daily-async-guards-browser.js" },
+    { "runtime": "node", "script": "test-finance-petty-inputs.cjs" },
+    { "runtime": "node", "script": "test-operations-salary-safety.cjs" },
+    { "runtime": "node", "script": "test-finance-analysis-drafts.cjs" }
   ]
 }

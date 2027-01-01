@@ -69,7 +69,7 @@ function validate(p: Row): Row {
   }
   const store = STORES[p.shop];
   const day = p.date;
-  if (typeof day !== "string" || !/^2026-\d{2}-\d{2}$/.test(day)) throw new Error("invalid_request");
+  if (typeof day !== "string" || !/^202[67]-\d{2}-\d{2}$/.test(day)) throw new Error("invalid_request");
   const parsed = new Date(`${day}T00:00:00Z`);
   const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
   if (!Number.isFinite(+parsed) || parsed.toISOString().slice(0, 10) !== day || day > today) throw new Error("invalid_request");

@@ -6,16 +6,25 @@
     var v = result(value);
     if (v.status === 'matched') return '原件核对一致（' + Number(v.checked_cells || 0) + ' 个数值 / ' + Number(v.checked_formulas || 0) + ' 个公式）';
     if (v.status === 'mismatch') return '发现 ' + Number(v.issue_count || 1) + ' 处差异，请核对原件';
-    return '原件待核对：' + ((v.issues || [])[0] || {}).message;
+    var message = ((v.issues || [])[0] || {}).message;
+    return message ? '原件待核对：' + message : '原件待核对，请人工核对原件';
   }
   function details(value) {
     var v = result(value);
-    return (v.issues || []).slice(0, 40).map(function (issue) {
+    var issues = v.issues || [];
+    // Only suppress the lone plain-text duplicate. Keep addresses and amount pairs.
+    var first = issues[0];
+    if (v.status === 'needs_review' && issues.length === 1 && Number(v.issue_count || 1) === 1 &&
+        first && first.message && !first.address && !Object.prototype.hasOwnProperty.call(first, 'expected')) return [];
+    return issues.slice(0, 40).map(function (issue) {
       var pair = Object.prototype.hasOwnProperty.call(issue, 'expected') ? ' · 原件：' + (issue.expected == null ? '无数值' : issue.expected) + '；保存：' + (issue.actual == null ? '无数值' : issue.actual) : '';
       return (issue.address ? issue.address + '：' : '') + issue.message + pair;
     });
   }
-  function receipt(value) { return '草稿已保存 · ' + summary(value) + '。未自动入账。' + (result(value).status === 'matched' ? '' : '\n' + details(value).join('\n')); }
+  function receipt(value) {
+    var lines = result(value).status === 'matched' ? [] : details(value);
+    return '草稿已保存 · ' + summary(value) + '。未自动入账。' + (lines.length ? '\n' + lines.join('\n') : '');
+  }
   function render(node, report) {
     if (!node) return;
     if (!report || report.historical) { node.hidden = true; node.innerHTML = ''; return; }

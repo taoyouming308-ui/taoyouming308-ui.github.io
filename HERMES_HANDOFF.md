@@ -1,3 +1,9 @@
+## 2027-01-01 · Finance v709 year-boundary companion (local candidate, NOT a release)
+
+The Dec 28 procedure below is necessary but not sufficient: the deployed finance read paths and both signed source writers also reject dates after 2026. Verify protected main and source preimages (operations-api, mgj-business-detail-sync, mgj-daily-report-sync), preserve signing/session checks and JWT mode. With explicit approval only, take private source and database backups, coordinate the Edge changes at the closed-store boundary before the two-lock installer/DB phase. Never deploy the 2027 workers ahead of their writer and database gates. No changes to frontdesk-api are included.
+
+Do not assume installer success verifies the first live day. Check natural same-store/day receipts and separate unposted drafts, including a missing-day review, with no manual posting, replay or duplicate schedules. On failure hold further rollout, retain data, follow the narrower Dec 28 rollback rules; if 2027 records exist, repair forward only. For UI rollback restore reviewed logic at a higher version.
+
 ## 2026-12-31 · Signed existing-profile reconciliation
 
 Use only the scoped additive mgj_reconcile_profile_history migration, then the unchanged-auth mgj-customer-sync deployment after exact-head CI and normal merge. No Hermes file, timer, budget, accounting or appointment changes. The signed current-day receipt starts a separate bounded same-store check (seven days, at most fifty existing profiles); the next successful receipt retries deferred work. Count-only RPC; payment and project totals must agree, no writes to the two inputs. Gaps, identity conflicts, missing profiles and older exceptions require separate review, not unrestricted backfill. Verify the existing detail reader's date scope separately across year boundaries.

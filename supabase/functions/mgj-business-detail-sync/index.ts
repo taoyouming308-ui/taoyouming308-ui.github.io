@@ -18,7 +18,7 @@ function validate(payload:Row):Row{
  exact(payload,['operation','shop','date','fetched_at','source']);
  if(payload.operation!=='business_details_append'||typeof payload.shop!=='string'||!Object.hasOwn(SHOPS,payload.shop))throw new Error('invalid_request');
  const day=payload.date;
- if(typeof day!=='string'||!/^2026-\d{2}-\d{2}$/.test(day))throw new Error('invalid_request');
+ if(typeof day!=='string'||!/^202[67]-\d{2}-\d{2}$/.test(day))throw new Error('invalid_request');
  const parsed=new Date(day+'T00:00:00Z');
  if(!Number.isFinite(+parsed)||parsed.toISOString().slice(0,10)!==day||day>new Date(Date.now()+8*3600000).toISOString().slice(0,10))throw new Error('invalid_request');
  const fetched=typeof payload.fetched_at==='string'?Date.parse(payload.fetched_at):NaN;

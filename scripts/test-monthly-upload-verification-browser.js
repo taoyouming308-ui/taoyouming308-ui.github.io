@@ -24,6 +24,14 @@ const fixture={name:'2026年7月月报.xlsx',mimeType:'application/vnd.openxmlfo
    if(options.reopen){state.data.monthly_report=report;renderAll()}
   },{status,options});
  }
+ await setup('needs_review',{reopen:true});
+ assert.match(await page.locator('#monthly-upload-verification').textContent(),/B3.*100.*200/);
+ const plain=await page.evaluate(()=>{
+  const node=document.getElementById('monthly-upload-verification');
+  MonthlyUploadVerification.render(node,{});
+  return [node.textContent,MonthlyUploadVerification.receipt(null)];
+ });
+ for(const text of plain)assert.equal(text.split('请人工核对原件').length-1,1);
  for(const status of ['matched','mismatch','needs_review']){
   await setup(status);await page.locator('#monthly-material-toggle').click();await page.setInputFiles('#monthly-material-file',fixture);await submitAuto();
   await page.waitForFunction(()=>!state.monthlyUploadBusy);const receipt=await page.locator('#monthly-material-result').textContent();assert.match(receipt,/草稿已保存/);assert.match(receipt,/未自动入账/);

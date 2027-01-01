@@ -140,7 +140,7 @@
       editor.innerHTML = '<h4>' + esc(target.label || '固定内容') + '</h4><div class="help">编号、姓名和文字标签固定，不可修改。</div>';
     }
     var sourceView = category === 'salary' ? 'salary-report' : category === 'income' ? 'daily-report' : '';
-    var canRead = category === 'salary' ? state.user.can_read_salary_reports : state.user.can_read_daily_reports;
+    var canRead = category === 'salary' ? state.user.can_read_salary : state.user.can_read_daily_reports;
     if (sourceView && canRead) {
       editor.insertAdjacentHTML('beforeend', '<button class="secondary" type="button" data-source-report>查看本月' + (category === 'salary' ? '工资表' : '日报表') + '</button>');
       editor.querySelector('[data-source-report]').onclick = function () { closeMonthlyWorkbench(); showView(sourceView); };

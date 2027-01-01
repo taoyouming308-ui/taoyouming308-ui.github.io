@@ -1,3 +1,10 @@
+## 2027-01-01 · 财务报表 v709（隔离候选，未上线）
+
+- 修复报表端跨年读取、两条签名采集入口的年份限制，保留日期、范围、角色与门店校验。须按交接流程单独批准配套数据库、后台和采集切换。
+- 历史导入去掉旧渲染逻辑，区分空筛选、加载失败和正式入账，按所选门店与月份初始化；经营分析等页面拒绝迟到的旧范围结果。日报月历只保留一个刷新入口。
+- 修复切换历史批次残留凭证选择，保留同批次工作表。经营问答刷新保留同范围未提交的回复；原月报失效时要求重选。
+- 修复日报识别异常重试、原件旋转保存提示、备用金误填与批量凭证状态；恢复授权工资入口，按原值显示已归档工资，防止本页重复提交及附件回读覆盖输入。无账目、原件或历史数据改写。月报合并单条重复提示；备用金区分“保存结余”和“登记收支”。
+
 ## 2026-12-31 · Existing customer history reconciliation (App version: v708 unchanged)
 
 - After a successful signed current-day consumption receipt, check the same store's recent project bills against verified detail snapshots. Append only missing, uniquely attributable history. No profile creation or cumulative amount increments.

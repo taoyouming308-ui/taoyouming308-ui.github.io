@@ -16,7 +16,7 @@ function validate() {
   const seen = new Set();
   for (const [index, step] of manifest.steps.entries()) {
     if (step.runtime === 'node') {
-      if (typeof step.script !== 'string' || path.basename(step.script) !== step.script || !/^[\w.-]+\.(?:js|mjs)$/.test(step.script)) {
+      if (typeof step.script !== 'string' || path.basename(step.script) !== step.script || !/^[\w.-]+\.(?:js|mjs|cjs)$/.test(step.script)) {
         throw new Error(`Invalid Node test entry at index ${index}.`);
       }
       const file = path.join(__dirname, step.script);

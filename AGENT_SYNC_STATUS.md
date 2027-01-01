@@ -1,3 +1,8 @@
+## 2027-01-01 · Finance flow audit (App version: v709, isolated candidate)
+
+- Current owner: Codex. Last synchronized base checked: github/main a7a30253e. Local source backup; no production write or release. Finance-only UI and date eligibility changes; stylist/frontdesk HTML changes are shared version markers only.
+- Validate the finance manifest, operations scope, payroll, petty cash, evidence and recognition regressions before review. Production needs separate authorization, exact-head CI, and the 2026-12-28 coordinated, backed-up, closed-store cutover. Include operations-api, mgj-business-detail-sync and mgj-daily-report-sync; the database and two worker scripts alone are insufficient. Do not run backfills, alter ledger data or change role permissions.
+
 ## 2026-12-31 · Existing customer history reconciliation (App version: v708 unchanged)
 
 - Current owner: Codex. Last synchronized base checked: github/main 4e0e53009. Isolated signed customer Edge and service-only reconciliation function. No UI, appointment schedule, account totals, transaction, or accounting writes.
