@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-01",
+  "status": "approved",
+  "reviewedBy": "ChatGPT connected content publisher（本轮内容自审，非独立科学同行评审）",
+  "reviewedAt": "2027-01-01T00:50:27.650Z",
+  "approvalReference": "本轮实际编辑自审：查PubMed 7615985及Biopolymers DOI 10.1002/bip.23401原始研究摘要、公开表格；核对数据语境，区分科研与教学参数，模拟案例与原创SVG无真实顾客资料；用户授权合规发布，不冒充用户或第三方审核。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "实际检索PubMed PMID 7615985摘要、作者、日期及水合直径结果"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "实际检索DOI全文表2及PubMed 32926408，核对作者、在线发表日期、条件及局限"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "fig1",
+      "verified": true,
+      "basis": "本轮原创SVG，非论文图，无第三方素材、外链或真实人物"
+    },
+    {
+      "id": "fig2",
+      "verified": true,
+      "basis": "本轮原创SVG，非论文图，无第三方素材、外链或真实人物"
+    },
+    {
+      "id": "fig3",
+      "verified": true,
+      "basis": "本轮原创SVG，非论文图，无第三方素材、外链或真实人物"
+    }
+  ],
+  "contentSha256": "ffedc9d52f2bcf72c831240977afa37462062c7e16f6358f0c4087a0925de11e",
+  "assetSha256": {
+    "assets/2027-01-01/figure1.svg": "ec386d84c6ba32bdb955327b8dd47aed76e6db06f2e65bef212cac054fde0b2a",
+    "assets/2027-01-01/figure2.svg": "f467d2a66ef7c95121a39eeed4ddbda713f277fe2656dde611911553f376dd3f",
+    "assets/2027-01-01/figure3.svg": "c2dd2a840d0d8fc25b922092581d9d1f84ef4e3e7d983728837d5a01ff3b45e8"
+  }
+}
