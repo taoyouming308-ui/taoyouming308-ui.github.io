@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-02",
+  "status": "approved",
+  "reviewedBy": "ChatGPT connected content publisher（本轮编辑自审，非独立同行评审）",
+  "reviewedAt": "2027-01-02T00:47:05.247Z",
+  "approvalReference": "本轮核对PubMed 40782659、23565816检索摘要及出版信息、DOI 10.1111/ics.70098公开摘要；区分摩擦和耐受；案例虚构、三张SVG原创、数字为几何候选或模拟；用户授权正常发布，不冒充用户或独立科研审查。",
+  "privacyVerified": true,
+  "sourceChecks": [
+    {
+      "id": "s1",
+      "verified": true,
+      "basis": "核对PubMed摘要、作者及在线日期"
+    },
+    {
+      "id": "s2",
+      "verified": true,
+      "basis": "核对PubMed搜索摘要、作者及日期；全文未读取"
+    },
+    {
+      "id": "s3",
+      "verified": true,
+      "basis": "核对Wiley摘要及首次发布日期，作者未独立确认留空"
+    }
+  ],
+  "rightsChecks": [
+    {
+      "id": "fig1",
+      "verified": true,
+      "basis": "本轮原创静态SVG，无第三方素材或顾客信息"
+    },
+    {
+      "id": "fig2",
+      "verified": true,
+      "basis": "本轮原创静态SVG，无第三方素材或顾客信息"
+    },
+    {
+      "id": "fig3",
+      "verified": true,
+      "basis": "本轮原创静态SVG，无第三方素材或顾客信息"
+    }
+  ],
+  "contentSha256": "bae38a30eb533e43474b212737d1756855a22cee2c6b4b564340a199b88700b7",
+  "assetSha256": {
+    "assets/2027-01-02/figure1.svg": "328bfc867ec79bc7086fb937dc73430cd9d0e5700a3de134e101f562a620795d",
+    "assets/2027-01-02/figure2.svg": "6fdf0883a1a25a8db0a2d66d25da0f5582162d89c1db6c3bc436ee0b31beea45",
+    "assets/2027-01-02/figure3.svg": "178532a49df5cc00880490b830990c84ad6cc08fecc15dd2cf61e0ab03d69d60"
+  }
+}
